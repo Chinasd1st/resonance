@@ -194,7 +194,7 @@ export function artSheets(map, pos) {
   return { out, specs };
 }
 
-const SCRIPT_OF = { 'swiss-photo': 'art/swiss-photo.py', orb: 'art/orb-art.py', halftone: 'art/halftone-art.py' };
+const SCRIPT_OF = { 'swiss-photo': 'art/swiss-photo.py', orb: 'art/orb-art.py', halftone: 'art/halftone-art.py', cover: 'art/cover-art.py' };
 
 export function renderArt(specs) {
   fs.mkdirSync(B('art'), { recursive: true });

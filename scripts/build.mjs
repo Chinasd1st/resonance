@@ -17,7 +17,7 @@
 //   --no-art         复用 build/art 下已有的底图 jpg（改版式没改底图参数时用）
 //   --no-merge       只出 body.pdf / overlay.pdf，不调 merge.py
 import fs from 'node:fs';
-import { B, DIST } from './lib/path.mjs';
+import { B, DIST, at } from './lib/path.mjs';
 import { runPy } from './lib/run.mjs';
 import { onlyIds, opt, flag } from './lib/cli.mjs';
 import { launchChrome, openBook, printHtml, BOOK_PDF } from './lib/browser.mjs';
@@ -26,7 +26,7 @@ import { bookHtml } from './content/book.mjs';
 import { renderChapterArt } from './content/chapter.mjs';
 import { overlayHtml } from './overlay/sheets.mjs';
 import { artSheets, renderArt } from './overlay/art.mjs';
-import { TITLE_ORB } from './config/photos.mjs';
+import { TITLE_ORB, COVER_ENDPAPER } from './config/photos.mjs';
 
 const only = onlyIds();
 const reuse = opt('reuse', '');
@@ -77,6 +77,15 @@ if (keepBody) {
   // ---------- 3. 量页 ----------
   map = JSON.parse(runPy('pdf/pagemap.py', B('body.pass1.pdf')));
   front = frontOf(map);
+  // 封底必须落左页（偶数页）。Chrome 打印不执行 break-before: left，
+  // 所以总页数为奇数时，在封底前补一张空页作封三，再打第二遍
+  if (map.pages % 2) {
+    await page.evaluate(() => {
+      const d = document.createElement('div');
+      d.className = 'page fm fm-ibc'; d.id = 'fm-ibc';
+      document.getElementById('back-cover').before(d);
+    });
+  }
 
   // ---------- 4. 回填目录页码，打印第二遍 ----------
   await page.evaluate(({ m, front }) => {
@@ -95,9 +104,24 @@ if (keepBody) {
 const pos = JSON.parse(runPy('pdf/findtext.py', B('body.pdf'), JSON.stringify({ fog: '白色的天花板' })));
 console.log('art pos', JSON.stringify(pos));
 const { out: arts, specs: artSpecs } = artSheets(map, pos);
-// 正扉页（第 iii 页）：光球底图垫在正文下面
+// 正扉页（第 3 页，暗码 i）：光球底图垫在正文下面
 artSpecs.push(['title-orb', TITLE_ORB]);
-arts[map.dests['fm-3'] || 3] = { html: '<img class="artimg" src="art/title-orb.jpg" style="left:0;top:0;width:216mm;height:303mm" alt="">' };
+const fullImg = (name, ext = 'jpg') => `<img class="artimg" src="art/${name}.${ext}" style="left:0;top:0;width:216mm;height:303mm" alt="">`;
+arts[map.dests['fm-3'] || 3] = { html: fullImg('title-orb') };
+// 封面 / 封底：直接用根目录的成品图（文字已烧在图里），只在 overlay 满版铺图
+fs.mkdirSync(B('art'), { recursive: true });
+fs.copyFileSync(at('cover.png'), B('art/cover-front.png'));
+fs.copyFileSync(at('back.png'), B('art/cover-back.png'));
+// 封二 / 封三 · 封面 / 封底：满版底图，不出页码、书眉、色标
+const bare = { noFolio: true, noRh: true, noTab: true };
+artSpecs.push(['cover-endpaper', COVER_ENDPAPER]);
+arts[map.dests['fm-cover'] || 1] = { html: fullImg('cover-front', 'png'), ...bare };
+arts[map.dests['fm-ifc'] || 2] = { html: fullImg('cover-endpaper'), ...bare };
+const back = map.dests['back-cover'] || map.pages;
+arts[back] = { html: fullImg('cover-back', 'png'), ...bare };
+// 末篇与封底之间的空页 = 封三（只看末篇开篇之后，章扉页同样没有正文字，不能算进来）
+const lastStart = Math.max(...Object.entries(map.dests).filter(([k]) => k.startsWith('a-')).map(([, p]) => p));
+for (const p of map.blank || []) if (p > lastStart && p < back) arts[p] = { html: fullImg('cover-endpaper'), ...bare };
 
 if (noArt) {
   console.log('skip art:', artSpecs.length, 'specs 复用 build/art 下的 jpg');

@@ -10,6 +10,14 @@ export const TITLE_ORB = { kind: 'orb', bg: [0xE6, 0xF1, 0xFF],
   center: [96, 156], radius: [114, 132], edge: 0.1, angle: 12,
   strips: [[132, 151], [151, 170], [170, 189]], grain: 0.04, seed: 3 };
 
+// 封面 / 封底用根目录的 cover.png / back.png 成品图（文字已烧在图里），由 build.mjs 直接铺到 overlay。
+// 这里只保留封二 / 封三的环衬 spec：冰蓝纸 + 四角套准线。
+const ink = { tint: [0xE6, 0xF1, 0xFF], grid: [0xC2, 0xDE, 0xF7] };
+
+/** 封二 / 封三：冰蓝纸 + 四角套准线 */
+export const COVER_ENDPAPER = { kind: 'cover', seed: 102, dpi: 150, quality: 84, paper: ink.tint, tex_strength: 0.6,
+  marks: { rgb: ink.grid, width: 0.18, len: 7, inset: 14 } };
+
 // 章扉页引语取自本章稿件原文，一字不改，后缀出处
 export const CH_QUOTE = {
   1: { text: '恰巧，夜的幕墙上被打上了一抹白光——一列火车正缓缓驶来。', from: '在铁路口' },

@@ -9,4 +9,6 @@ for name, d in r.named_destinations.items():
     except Exception:
         pass
 # fallback: link annotations with explicit /Dest arrays are not needed for Chrome output
-print(json.dumps({'pages': len(r.pages), 'dests': dests}, ensure_ascii=False))
+# blank：正文层没有任何文字的页（封二、break-before: left 自动补出的封三），overlay 据此铺环衬、去页码
+blank = [i + 1 for i, pg in enumerate(r.pages) if not (pg.extract_text() or '').strip()]
+print(json.dumps({'pages': len(r.pages), 'dests': dests, 'blank': blank}, ensure_ascii=False))

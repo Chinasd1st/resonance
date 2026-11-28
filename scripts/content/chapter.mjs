@@ -20,7 +20,12 @@ export function chapterOpener(ch) {
 
 // overlay 里的章扉页：底图 + 与正文版心同位的 .blk（右页订口在左 23 mm，左页 18 mm）+ 圆里的字母
 export function chapterSheet(ch, right, articles) {
-  const list = articles.filter(a => a.ch === ch).map(a => `<div><b>${pad(a.seq)}</b><span>${esc(a.title)}</span></div>`).join('');
+  // 第二章的双栏较窄，长篇名在逗号/冒号处给一个优选断点，避免把「化学世界」「纽带」拆开。
+  const list = articles.filter(a => a.ch === ch).map(a => {
+    const title = esc(a.title);
+    const label = ch === 2 ? title.replace(/([，：、])/, '$1<wbr>') : title;
+    return `<div><b>${pad(a.seq)}</b><span>${label}</span></div>`;
+  }).join('');
   const q = CH_QUOTE[ch];
   const { circles } = chapterGeom(right);
   const letters = [...CHAPTERS[ch].en].map((L, i) => circles[i]

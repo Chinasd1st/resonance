@@ -25,8 +25,10 @@ export function overlayHtml(map, frontPages, arts, articles) {
     let inner = art ? art.html : '';
     // folio
     let folio = '';
-    if (p <= FRONT) folio = p >= 4 ? ROMAN[p] : '';
+    // 前置页：封面、封二不计页码，正扉页是暗码 i，版权页 ii，目录 iii–iv
+    if (p <= FRONT) folio = p >= 4 ? ROMAN[p - 2] : '';
     else folio = String(p - FRONT);
+    if (art && art.noFolio) folio = '';
     const chStart = p > FRONT && o && o.kind === 'chapter' && isStart;
     if (chStart) {
       inner += chapterSheet(o.ch, right, articles);
@@ -40,11 +42,10 @@ export function overlayHtml(map, frontPages, arts, articles) {
       inner += `<div class="rh ${right ? 'r' : 'l'}${art && art.dark ? ' inv' : ''}">${txt}</div>`;
     }
     // thumb tab (right pages of articles)
-    if (p > FRONT && o && o.kind === 'article' && right) {
+    if (p > FRONT && o && o.kind === 'article' && right && !(art && art.noTab)) {
       const idx = CLUB_ORDER.indexOf(o.a.clubs[0]);
       inner += `<div class="tab" style="top:calc(23mm + ${idx} * 34pt);background:${art && art.swiss ? '#111111' : clubVar(o.a.clubs[0])}"></div>`;
     }
-    // page ii 的社团色条改由 .fm-bars .legend 在正文层绘制，overlay 不再重复
     pages += `<div class="sheet">${inner}</div>`;
   }
   return `<!doctype html><html><head><meta charset="utf-8">
