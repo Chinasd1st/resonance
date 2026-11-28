@@ -44,11 +44,15 @@ for vf_name, targets in CJK:
             os.path.join(OUT, name + '.ttf'))
         print('instanced', name, w)
 
-# ---------- 2. Google Sans Flex：可变 → 9 + 4 个静态 TTF ----------
-vf_path = os.path.join(UF, 'GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf')
+# ---------- 2. Google Sans Flex：官方 v5 可变 → 9 + 4 个静态 TTF ----------
+# v5（2026-10）已开源并正式采用 SIL OFL 1.1，官方 repo 只提供可变字体，
+# 这里和思源一样下载后实例化为静态 TTF。v5 移除了 GRAD 轴，
+# instancer 对不存在的轴自然跳过；不要把旧 CSS 里的 font-variation-settings:'GRAD' 带过来。
+GSF_URL = 'https://github.com/google/fonts/raw/main/ofl/googlesansflex/GoogleSansFlex%5BROND%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf'
+vf_path = os.path.join(OUT, 'GoogleSansFlex-VF.ttf')
 if not os.path.exists(vf_path):
-    print('缺 Google Sans Flex 可变字体，请放到', UF, file=sys.stderr)
-    sys.exit(1)
+    print('downloading Google Sans Flex v5')
+    urllib.request.urlretrieve(GSF_URL, vf_path)
 vf = TTFont(vf_path)
 axes = {a.axisTag: (a.minValue, a.defaultValue, a.maxValue) for a in vf['fvar'].axes}
 print('axes', axes)
