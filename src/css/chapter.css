@@ -21,7 +21,8 @@
    九行合计仍落在照片上沿（212 pt）以内 */
 .cho .list { position: absolute; left: calc((var(--grid-col) + var(--grid-gap)) * 6); right: 0; top: 15pt; }
 .cho .list div { display: grid; grid-template-columns: 22pt 1fr; padding: 3pt 0; font: 500 8.5pt/12pt "SHS", sans-serif; font-feature-settings: "palt"; }
-.cho .list b { font: 700 8pt/12pt "GS W", sans-serif; font-variant-numeric: tabular-nums; color: var(--c-blue); }
+/* GS W 的数字比 SHS 汉字视觉重心高，下移 2 pt 与同行标题齐平 */
+.cho .list b { font: 700 8pt/12pt "GS W", sans-serif; font-variant-numeric: tabular-nums; color: var(--c-blue); transform: translateY(2pt); }
 /* 第二章有 11 篇，单列末行贴着照片上沿。双栏（左 01–06、右 07–11）+ 收紧行距，
    列表高度从约 198 pt 降到约 101 pt；仅最长的一条会折行，其余仍在一条线上。 */
 .cho[data-ch="2"] .list {
@@ -40,6 +41,6 @@
 }
 /* 只在 <wbr> 处断行：篇名里的逗号/冒号后是自然短句，比在「化学世界」中间断开好读 */
 .cho[data-ch="2"] .list span { word-break: keep-all; }
-.cho[data-ch="2"] .list b { font-size: 7.5pt; }
+.cho[data-ch="2"] .list b { font-size: 7.5pt; line-height: 11pt; }
 /* 圆里的字母：章名英文按行逐字，白色 GS W 700，圆心对齐 */
 .cho .letters i { position: absolute; transform: translate(-50%, -50%); font: 700 15pt/1 "GS W", sans-serif; font-style: normal; color: var(--c-paper); }

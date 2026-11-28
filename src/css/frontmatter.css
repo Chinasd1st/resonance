@@ -62,7 +62,8 @@
 .toc-head .spark { position: absolute; left: 300pt; top: 10pt; width: 26pt; height: 26pt; }
 .toc-chapter { margin-top: calc(var(--bl) * 1.2); }
 .toc-chapter .ch { display: flex; align-items: baseline; gap: 10pt; padding-bottom: 4pt; border-bottom: var(--rule-mid) solid var(--c-blue); color: var(--c-blue); text-decoration: none; }
-.toc-chapter .ch .n { font: 700 21pt/26pt var(--ff-display); letter-spacing: -.02em; }
+/* 数字字形比汉字矮一截，基线虽对齐、视觉重心仍偏高；下移 1.5 pt 让「01」与「文学」齐平 */
+.toc-chapter .ch .n { font: 700 21pt/26pt var(--ff-display); letter-spacing: -.02em; transform: translateY(1.5pt); }
 .toc-chapter .ch .nm { font: 700 12pt/15pt "SHS", sans-serif; }
 .toc-chapter .ch .nm span { font: 500 9pt/15pt var(--ff-ui); margin-left: 8pt; letter-spacing: .06em; color: var(--c-blue-deep); }
 .toc-item { display: grid; grid-template-columns: 52pt 1fr 40pt 36pt; align-items: center; padding: 8.5pt 0; break-inside: avoid; border-bottom: var(--rule-hair) solid var(--c-gridline); color: var(--c-ink); text-decoration: none; }
