@@ -8,7 +8,7 @@
 - [ ] 把 `icc/gs_default_cmyk.icc` 占位 profile 换成印厂指定 profile（如 FOGRA39）
 - [ ] 检查 CMYK 总墨量与单色墨量上限
 - [ ] 核对 3 mm 出血与裁切线
-- [ ] 评估 Chrome 子集 Type3 字体在老 RIP 上的兼容性
+- [x] 评估 Chrome 子集 Type3 字体在老 RIP 上的兼容性 —— 已切 Noto TTF，Type 3 归零（2026-11-29）
 - [ ] 确认 1-6 照片约 120 dpi 是否可接受
 - [ ] 与印厂确认双色设计走专色还是四色输出；必要时改 `scripts/build-cmyk.mjs` 并重出 PDF
 

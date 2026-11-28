@@ -45,7 +45,7 @@ npm run all
 
 `fonts/` 共 229 MB，被 `.gitignore` 排除，克隆下来是空目录；`src/fonts.css` 引用其中 20 个文件：
 
-- **思源黑 5 个**（`SourceHanSansSC-{Light,Regular,Medium,Bold,Heavy}.otf`）与**思源宋 6 个**（`NotoSerifCJKsc-{Light,Regular,Medium,SemiBold,Bold,Black}.otf`）：从系统字体目录复制，`scripts/setup/fonts.py` 上半段就是这件事。
+- **思源黑 5 个**（`SourceHanSansSC-{Light,Regular,Medium,Bold,Heavy}.ttf`）与**思源宋 6 个**（`NotoSerifCJKsc-{Light,Regular,Medium,SemiBold,Bold,Black}.ttf`）：从 Google Fonts 的 Noto Sans SC / Noto Serif SC 可变 TTF 实例化，`scripts/setup/fonts.py` 上半段就是这件事。用 TTF 不用 OTF：Chrome 打印 CFF(OTF) 会输出 Type 3，老 RIP 有兼容风险。
 - **Google Sans 9 个**（`GSF-Text/Display/Cond-*`）：不是下载来的，是把 **Google Sans Flex 可变字体**（`GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf`）按 `(wght, wdth, opsz)` 三轴实例化出的静态 TTF——`wdth=25` 得 Cond，`opsz=12/72` 得 Text/Display。这个可变字体不随仓库分发、也不在 Google Fonts 公开目录，换机要自备同名文件，并改 `fonts.py` 里的 `UF`（默认 `%LOCALAPPDATA%\Microsoft\Windows\Fonts`）和 `ROOT`（目前是绝对路径）。
 - **`fonts/火山字型青荷_试用版/`**：书法体，只服务封面与 `ref/` 的字体反查，**正文链路不引用**，缺失不影响构建。
 
@@ -152,6 +152,6 @@ npm run all                  # build → demo → cmyk
 ## 8. 已知未完成
 
 - 2-5 第 44 页（图 3 那页）底部空约 225 pt、第 42 页有一处约 130 pt 断口，成因是竖幅肖像绕排装不下整块跳页，待调。
-- 字体仍是 Chrome 子集化的 Type3 大户（参考刊 InDesign 为 0），部分老 RIP 可能报错。
+- 字体已切 TrueType(glyf) 轮廓，PDF 中全部为 CID TrueType，无 Type 3（2026-11-29 起）。
 - `icc/gs_default_cmyk.icc` 是占位 profile，付印前应换 FOGRA39。
 - **2-10 有 14 张图没进版**：原稿把它们放在浮动图形（`mc:AlternateContent` + `wps:wsp` 的 blipFill）里，pandoc 只认 `pic:pic`，所以只转出 19 张。最明显的是「分形几何——自然模拟」那组八图（萤石 / 罗马花椰菜 / 潮汐树 / 星云 / 铋晶体 / 水晶 / 雪花 / 雨花石），现在只剩一行并列词。图都在 `docs/2-10_*.docx` 的 `word/media/` 里（`image1–7, 9–11, 28, 31–33`），需要按偏移量（`wp:positionH/V` 的 `posOffset`）还原顺序后单独补进 `scripts/config/patches.mjs` 或做成图版组件。

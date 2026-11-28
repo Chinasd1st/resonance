@@ -66,7 +66,9 @@ npm run all                                      # 出四份 PDF 到 dist/
 
 ## 字体
 
-`fonts/` 共 229 MB，不进仓库，克隆后是空目录。`scripts/setup/fonts.py` 负责备料：从系统字体目录复制思源宋 6 个、思源黑 5 个，再把 **Google Sans Flex 可变字体**按 `(wght, wdth, opsz)` 实例化成 9 个静态 `GSF-*`（该可变字体不随仓库分发，也不在 Google Fonts 公开目录，需自备）。`scripts/setup/fonts.ps1` 在此基础上顺手抓 ICC。
+`fonts/` 不进仓库，克隆后是空目录。`scripts/setup/fonts.py` 负责备料：从 Google Fonts 下载 **Noto Sans SC / Noto Serif SC 可变 TTF**（只有 `wght` 轴），实例化成思源黑 5 个、思源宋 6 个静态 TTF；再把 **Google Sans Flex 可变字体**按 `(wght, wdth, opsz)` 实例化成 13 个静态 `GSF-*` 与 `GSF-W-*`（该可变字体不随仓库分发，也不在 Google Fonts 公开目录，需自备）。`scripts/setup/fonts.ps1` 在此基础上顺手抓 ICC。
+
+用 TTF 而非 OTF 是为了避开 Chrome/Skia 的降级路径：CFF(OTF) 字体会被打印成 Type 3 字符过程，老 RIP 有兼容风险；TrueType(glyf) 轮廓则正常嵌入为 CID TrueType。Noto 与 Source Han 同源，字宽实测一致。
 
 字体缺失**不会**让构建失败——Chrome 静默回退到系统字体，页数照旧、字形全错。备好后跑 `powershell -File scripts/setup/envcheck.ps1`，工具链、20 个字体文件、ICC、构建缓存一次看全。
 
