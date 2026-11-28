@@ -48,13 +48,13 @@ export function frontMatter(articles) {
         <dt>出品</dt><dd>浙江省桐乡市高级中学<br>音乐社 × 化学社 × 哲学社 × 新闻社 × 数学社</dd>
         <dt>主编</dt><dd>许恺颉</dd>
         <dt>指导老师</dt><dd>陆佳瑜</dd>
-        <dt>编者</dt><dd>陈安浙　钱成昊　钱东成　夏宁　章茹涵</dd>
+        <dt>编者</dt><dd>陈安浙、钱成昊、钱东成、夏宁、章茹涵</dd>
         <dt>美术</dt><dd>宋静弘</dd>
-        <dt>排版</dt><dd>赵奕辉</dd>
+        <dt>排版</dt><dd>赵奕辉、高楚轩</dd>
         <dt>印务</dt><dd>章茹涵</dd>
         <dt>开本</dt><dd>A4（210 × 297 mm）</dd>
         <dt class="grp">封面 · 封底</dt>
-        <dt>图片</dt><dd>编辑部提供</dd>
+        <dt>摄影</dt><dd>Kseniia Ilinykh（unsplash.com）</dd>
         <dt class="grp">篇目配图</dt>
         ${Object.keys(ART_PHOTO).map(id => `<dt>${id}</dt><dd>${esc(ART_PHOTO[id].credit)}，${ccLine(ART_PHOTO[id].lic)}${ART_PHOTO[id].note ? `<em>；${esc(ART_PHOTO[id].note)}</em>` : ''}</dd>`).join('')}
         <dt class="grp">章扉页照片</dt>
@@ -71,7 +71,7 @@ export function frontMatter(articles) {
           <span class="lic-url">creativecommons.org/licenses/by-nc-sa/4.0</span>
         </div>
       </div>
-      <p class="lic-note">篇目配图与章扉页照片按各自原始许可单独授权，不受本条约束。</p>
+      <p class="lic-note">封面配图、篇目配图与章扉页照片按各自原始许可单独授权，不受本条约束。</p>
     </div>
   </div>
   <div class="page fm fm-toc" id="fm-5">

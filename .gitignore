@@ -19,6 +19,9 @@ fonts/
 scripts/_*
 build/_*
 
+# 封面源文件（体积较大，暂不入库）
+cover.psd
+
 # 系统
 Thumbs.db
 desktop.ini
