@@ -26,7 +26,7 @@ import { bookHtml } from './content/book.mjs';
 import { renderChapterArt } from './content/chapter.mjs';
 import { overlayHtml } from './overlay/sheets.mjs';
 import { artSheets, renderArt } from './overlay/art.mjs';
-import { TITLE_ORB, COVER_PHOTO, COVER_ENDPAPER, coverFront, coverBack } from './config/photos.mjs';
+import { TITLE_ORB, COVER_ENDPAPER } from './config/photos.mjs';
 
 const only = onlyIds();
 const reuse = opt('reuse', '');
@@ -106,15 +106,19 @@ console.log('art pos', JSON.stringify(pos));
 const { out: arts, specs: artSpecs } = artSheets(map, pos);
 // 正扉页（第 3 页，暗码 i）：光球底图垫在正文下面
 artSpecs.push(['title-orb', TITLE_ORB]);
-const fullImg = name => `<img class="artimg" src="art/${name}.jpg" style="left:0;top:0;width:216mm;height:303mm" alt="">`;
+const fullImg = (name, ext = 'jpg') => `<img class="artimg" src="art/${name}.${ext}" style="left:0;top:0;width:216mm;height:303mm" alt="">`;
 arts[map.dests['fm-3'] || 3] = { html: fullImg('title-orb') };
-// 封面 · 封二 · 封三 · 封底：满版底图，不出页码、书眉、色标
+// 封面 / 封底：直接用根目录的成品图（文字已烧在图里），只在 overlay 满版铺图
+fs.mkdirSync(B('art'), { recursive: true });
+fs.copyFileSync(at('cover.png'), B('art/cover-front.png'));
+fs.copyFileSync(at('back.png'), B('art/cover-back.png'));
+// 封二 / 封三 · 封面 / 封底：满版底图，不出页码、书眉、色标
 const bare = { noFolio: true, noRh: true, noTab: true };
-artSpecs.push(['cover-front', coverFront(at(COVER_PHOTO.src))], ['cover-endpaper', COVER_ENDPAPER], ['cover-back', coverBack(at(COVER_PHOTO.src))]);
-arts[map.dests['fm-cover'] || 1] = { html: fullImg('cover-front'), ...bare };
+artSpecs.push(['cover-endpaper', COVER_ENDPAPER]);
+arts[map.dests['fm-cover'] || 1] = { html: fullImg('cover-front', 'png'), ...bare };
 arts[map.dests['fm-ifc'] || 2] = { html: fullImg('cover-endpaper'), ...bare };
 const back = map.dests['back-cover'] || map.pages;
-arts[back] = { html: fullImg('cover-back'), ...bare };
+arts[back] = { html: fullImg('cover-back', 'png'), ...bare };
 // 末篇与封底之间的空页 = 封三（只看末篇开篇之后，章扉页同样没有正文字，不能算进来）
 const lastStart = Math.max(...Object.entries(map.dests).filter(([k]) => k.startsWith('a-')).map(([, p]) => p));
 for (const p of map.blank || []) if (p > lastStart && p < back) arts[p] = { html: fullImg('cover-endpaper'), ...bare };

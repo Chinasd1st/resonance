@@ -1,26 +1,6 @@
 /* 序言页：封面、封二、正扉页、版权页、目录（两页），以及书末封底。目录页码由 build.mjs 第二遍打印前回填。 */
 /* ======================= FRONT MATTER ======================= */
-/* 1 · 封面（右页）：满版底图在 overlay（scripts/art/cover-art.py）——上部冰蓝纸 + 制图网格，
-   下部信号蓝满版，蓝晒蕨叶以半调网从蓝区长进纸区，跨界处正负反转；这里只排字。
-   版心坐标：分界线在出血页 y = 100 mm，即版心 y = 77 mm ≈ 218 pt。上区蓝字、下区纸白字。 */
-.fm-cover { color: var(--c-blue); }
-.fm-cover .wm { position: absolute; left: -3pt; top: -10pt; font: 900 104pt/90pt "GS W", sans-serif; letter-spacing: -.01em; }
-.fm-cover .wm span { display: block; }
-.fm-cover .wm .spark { position: absolute; left: 214pt; top: 16pt; width: 46pt; height: 46pt; }
-.fm-cover .sub { position: absolute; left: 0; top: 178pt; display: flex; align-items: baseline; gap: 12pt; color: var(--c-blue-deep); }
-.fm-cover .sub b { font: 700 15pt/22.5pt "SHS", sans-serif; letter-spacing: .5em; }
-.fm-cover .sub span { font: 500 10pt/15pt var(--ff-ui); letter-spacing: .06em; }
-.fm-cover .issue { position: absolute; right: 0; top: 0; display: flex; flex-direction: column; align-items: flex-end; }
-.fm-cover .issue b { font: 400 28pt/32pt "GS W", sans-serif; letter-spacing: .2em; margin-right: -.2em; }
-.fm-cover .issue i { display: block; width: 80pt; height: var(--rule-mid); background: var(--c-blue); margin: 6pt 0 7pt; }
-.fm-cover .issue span { font: 400 12pt/15pt "GS W", sans-serif; letter-spacing: .3em; margin-right: -.3em; }
-.fm-cover .def { position: absolute; right: 0; top: 78pt; width: 132pt; margin: 0; text-align: right; font: 400 7pt/10.5pt var(--ff-ui); color: var(--c-blue-deep); }
-.fm-cover .foot { position: absolute; left: 0; bottom: 0; color: var(--c-paper); }
-.fm-cover .foot b { display: block; font: 700 11pt/18pt "SHS", sans-serif; letter-spacing: .14em; }
-.fm-cover .foot span { display: block; font: 400 8pt/15pt "SHS", sans-serif; letter-spacing: .06em; }
-.fm-cover .dots, .fm-back .dots { display: flex; gap: 4pt; margin-bottom: 7.5pt; }
-.fm-cover .dots i, .fm-back .dots i { display: block; width: 8pt; height: 8pt; border-radius: 50%; border: var(--rule-thin) solid var(--c-paper); }
-.fm-cover .sj { position: absolute; right: 0; bottom: 0; text-align: right; font: 700 8pt/11.25pt var(--ff-ui); letter-spacing: .24em; margin-right: -.24em; color: var(--c-paper); }
+/* 1 · 封面（右页）：根目录 cover.png 成品图满版铺在 overlay，文字已烧在图里，这里不留字。 */
 
 /* 2 · 封二：只有底图（冰蓝纸 + 四角套准线），正文层留空 */
 
@@ -115,17 +95,5 @@
    Chrome 打印不认 break-before: left，奇偶由 build.mjs 补封三（.fm-ibc）保证。
    两者都只用 break-before：前一页可能是不带 break-after 的 .article，双强制分页会多吐空白页 */
 .fm-ibc { break-before: page; break-after: auto; }
-.fm-back { break-before: page; break-after: auto; color: var(--c-blue); }
-.fm-back .mark { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8pt; }
-.fm-back .mark b { font: 900 22pt/30pt "GS W", sans-serif; letter-spacing: -.01em; }
-.fm-back .mark .spark { width: 16pt; height: 16pt; }
-.fm-back .mark span { font: 700 10pt/15pt "SHS", sans-serif; letter-spacing: .4em; color: var(--c-blue-deep); }
-.fm-back .quote { position: absolute; left: 0; top: 90pt; width: 300pt; padding-top: 11pt; border-top: var(--rule-mid) solid var(--c-blue); }
-.fm-back .quote .en { font: 700 34pt/40pt var(--ff-display); letter-spacing: -.02em; }
-.fm-back .quote .cn { margin-top: var(--bl); font: 700 12pt/22.5pt "SHS", sans-serif; letter-spacing: .08em; color: var(--c-blue-deep); }
-.fm-back .foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; color: var(--c-paper); }
-.fm-back .foot b { display: block; font: 700 10pt/15pt "SHS", sans-serif; letter-spacing: .14em; }
-.fm-back .foot span { display: block; font: 400 8pt/15pt "SHS", sans-serif; letter-spacing: .06em; }
-.fm-back .foot .r { text-align: right; }
-.fm-back .foot .r b { font: 700 8pt/15pt var(--ff-ui); letter-spacing: .16em; }
-.fm-back .foot .r span { font: 400 7.5pt/15pt var(--ff-ui); letter-spacing: .08em; }
+/* 封底：根目录 back.png 成品图满版铺在 overlay，文字已烧在图里，这里只保证单独起页。 */
+.fm-back { break-before: page; break-after: auto; }
