@@ -154,5 +154,4 @@ npm run all                  # build → demo → cmyk
 - 2-5 第 44 页（图 3 那页）底部空约 225 pt、第 42 页有一处约 130 pt 断口，成因是竖幅肖像绕排装不下整块跳页，待调。
 - 字体仍是 Chrome 子集化的 Type3 大户（参考刊 InDesign 为 0），部分老 RIP 可能报错。
 - `icc/gs_default_cmyk.icc` 是占位 profile，付印前应换 FOGRA39。
-- 2-2 的“韦伯常数”表格在源 docx 里是合并单元格，pandoc 转出后每行重复文字，尚未改成三线表。
 - **2-10 有 14 张图没进版**：原稿把它们放在浮动图形（`mc:AlternateContent` + `wps:wsp` 的 blipFill）里，pandoc 只认 `pic:pic`，所以只转出 19 张。最明显的是「分形几何——自然模拟」那组八图（萤石 / 罗马花椰菜 / 潮汐树 / 星云 / 铋晶体 / 水晶 / 雪花 / 雨花石），现在只剩一行并列词。图都在 `docs/2-10_*.docx` 的 `word/media/` 里（`image1–7, 9–11, 28, 31–33`），需要按偏移量（`wp:positionH/V` 的 `posOffset`）还原顺序后单独补进 `scripts/config/patches.mjs` 或做成图版组件。
