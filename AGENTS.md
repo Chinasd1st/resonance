@@ -46,7 +46,7 @@ npm run all
 `fonts/` 共 229 MB，被 `.gitignore` 排除，克隆下来是空目录；`src/fonts.css` 引用其中 20 个文件：
 
 - **思源黑 5 个**（`SourceHanSansSC-{Light,Regular,Medium,Bold,Heavy}.ttf`）与**思源宋 6 个**（`NotoSerifCJKsc-{Light,Regular,Medium,SemiBold,Bold,Black}.ttf`）：从 Google Fonts 的 Noto Sans SC / Noto Serif SC 可变 TTF 实例化，`scripts/setup/fonts.py` 上半段就是这件事。用 TTF 不用 OTF：Chrome 打印 CFF(OTF) 会输出 Type 3，老 RIP 有兼容风险。
-- **Google Sans 9 个**（`GSF-Text/Display/Cond-*`）：不是下载来的，是把 **Google Sans Flex 可变字体**（`GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf`）按 `(wght, wdth, opsz)` 三轴实例化出的静态 TTF——`wdth=25` 得 Cond，`opsz=12/72` 得 Text/Display。这个可变字体不随仓库分发、也不在 Google Fonts 公开目录，换机要自备同名文件，并改 `fonts.py` 里的 `UF`（默认 `%LOCALAPPDATA%\Microsoft\Windows\Fonts`）和 `ROOT`（目前是绝对路径）。
+- **Google Sans 13 个**（9 个 `GSF-Text/Display/Cond-*` + 4 个 `GSF-W-*`）：把 **Google Sans Flex v5 可变字体**按 `(wght, wdth, opsz)` 三轴实例化出的静态 TTF——`wdth=25` 得 Cond，`opsz=12/72` 得 Text/Display。官方 raw 地址写进 `scripts/setup/fonts.py`，自动下载，无需自备；v5 已移除 `GRAD` 轴，勿在 CSS 里写 `font-variation-settings: 'GRAD'`。
 - **`fonts/火山字型青荷_试用版/`**：书法体，只服务封面与 `ref/` 的字体反查，**正文链路不引用**，缺失不影响构建。
 
 字体缺一个不会报错：Chrome 静默回退到系统字体，页数照旧、文字全变，构建照样「成功」。所以「跑通了」不等于「字体对」——要么跑 `envcheck.ps1` 看清单，要么看 PDF 里实际嵌入的字体名。
