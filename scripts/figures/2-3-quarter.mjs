@@ -1,5 +1,5 @@
 // 2-3　正方形四等分（原文：4 个 ½a）
-import { C, T, r2 } from './svg.mjs';
+import { C, T, M, r2 } from './svg.mjs';
 
 export function fig23square() {
   const W = 155, H = 100.7;
@@ -17,11 +17,11 @@ export function fig23square() {
   // 下方括线：左「整体 a」
   const yb = top + 58;
   s += `<path d="M6 ${r2(yb + 2.5)}v3.5h58v-3.5" fill="none" stroke="${C.k70}" stroke-width="0.45"/>`;
-  s += T(35, yb + 13.4, 'a', { size: 6.8, fill: C.ink });
+  s += M(35, yb + 13.4, 'a', { size: 6.8 });
   // 右侧只标「单个小方格的边长 ½a」：原稿把 ½a 的括线横跨了四个格，
   // 但四格整体仍是 a，½a 指的是一个格 —— 括线必须只覆盖左上那一格
   const cellW = (58 - 2.4) / 2;
   s += `<path d="M91 ${r2(yb + 2.5)}v3.5h${r2(cellW)}v-3.5" fill="none" stroke="${C.blueDeep}" stroke-width="0.45"/>`;
-  s += T(91 + cellW / 2, yb + 13.4, '½a', { size: 6.6, fill: C.ink });
+  s += M(91 + cellW / 2, yb + 13.4, '\\tfrac{1}{2}a', { size: 6.6 });
   return { vw: W, vh: H, body: s };
 }
