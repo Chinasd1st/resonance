@@ -124,25 +124,29 @@ export const TEXT_FIX = {
     ],
     [
       '<img src="media/2-10/media/image22.jpeg" style="width:1.31181in;height:1.75in" alt="4af92bdd8d6ec932cef595744018477e301" /><img src="media/2-10/media/image23.png" style="width:2.89653in;height:1.71944in" alt="截图20261122102307" />',
-      '<img src="media/2-10/media/image23.png" style="width:2.89653in;height:1.71944in" alt="" /><img src="media/2-10/media/image22.jpeg" style="width:1.31181in;height:1.75in" alt="" />',
+      // 树木两图：Unsplash（Luca Bravo 秋林 / Mykyta Martynenko 蕨叶），替换原稿的低清网图
+      '<img src="../assets/articles/2-10-tree-1.jpg" style="width:2.9in;height:1.933in" alt="" />'
+      + '<img src="../assets/articles/2-10-tree-2.jpg" style="width:1.5in;height:2in" alt="" />',
+    ],
+    [
+      '<p><strong>图片来源：网络</strong></p>\n<p><img src="media/2-10/media/image24.png"',
+      '<p class="figsrc">图片：Luca Bravo、Mykyta Martynenko（Unsplash）</p>\n<p><img src="media/2-10/media/image24.png"',
     ],
     ['</p>\n<p><img src="media/2-10/media/image27.jpeg"', '<img src="media/2-10/media/image27.jpeg"'],
-    // pandoc 完全看不见的两张：28（网络实拍，竖幅截图）与 31/32/33（程序输出的三张山）。
-    // 它们原本和 29/30 混在同一段浮动图形里，只能按位置补回去。
-    // 注意 find 不能写进「还没有出现在 HTML 里」的 img ——那正是 2-10 早先五处 miss 的原因
-    ['<p><img src="media/2-10/media/image29.png"',
-      '<p>话不多说，直接看图像：</p>\n<p><img src="media/2-10/media/image29.png"'],
-    ['alt="截图20261122140916" />',
-      'alt="截图20261122140916" /><img src="media/2-10/media/image28.png" style="width:1.43403in;height:2.01875in" alt="" />'],
+    // 群山三图：Unsplash（Rohit Tandon / Gantavya Bhatt / Sam Ferrara），替换原稿的三张网图
+    ['<p><img src="media/2-10/media/image29.png" style="width:1.99722in;height:1.57917in" alt="截图20261122140729" /><img src="media/2-10/media/image30.png" style="width:1.7125in;height:1.58056in" alt="截图20261122140916" /></p>',
+      '<p>话不多说，直接看图像：</p>'
+      + '\n<p><img src="../assets/articles/2-10-mtn-1.jpg" style="width:2.2in;height:1.467in" alt="" />'
+      + '<img src="../assets/articles/2-10-mtn-2.jpg" style="width:2.2in;height:1.467in" alt="" />'
+      + '<img src="../assets/articles/2-10-mtn-3.jpg" style="width:2.2in;height:1.467in" alt="" /></p>'],
     [
       '<p><strong>图片来源：网络</strong></p>\n<p><strong>图片来源：程序生成</strong></p>',
-      '<p class="figsrc">图片来源：网络</p>'
+      '<p class="figsrc">图片：Rohit Tandon、Gantavya Bhatt、Sam Ferrara（Unsplash）</p>'
       + '\n<p><img src="media/2-10/media/image31.jpeg" style="width:2.53333in;height:2.53333in" alt="山峰模拟.半山.(10 2 1 0 30 (0 255 0))" />'
       + '<img src="media/2-10/media/image32.jpeg" style="width:2.41111in;height:2.41111in" alt="山峰模拟.半山.(100 1 0.9 π÷2 25 (0 193 92))" />'
       + '<img src="media/2-10/media/image33.png" style="width:2.42639in;height:2.42639in" alt="山峰模拟.半山.(100 1 1 π 50 (0 152 0))" /></p>'
       + '\n<p class="figsrc">图片来源：程序生成</p>',
     ],
-    ['<p><strong>图片来源：网络</strong></p>', '<p class="figsrc">图片来源：网络</p>'],
     ['<p><strong>图片来源：程序生成</strong></p>', '<p class="figsrc">图片来源：程序生成</p>'],
   ],
   '2-11': [
