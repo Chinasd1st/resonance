@@ -1,6 +1,7 @@
 # TODO
 
-> 当前基线：`main` @ `2684159`，70 页，四份 PDF 已重出（screen / print-rgb / print-cmyk / demo）。
+> 当前基线：`main` @ `fe18409`，70 页；`dist/` 里 screen 与 print-rgb 是本轮构建产物，
+> demo / cmyk 还是上一版，交付前需要 `npm run release` 重出。
 > 排印主体已完成，项目处于「数字清样完成 → 印前签核」阶段。下面按优先级列剩余事项。
 
 ## 1. 印前签核（P0）
@@ -11,6 +12,7 @@
 - [x] 评估 Chrome 子集 Type3 字体在老 RIP 上的兼容性 —— 已切 Noto TTF，Type 3 归零（2026-11-29）
 - [ ] 确认 1-6 照片约 120 dpi 是否可接受
 - [ ] 与印厂确认双色设计走专色还是四色输出；必要时改 `scripts/build-cmyk.mjs` 并重出 PDF
+- [ ] 用最终版重出 demo / cmyk（当前两份派生件落后于正文层）
 
 ## 2. 授权与署名（P1）
 
@@ -21,19 +23,20 @@
 ## 3. 全书终校（P1）
 
 - [ ] 用 screen + demo 版逐页看 70 页清样
-- [ ] 重点复查 2-5 页底留白与断口、末页自然留白是否合理
+- [ ] 重点复查 2-5 页底留白与断口、末页自然留白是否合理（图 3 已换成关系图，第 45 页需重看）
 - [ ] 检查图表跨页、标点孤行、书眉页码、目录与章扉页序号对齐
 - [ ] 汇总问题后批量修，避免改一处构建一次
 
 ## 4. 文档同步（P2）
 
-- [ ] `AGENTS.md` 中「65 页」改为 70 页
-- [ ] `AGENTS.md` 中「2-10 有 14 张图没进版」删除或改为已修复（`convert.ps1` 已整包解 media）
-- [ ] 检查 `README.md`、`agent/*.md`、`DESIGN-TOKENS.md` 里的旧封面、旧页数、旧流程描述并更新
+- [x] 页数 65 → 70：`AGENTS.md`、`agent/style.md`、`agent/setup.md`、`agent/git.md`、`DESIGN-TOKENS.md` 已改
+- [x] `AGENTS.md` 的 2-10 缺图条目已按实际状态改写（媒体已全部解出，缺的是排位）
+- [x] 新增 `.gitattributes`（text=auto + eol=crlf），工作区统一 CRLF
 
 ## 5. 源文件与依赖归档（P2）
 
-- [ ] 确定 `cover.psd`（77 MB，已加入 `.gitignore`）的长期存放位置
+- [x] PSD 归位：`cover.psd` / `back.psd` 移到 `temp/origin/`，`.gitignore` 改为 `*.psd`
+- [ ] 确认 `temp/origin`（原始程序、照片、PSD）是否需要随仓库单独备份
 - [ ] 按 README 确认字体齐备，确保换机器可重建
 - [ ] 整理 `assets/`、`icc/`、`fonts/` 的获取方式
 

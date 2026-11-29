@@ -10,9 +10,9 @@
 
 ## 1. 这是什么
 
-《共鸣 RESONANCE》校刊的排版工程：把作者交来的 Word 稿，排成可付印的 PDF。不是内容管理系统，也不是网站——所有代码都服务于“把 21 篇 docx 排成一本 65 页、蓝橙双色的刊物”。
+《共鸣 RESONANCE》校刊的排版工程：把作者交来的 Word 稿，排成可付印的 PDF。不是内容管理系统，也不是网站——所有代码都服务于“把 21 篇 docx 排成一本 70 页、蓝橙双色的刊物”。
 
-**当前基线**：21 篇稿件、2 章（`1` 文学 10 篇 / `2` 交叉 11 篇）、6 页罗马页码前置页 + 59 页正文，共 **65 页**；产物四份：`dist/resonance-screen.pdf`（阅读版）、`-print-rgb.pdf`（付印，3 mm 出血）、`-print-cmyk.pdf`（DeviceCMYK + OutputIntent）、`-demo.pdf`（叠水印的试读版）。
+**当前基线**：21 篇稿件、2 章（`1` 文学 10 篇 / `2` 交叉 11 篇）、6 页罗马页码前置页 + 64 页正文，共 **70 页**；产物四份：`dist/resonance-screen.pdf`（阅读版）、`-print-rgb.pdf`（付印，3 mm 出血）、`-print-cmyk.pdf`（DeviceCMYK + OutputIntent）、`-demo.pdf`（叠水印的试读版）。
 
 ## 2. 环境与初始化（克隆后第一件事）
 
@@ -146,7 +146,7 @@ npm run all                  # build → demo → cmyk
 ## 7. 验收方式
 
 - 只认渲染出来的 PDF：`pypdfium2` 把页面渲成 PNG 打开看（`pdf[i].render(scale=2).to_pil().save(...)`），逐项看版式；不要用 DOM 尺寸代替目检，也不要每改一行就截图刷屏。
-- 每次重建确认 **65 页**、`mathErrors` 为空、无 `TEXT_FIX miss` / `FIG_REF miss`。改结构（拆分模块、重排 CSS）后再加一道 `npm run diff -- <旧.pdf> <新.pdf>`：逐页像素零差异才算没动版式。
+- 每次重建确认 **70 页**、`mathErrors` 为空、无 `TEXT_FIX miss` / `FIG_REF miss`。改结构（拆分模块、重排 CSS）后再加一道 `npm run diff -- <旧.pdf> <新.pdf>`：逐页像素零差异才算没动版式。
 - 不测量字符坐标来判断“有没有被裁”，先看渲染结果。
 
 ## 8. 已知未完成
@@ -154,4 +154,4 @@ npm run all                  # build → demo → cmyk
 - 2-5 第 44 页（图 3 那页）底部空约 225 pt、第 42 页有一处约 130 pt 断口，成因是竖幅肖像绕排装不下整块跳页，待调。
 - 字体已切 TrueType(glyf) 轮廓，PDF 中全部为 CID TrueType，无 Type 3（2026-11-29 起）。
 - `icc/gs_default_cmyk.icc` 是占位 profile，付印前应换 FOGRA39。
-- **2-10 有 14 张图没进版**：原稿把它们放在浮动图形（`mc:AlternateContent` + `wps:wsp` 的 blipFill）里，pandoc 只认 `pic:pic`，所以只转出 19 张。最明显的是「分形几何——自然模拟」那组八图（萤石 / 罗马花椰菜 / 潮汐树 / 星云 / 铋晶体 / 水晶 / 雪花 / 雨花石），现在只剩一行并列词。图都在 `docs/2-10_*.docx` 的 `word/media/` 里（`image1–7, 9–11, 28, 31–33`），需要按偏移量（`wp:positionH/V` 的 `posOffset`）还原顺序后单独补进 `scripts/config/patches.mjs` 或做成图版组件。
+- **2-10 的「分形几何——自然模拟」八图仍只是词**：雨花石 / 雪花 / 水晶 / 铋晶体 / 星云 / 萤石 / 潮汐树 / 罗马花椰菜在原稿里是浮动图形（`mc:AlternateContent` + `wps:wsp` 的 blipFill），pandoc 只认 `pic:pic`。`convert.ps1` 现已整包解出 `word/media/`（33 个文件），缺的是排位：按 `wp:positionH/V` 的 `posOffset` 还原顺序，补进 `scripts/config/patches.mjs` 或做成图版组件。

@@ -9,7 +9,7 @@
 - 重构与行为变更**分开**：`refactor`（不改产物）与 `fix` / `feat`（改产物）不能混。
 - 版式改动按篇/按版块拆：`fix(1-2)`、`feat(1-6)` 各自一个提交，不要「一次改三篇」。
 - 规范、文档、依赖各自成提交；不要顺手把文档塞进版式提交。
-- 拆不动的大改动（如整目录模块化）也要保证：**提交前 `npm run build` 通过、65 页、`mathErrors` 为空**。
+- 拆不动的大改动（如整目录模块化）也要保证：**提交前 `npm run build` 通过、70 页、`mathErrors` 为空**。
 
 ## 2. Conventional Commits
 
@@ -73,7 +73,7 @@ src/transform.js 不再存在，页面按 src/assets.mjs 注入 src/js/*.js。
 
 > 构建按「一批」算：同一轮改动拆成多个提交时，在**动手写提交信息之前构建一次**、核对完再按序提交，不要每个提交各建一次（见 `setup.md` §5.1）。
 
-1. `npm run build` 通过；页数 58、`mathErrors` 为空、无 `TEXT_FIX miss` / `FIG_REF miss`。
+1. `npm run build` 通过；页数 70、`mathErrors` 为空、无 `TEXT_FIX miss` / `FIG_REF miss`。
 2. 版式改动跑了 `npm run diff -- 旧.pdf 新.pdf`，差异能逐条解释。
 3. `git status` 里没有不该进仓库的东西（`build/`、`dist/`、`fonts/`、日志、临时 PNG）。
 4. 提交信息里不写「修好了」「优化了一下」这类不可检索的话。
