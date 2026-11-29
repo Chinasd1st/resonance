@@ -22,6 +22,7 @@ import { runPy } from './lib/run.mjs';
 import { onlyIds, opt, flag } from './lib/cli.mjs';
 import { launchChrome, openBook, printHtml, BOOK_PDF } from './lib/browser.mjs';
 import { loadArticles } from './content/articles.mjs';
+import { ensureAssets } from './figures/assets.mjs';
 import { bookHtml } from './content/book.mjs';
 import { renderChapterArt } from './content/chapter.mjs';
 import { overlayHtml } from './overlay/sheets.mjs';
@@ -47,6 +48,9 @@ if (keepBody && !fs.existsSync(B('pagemap.json'))) {
 if (keepOverlay && !fs.existsSync(B('overlay.pdf'))) {
   throw new Error('--reuse=overlay 需要 build/overlay.pdf，先跑一次完整构建');
 }
+
+// 位图资产按哈希复用：脚本/参数没变就不重跑 python（--no-figs 跳过，--figs-force 强渲）
+if (!flag('no-figs')) ensureAssets({ force: flag('figs-force') });
 
 const { all, rendered } = loadArticles({ only });
 

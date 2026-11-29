@@ -66,7 +66,7 @@
 .toc-chapter .ch .n { font: 700 21pt/26pt var(--ff-display); letter-spacing: -.02em; transform: translateY(1.5pt); }
 .toc-chapter .ch .nm { font: 700 12pt/15pt "SHS", sans-serif; }
 .toc-chapter .ch .nm span { font: 500 9pt/15pt var(--ff-ui); margin-left: 8pt; letter-spacing: .06em; color: var(--c-blue-deep); }
-.toc-item { display: grid; grid-template-columns: 52pt 1fr 40pt 36pt; align-items: center; padding: 8.5pt 0; break-inside: avoid; border-bottom: var(--rule-hair) solid var(--c-gridline); color: var(--c-ink); text-decoration: none; }
+.toc-item { display: grid; grid-template-columns: 52pt 1fr 40pt 36pt; align-items: center; padding: 6pt 0; break-inside: avoid; border-bottom: var(--rule-hair) solid var(--c-gridline); color: var(--c-ink); text-decoration: none; }
 /* 四列全部垂直居中：序号、标题块（含作者名）、圆点、页码各自在整行内居中 */
 .toc-item .n { font: 700 16pt/1 var(--ff-display); color: var(--c-blue); letter-spacing: -.02em; font-feature-settings: "tnum" 1, "pnum" 0; }
 .toc-item .t { font: 500 10pt/15pt "SHS", sans-serif; font-feature-settings: "palt"; }

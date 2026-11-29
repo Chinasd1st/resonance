@@ -17,6 +17,8 @@ export const SWAP_IMG = {
 // 只改 width 会把图纵向拉长（原稿的 height 写在行内样式里）
 export const FIG_W = {
   '2-2': { 'image1.png': [5.5, 3.924] },
+  // 2-5 图 3：AI 星形图换成五平均数关系图，横向铺开才能放下四列式子
+  '2-5': { 'image2.jpeg': 5.2 },
   // 2-3：三张右绕排图收窄让正文回宽；四联图限高 76pt 使整篇回到三页
   '2-3': {
     'image1.jpeg': [1.85, 1.407],
@@ -142,13 +144,18 @@ export const TEXT_FIX = {
       + '<img src="media/2-11/media/image5.png" style="width:1.33681in;height:1.19028in" alt="" /></p>'
       + '\n<p class="figlabel">反应前　反应后</p>\n<p class="figsrc">图片来源：实拍</p>',
     ],
-    // BZ 反应两张网络实拍图从段首合并至段后并排
+    // BZ 反应改用 Meiji University 的实拍（National Geographic），单幅排在图后；
+    // 原稿的两张网络截图（image8/image9）不再使用
     [
       '<p><img src="media/2-11/media/image8.png" style="width:2.17708in;height:2.27986in" alt="截图20261121205838" />BZ反应是一类著名的化学振荡反应，有许多不同的版本，下面以铈作催化剂时，丙二酸在稀硫酸水溶液中被溴酸盐氧化的反应为例，给出反应现象展示：</p>'
       + '\n<p><img src="media/2-11/media/image9.png" style="width:2.78472in;height:2.27639in" alt="截图20261121205838" /></p>',
       '<p>BZ反应是一类著名的化学振荡反应，有许多不同的版本，下面以铈作催化剂时，丙二酸在稀硫酸水溶液中被溴酸盐氧化的反应为例，给出反应现象展示：</p>'
-      + '\n<p><img src="media/2-11/media/image8.png" style="width:2.17708in;height:2.27986in" alt="" />'
-      + '<img src="media/2-11/media/image9.png" style="width:2.78472in;height:2.27639in" alt="" /></p>',
+      + '\n<p><img src="../assets/articles/2-11-bz.jpg" style="width:5.2in" alt="BZ 反应的靶形波" /></p>',
+    ],
+    // 图源：原稿写「图片来源：网络」，换成新图的授权说明
+    [
+      '<p><strong>图片来源：网络</strong></p>\n<p>下面给出程序对该反应现象的不准确模拟效果：</p>',
+      '<p class="figsrc">图片：Meiji University（National Geographic）</p>\n<p>下面给出程序对该反应现象的不准确模拟效果：</p>',
     ],
     // 程序② 的「图片来源：程序生成」错排在图前，移到两图之后
     [
@@ -158,16 +165,30 @@ export const TEXT_FIX = {
       + '\n<p class="figsrc">图片来源：程序生成</p>'
       + '\n<p class="pnote">注：由于程序基于正弦函数',
     ],
+    // 程序①的两张效果图改用 Python 源码的逐格原地模拟（bz_exact.py）渲染，
+    // 300 ppi PNG；坐标轴贴住数据，图 10 只取中心 ±360。
+    [
+      '<img src="media/2-11/media/image10.jpeg" style="width:3.32431in;height:3.32431in" alt="bz 1" />',
+      '<img src="../assets/articles/2-11-bz-flow-9.png" style="width:3.32431in;height:3.32431in" alt="" />',
+    ],
+    [
+      '<img src="media/2-11/media/image11.jpeg" style="width:3.38958in;height:3.38958in" alt="截图20261101154407" />',
+      '<img src="../assets/articles/2-11-bz-flow-10.png" style="width:3.38958in;height:3.38958in" alt="" />',
+    ],
     // 清理临时截图文件名，使图注编号与同组其余图统一
     ['alt="C:/Users/Pi/Desktop/Video/碱 颜色变化 2(1).png碱 颜色变化 2(1)"', 'alt=""'],
-    ['alt="bz 1"', 'alt=""'],
     ['<p>实验原理：</p>', '<p class="keepnext">实验原理：</p>'],
     ['<p>颜色分析：</p>', '<p class="keepnext">颜色分析：</p>'],
-    ['<p><strong>图片来源：网络</strong></p>', '<p class="figsrc">图片来源：网络</p>'],
     ['<p><strong>图片来源：程序生成</strong></p>', '<p class="figsrc">图片来源：程序生成</p>'],
     // 两处「注：」是图下的小注，不是文末注释块
     ['<p>注：每次渲染都取用一种规则', '<p class="pnote">注：每次渲染都取用一种规则'],
   ],
+  // 1-7：正文写到「翻开笔记本」，紧跟一张爷爷的手稿内页；随文走，不占整页
+  '1-7': [[
+    '我已过世的爷爷。</p>',
+    '我已过世的爷爷。</p>'
+    + '\n<p><img src="../assets/articles/1-7-notebook.jpg" style="width:2.2in" alt="爷爷的笔记本内页" /></p>',
+  ]],
   // 1-9：原稿分节号跳过了 2（1、3、4…），按连续序号重排；
   // 番外一标题自带一个冒号，下一段又单独排了一个「：」，删掉重复的那段
   '1-9': [

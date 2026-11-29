@@ -11,6 +11,12 @@ fonts/
 .env
 .env.local
 
+# 作者原始素材与试排中间物：不进仓库
+temp/
+
+# 重绘插图的预览图（npm run figs 的产物）
+scripts/figures/out/
+
 # 排版工具的临时文件：Word 锁文件、草稿脚本、试排产物
 ~$*.docx
 ~$*.doc
@@ -19,8 +25,8 @@ fonts/
 scripts/_*
 build/_*
 
-# 封面源文件（体积较大，暂不入库）
-cover.psd
+# 设计源文件（体积较大，暂不入库）
+*.psd
 
 # 系统
 Thumbs.db

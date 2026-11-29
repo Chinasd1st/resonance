@@ -36,7 +36,9 @@ DOCX ──pandoc──▶ HTML 片段 ──node scripts/build.mjs──▶ boo
 | `scripts/build-cmyk.mjs` | Ghostscript 转 DeviceCMYK + 挂 ICC |
 | `agent/` | 规范：`git.md` 提交、`style.md` 样式、`setup.md` 依赖与初始化、`architecture.md` 调用链路 |
 | `DESIGN-TOKENS.md` | 版式规范：本仓库的取值都必须能在这里找到出处 |
-| `legacy/` | 旧版封面、版式源文件（PSD / AI / INDD），仅备查 |
+| `assets/` | 成品用的压缩插图；`articles/` 是随文图 |
+| `legacy/` | 旧版封面、版式源文件（AI / INDD），仅备查；PSD 体积大，不入库 |
+| `temp/` | 作者原始素材（原始程序、照片、PSD）与试排中间物，不入库 |
 | `ref/` | 上一期成品（`2025-autumn-issue-cn.pdf`）与字体反查记录 `font-audit.py`、`README.md` |
 
 ## 构建
