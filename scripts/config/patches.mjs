@@ -72,10 +72,11 @@ export const TEXT_FIX = {
       + '<img src="media/2-10/media/image13.jpeg" style="width:2.6in;height:2.71597in" alt="雪花分形.（2,108）" />'
       + '<img src="media/2-10/media/image14.png" style="width:2.41042in;height:2.79653in" alt="雪花分形.（1+pt·φ+1÷φ,192）" />程序模拟：</p>'
       + '\n<p><strong>图片来源：程序生成</strong></p>',
-      '<p><img src="media/2-10/media/image11.png" style="width:2.09306in;height:2.61736in" alt="" />'
-      + '<img src="media/2-10/media/image10.GIF" style="width:2.62014in;height:2.62014in" alt="" />'
-      + '<img src="media/2-10/media/image9.png" style="width:2.57222in;height:2.63056in" alt="" /></p>'
-      + '\n<p class="figsrc">图片来源：网络</p>\n<p class="keepnext">程序模拟：</p>'
+      // 摄影作品三张：Alexey Kljatov 的雪花微距（Instagram），替换原稿的低清网图
+      '<p><img src="../assets/articles/2-10-snow-1.jpg" style="width:2.2in;height:2.73533in" alt="" />'
+      + '<img src="../assets/articles/2-10-snow-2.jpg" style="width:2.2in;height:2.73438in" alt="" />'
+      + '<img src="../assets/articles/2-10-snow-3.jpg" style="width:2.2in;height:2.93333in" alt="" /></p>'
+      + '\n<p class="figsrc">图片：Alexey Kljatov（instagram.com/alexey_kljatov）</p>\n<p class="keepnext">程序模拟：</p>'
       + '\n<p><img src="media/2-10/media/image14.png" style="width:2.41042in;height:2.79653in" alt="雪花分形.（1+pt·φ+1÷φ,192）" />'
       + '<img src="media/2-10/media/image13.jpeg" style="width:2.6in;height:2.71597in" alt="雪花分形.（2,108）" />'
       + '<img src="media/2-10/media/image12.jpeg" style="width:2.37986in;height:2.69097in" alt="正六边形——φ雪花" /></p>'
