@@ -1,0 +1,21 @@
+# 行尾统一：仓库内存 LF，Windows 工作区检出 CRLF。
+# 没有这一条时，同一批文件会出现 LF / CRLF 混用，diff 里全是整文件改写。
+* text=auto eol=crlf
+
+# 二进制：不做行尾转换，也不做文本 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.psd binary
+*.ai binary
+*.pdf binary
+*.docx binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.icc binary
+*.mp4 binary
+*.zip binary
