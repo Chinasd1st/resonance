@@ -163,12 +163,20 @@ export const TEXT_FIX = {
       + '\n<p class="figsrc">图片来源：程序生成</p>'
       + '\n<p class="pnote">注：由于程序基于正弦函数',
     ],
+    // 程序①的两张效果图改用 Python 源码的逐格原地模拟（bz_exact.py）渲染，
+    // 300 ppi PNG；坐标轴贴住数据，图 10 只取中心 ±360。
+    [
+      '<img src="media/2-11/media/image10.jpeg" style="width:3.32431in;height:3.32431in" alt="bz 1" />',
+      '<img src="../assets/articles/2-11-bz-flow-9.png" style="width:3.32431in;height:3.32431in" alt="" />',
+    ],
+    [
+      '<img src="media/2-11/media/image11.jpeg" style="width:3.38958in;height:3.38958in" alt="截图20261101154407" />',
+      '<img src="../assets/articles/2-11-bz-flow-10.png" style="width:3.38958in;height:3.38958in" alt="" />',
+    ],
     // 清理临时截图文件名，使图注编号与同组其余图统一
     ['alt="C:/Users/Pi/Desktop/Video/碱 颜色变化 2(1).png碱 颜色变化 2(1)"', 'alt=""'],
-    ['alt="bz 1"', 'alt=""'],
     ['<p>实验原理：</p>', '<p class="keepnext">实验原理：</p>'],
     ['<p>颜色分析：</p>', '<p class="keepnext">颜色分析：</p>'],
-    ['<p><strong>图片来源：网络</strong></p>', '<p class="figsrc">图片来源：网络</p>'],
     ['<p><strong>图片来源：程序生成</strong></p>', '<p class="figsrc">图片来源：程序生成</p>'],
     // 两处「注：」是图下的小注，不是文末注释块
     ['<p>注：每次渲染都取用一种规则', '<p class="pnote">注：每次渲染都取用一种规则'],
