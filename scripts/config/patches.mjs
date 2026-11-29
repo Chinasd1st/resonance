@@ -142,13 +142,18 @@ export const TEXT_FIX = {
       + '<img src="media/2-11/media/image5.png" style="width:1.33681in;height:1.19028in" alt="" /></p>'
       + '\n<p class="figlabel">反应前　反应后</p>\n<p class="figsrc">图片来源：实拍</p>',
     ],
-    // BZ 反应两张网络实拍图从段首合并至段后并排
+    // BZ 反应改用 Meiji University 的实拍（National Geographic），单幅排在图后；
+    // 原稿的两张网络截图（image8/image9）不再使用
     [
       '<p><img src="media/2-11/media/image8.png" style="width:2.17708in;height:2.27986in" alt="截图20261121205838" />BZ反应是一类著名的化学振荡反应，有许多不同的版本，下面以铈作催化剂时，丙二酸在稀硫酸水溶液中被溴酸盐氧化的反应为例，给出反应现象展示：</p>'
       + '\n<p><img src="media/2-11/media/image9.png" style="width:2.78472in;height:2.27639in" alt="截图20261121205838" /></p>',
       '<p>BZ反应是一类著名的化学振荡反应，有许多不同的版本，下面以铈作催化剂时，丙二酸在稀硫酸水溶液中被溴酸盐氧化的反应为例，给出反应现象展示：</p>'
-      + '\n<p><img src="media/2-11/media/image8.png" style="width:2.17708in;height:2.27986in" alt="" />'
-      + '<img src="media/2-11/media/image9.png" style="width:2.78472in;height:2.27639in" alt="" /></p>',
+      + '\n<p><img src="../assets/articles/2-11-bz.jpg" style="width:5.2in" alt="BZ 反应的靶形波" /></p>',
+    ],
+    // 图源：原稿写「图片来源：网络」，换成新图的授权说明
+    [
+      '<p><strong>图片来源：网络</strong></p>\n<p>下面给出程序对该反应现象的不准确模拟效果：</p>',
+      '<p class="figsrc">图片：Meiji University（National Geographic）</p>\n<p>下面给出程序对该反应现象的不准确模拟效果：</p>',
     ],
     // 程序② 的「图片来源：程序生成」错排在图前，移到两图之后
     [

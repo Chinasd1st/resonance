@@ -8,6 +8,8 @@ import { fig23square } from './2-3-quarter.mjs';
 import { fig23seg } from './2-3-segment.mjs';
 import { sierpinski, koch, vicsek, hilbert } from './2-3-fractal-set.mjs';
 import { fig28 } from './2-8-fourier.mjs';
+import { colorFig6, colorFig7 } from './2-11-color3d.mjs';
+import { bzWaveA, bzWaveB } from './2-11-bz.mjs';
 import {
   phiSnowflake, hexSnowflake, dendriteSnowflake,
   coralFractal, metasequoiaFractal, phiLeafFractal, selaginellaFractal,
@@ -39,6 +41,10 @@ export const FIGURES = {
   '2-10/image31.jpeg': mountainA,
   '2-10/image32.jpeg': mountainB,
   '2-10/image33.png': mountainC,
+  '2-11/image6.png': colorFig6,
+  '2-11/image7.png': colorFig7,
+  '2-11/image12.png': bzWaveA,
+  '2-11/image13.png': bzWaveB,
   '2-10/image24.png': coralFractal,
   '2-10/image25.png': metasequoiaFractal,
   '2-10/image26.jpeg': phiLeafFractal,
