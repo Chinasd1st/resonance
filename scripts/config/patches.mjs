@@ -57,14 +57,20 @@ export const TEXT_FIX = {
       + '\n<p><strong>潮汐树</strong></p>\n<p><strong>罗马花椰菜</strong></p>'
       + '\n<p><img src="media/2-10/media/image8.png" style="width:1.32917in;height:1.66597in" alt="ys" /></p>',
       '<p>有了非欧几何，我们可以扩展研究的对象，将平直的空间扩展到扭曲的空间。但这还远远不够。自然界的许多物体并非只有平直和弯曲之分。我们先来欣赏下面一组图片：</p>'
-      + '\n<p><img src="media/2-10/media/image8.png" style="width:1.32917in;height:1.66597in" alt="萤石" />'
-      + '<img src="media/2-10/media/image7.jpeg" style="width:1.62222in;height:1.64792in" alt="罗马花椰菜" />'
-      + '<img src="media/2-10/media/image6.jpeg" style="width:1.26597in;height:1.68125in" alt="潮汐树" />'
-      + '<img src="media/2-10/media/image2.jpeg" style="width:1.29792in;height:1.69792in" alt="星云" /></p>'
-      + '\n<p><img src="media/2-10/media/image4.jpeg" style="width:1.45347in;height:1.75972in" alt="铋晶体" />'
-      + '<img src="media/2-10/media/image5.jpeg" style="width:1.45972in;height:1.83472in" alt="水晶" />'
-      + '<img src="media/2-10/media/image3.jpeg" style="width:1.67153in;height:1.85278in" alt="雪花" />'
-      + '<img src="media/2-10/media/image1.jpeg" style="width:1.57569in;height:1.82778in" alt="雨花石" /></p>',
+      // 八张自然分形：Wikimedia Commons 的高清原图，按 4:5 统一裁切，2×4 图版
+      + '\n<div class="plate nature">'
+      + '<p><img src="../assets/articles/2-10-nature-1.jpg" style="width:1.64in;height:2.05in" alt="萤石" />'
+      + '<img src="../assets/articles/2-10-nature-2.jpg" style="width:1.64in;height:2.05in" alt="罗马花椰菜" />'
+      + '<img src="../assets/articles/2-10-nature-3.jpg" style="width:1.64in;height:2.05in" alt="潮汐树" />'
+      + '<img src="../assets/articles/2-10-nature-4.jpg" style="width:1.64in;height:2.05in" alt="星云" /></p>'
+      + '\n<p><img src="../assets/articles/2-10-nature-5.jpg" style="width:1.64in;height:2.05in" alt="铋晶体" />'
+      + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:1.64in;height:2.05in" alt="水晶" />'
+      + '<img src="../assets/articles/2-10-nature-7.jpg" style="width:1.64in;height:2.05in" alt="雪花" />'
+      + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:1.64in;height:2.05in" alt="雨花石" /></p>'
+      + '\n<p class="figsrc">图片：James St. John（图1）· Ivar Leidus（图2）· Bernard Spragg. NZ（图3）· ESO / T. Preibisch（图4）</p>'
+      + '\n<p class="figsrc">Dschwen（图5）· Didier Descouens（图6）· Alexey Kljatov（图7）· Caitriana Nicholson（图8）· Wikimedia Commons</p>'
+      + '\n<p class="figsrc">许可：CC BY 2.0、CC BY-SA 4.0、CC0 1.0、CC BY 4.0、CC BY-SA 3.0、CC BY-SA 2.0</p>'
+      + '</div>',
     ],
     [
       '<p><strong>图片来源：网络</strong></p>'

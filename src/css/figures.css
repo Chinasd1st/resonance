@@ -160,3 +160,10 @@ figcaption b { font: 700 7.5pt/11.25pt var(--ff-ui); color: var(--c-blue); margi
 /* 图内数学标注：KaTeX 排在 foreignObject 里，字号单位 pt 与图内 1 单位对齐 */
 .figmath { display: flex; align-items: center; height: 100%; white-space: nowrap; line-height: 1; }
 .figmath .katex { font-size: 1em; }
+/* 2-10 的八图自然图版：3+3+2，比常规 row 放得更大 */
+.plate.nature { margin: var(--bl) 0; }
+.plate.nature figure.row { margin: 0 0 3pt; }
+.plate.nature figure.row .cell img { max-height: 340pt; }
+.plate.nature .figsrc { text-align: left; margin: 5pt 0 0; font-size: 6.2pt; }
+.plate.nature .figsrc + .figsrc { margin-top: 1pt; }
+.plate.nature .figsrc:last-child { margin-bottom: 0; }
