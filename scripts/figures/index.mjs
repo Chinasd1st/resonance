@@ -12,6 +12,10 @@ import {
   phiSnowflake, hexSnowflake, dendriteSnowflake,
   coralFractal, metasequoiaFractal, phiLeafFractal, selaginellaFractal,
 } from './2-10-fractals.mjs';
+import {
+  circleMainNested, circleCoordNested, circleMain, circleCoord, circlePlain,
+  mountainA, mountainB, mountainC,
+} from './2-10-programs.mjs';
 
 export const FIGURES = {
   '2-1/image1.jpeg': fig21,
@@ -27,6 +31,14 @@ export const FIGURES = {
   '2-10/image12.jpeg': phiSnowflake,
   '2-10/image13.jpeg': hexSnowflake,
   '2-10/image14.png': dendriteSnowflake,
+  '2-10/image17.jpeg': circleMainNested,
+  '2-10/image18.jpeg': circleCoordNested,
+  '2-10/image19.jpeg': circleMain,
+  '2-10/image20.jpeg': circleCoord,
+  '2-10/image21.jpeg': circlePlain,
+  '2-10/image31.jpeg': mountainA,
+  '2-10/image32.jpeg': mountainB,
+  '2-10/image33.png': mountainC,
   '2-10/image24.png': coralFractal,
   '2-10/image25.png': metasequoiaFractal,
   '2-10/image26.jpeg': phiLeafFractal,
