@@ -11,13 +11,13 @@ import { ccLine } from '../content/cc.mjs';
 const NATURE_CREDITS = [
   ['图1', 'James St. John', 'by-2.0'],
   ['图2', 'Ivar Leidus', 'by-sa-4.0'],
-  ['图3', 'Bernard Spragg. NZ', 'cc0'],
+  ['图3', 'NASA（ISS-26）', 'pd'],
   ['图4', 'ESO / T. Preibisch', 'by-4.0'],
   ['图5', 'Dschwen', 'by-sa-3.0'],
   ['图6', 'Didier Descouens', 'by-sa-3.0'],
   ['图7', 'Alexey Kljatov', 'by-sa-4.0'],
   ['图8', 'Caitriana Nicholson', 'by-sa-2.0'],
-].map(([n, who, lic]) => `<p><b>${n}</b> ${who}，${ccLine(lic)}</p>`).join('\n');
+].map(([n, who, lic]) => `<p><span class="cn">${n}</span> ${who}，${ccLine(lic)}</p>`).join('\n');
 
 // 另行替换的插图：{ 篇号: { 原文件名: { src, alt(图注) } } }
 // 原图是带「百度百科」水印的截图，换成 Google Art Project 的斯米尔伯特原作
@@ -71,16 +71,16 @@ export const TEXT_FIX = {
       + '\n<p><strong>潮汐树</strong></p>\n<p><strong>罗马花椰菜</strong></p>'
       + '\n<p><img src="media/2-10/media/image8.png" style="width:1.32917in;height:1.66597in" alt="ys" /></p>',
       '<p>有了非欧几何，我们可以扩展研究的对象，将平直的空间扩展到扭曲的空间。但这还远远不够。自然界的许多物体并非只有平直和弯曲之分。我们先来欣赏下面一组图片：</p>'
-      // 八张自然分形：Wikimedia Commons 的高清原图，按 4:5 统一裁切，2×4 图版
+      // 八张自然分形：Wikimedia Commons 的高清原图，按 4:3 统一裁切，3+3+2 铺满版心
       + '\n<div class="plate nature">'
-      + '<p><img src="../assets/articles/2-10-nature-1.jpg" style="width:1.64in;height:2.05in" alt="萤石" />'
-      + '<img src="../assets/articles/2-10-nature-2.jpg" style="width:1.64in;height:2.05in" alt="罗马花椰菜" />'
-      + '<img src="../assets/articles/2-10-nature-3.jpg" style="width:1.64in;height:2.05in" alt="潮汐树" />'
-      + '<img src="../assets/articles/2-10-nature-4.jpg" style="width:1.64in;height:2.05in" alt="星云" /></p>'
-      + '\n<p><img src="../assets/articles/2-10-nature-5.jpg" style="width:1.64in;height:2.05in" alt="铋晶体" />'
-      + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:1.64in;height:2.05in" alt="水晶" />'
-      + '<img src="../assets/articles/2-10-nature-7.jpg" style="width:1.64in;height:2.05in" alt="雪花" />'
-      + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:1.64in;height:2.05in" alt="雨花石" /></p>'
+      + '<p><img src="../assets/articles/2-10-nature-1.jpg" style="width:2.22in;height:1.665in" alt="萤石" />'
+      + '<img src="../assets/articles/2-10-nature-2.jpg" style="width:2.22in;height:1.665in" alt="罗马花椰菜" />'
+      + '<img src="../assets/articles/2-10-nature-3.jpg" style="width:2.22in;height:1.665in" alt="潮汐树" /></p>'
+      + '\n<p><img src="../assets/articles/2-10-nature-4.jpg" style="width:2.22in;height:1.665in" alt="星云" />'
+      + '<img src="../assets/articles/2-10-nature-5.jpg" style="width:2.22in;height:1.665in" alt="铋晶体" />'
+      + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:2.22in;height:1.665in" alt="水晶" /></p>'
+      + '\n<div class="row3"><p><img src="../assets/articles/2-10-nature-7.jpg" style="width:2.22in;height:1.665in" alt="雪花" />'
+      + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:2.22in;height:1.665in" alt="雨花石" /></p></div>'
       + '\n<div class="plate-cred">' + NATURE_CREDITS + '</div>'
       + '</div>',
     ],
