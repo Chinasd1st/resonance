@@ -65,6 +65,7 @@ npm run shot -- 4 20          # 从**现有** PDF 取页渲 PNG（约 2 秒，�
 npm run overlay    # 复用正文层，只重做 overlay + 合层（约 10 秒）
 npm run body       # 复用 overlay 层与底图，只重做正文层 + 合层（约 15 秒）
 npm run figs       # 逐张渲出 figures/ 的 SVG，目检用
+npm run spread -- 8 9   # 把两页按 6 mm 出血重叠拼成对开预览（build/spreads/）
 npm run diff -- 旧.pdf 新.pdf   # 逐页像素回归
 ```
 
