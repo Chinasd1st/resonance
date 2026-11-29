@@ -13,7 +13,7 @@ usage:
 """
 import sys, os, argparse
 import pypdfium2 as pdfium
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 MM = 25.4
 PAGE_W, PAGE_H = 216.0, 303.0
@@ -44,6 +44,25 @@ def spread(pdf, left, right, dpi, guides=False):
     return out
 
 
+FONT = os.path.join(os.path.dirname(__file__), "..", "..", "fonts", "GSF-Text-Bold.ttf")
+
+
+def stamp(im, text="SAMPLE"):
+    """整幅打一个 45° 灰色水印（较大），用于对外预览。"""
+    rgba = im.convert("RGBA")
+    W, H = rgba.size
+    size = int(W * 0.16)
+    try:
+        f = ImageFont.truetype(FONT, size)
+    except OSError:
+        f = ImageFont.load_default()
+    layer = Image.new("RGBA", rgba.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.text((W / 2, H / 2), text, font=f, fill=(128, 128, 128, 105), anchor="mm")
+    layer = layer.rotate(45, resample=Image.BICUBIC)
+    return Image.alpha_composite(rgba, layer).convert("RGB")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pages", nargs="*", type=int)
@@ -52,6 +71,8 @@ def main():
     ap.add_argument("--out", default="build/spreads")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--guides", action="store_true")
+    ap.add_argument("--sample", action="store_true", help="打 45° SAMPLE 水印")
+    ap.add_argument("--cover", action="store_true", help="另外单独导出封面（第 1 页）")
     a = ap.parse_args()
 
     pdf = pdfium.PdfDocument(a.pdf)
@@ -69,7 +90,17 @@ def main():
 
     for l, r in pairs:
         im = spread(pdf, l, r, a.dpi, a.guides)
+        if a.sample:
+            im = stamp(im)
         path = os.path.join(a.out, f"spread-{l:03d}-{r:03d}.png")
+        im.save(path)
+        print(path, im.size)
+
+    if a.cover:
+        im = render(pdf, 0, a.dpi)
+        if a.sample:
+            im = stamp(im)
+        path = os.path.join(a.out, "cover-001.png")
         im.save(path)
         print(path, im.size)
 
