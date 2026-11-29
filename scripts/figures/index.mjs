@@ -8,6 +8,7 @@ import { fig23square } from './2-3-quarter.mjs';
 import { fig23seg } from './2-3-segment.mjs';
 import { sierpinski, koch, vicsek, hilbert } from './2-3-fractal-set.mjs';
 import { fig28 } from './2-8-fourier.mjs';
+import { meanMap } from './2-5-means.mjs';
 import { colorFig6, colorFig7 } from './2-11-color3d.mjs';
 import { bzWaveA, bzWaveB } from './2-11-bz.mjs';
 import {
@@ -30,6 +31,7 @@ export const FIGURES = {
   '2-3/image4.jpeg': vicsek,
   '2-3/image5.jpeg': hilbert,
   '2-8/image2.png': fig28,
+  '2-5/image2.jpeg': meanMap,
   '2-10/image12.jpeg': phiSnowflake,
   '2-10/image13.jpeg': hexSnowflake,
   '2-10/image14.png': dendriteSnowflake,
