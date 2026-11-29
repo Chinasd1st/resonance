@@ -157,3 +157,6 @@ figcaption b { font: 700 7.5pt/11.25pt var(--ff-ui); color: var(--c-blue); margi
 .mm-f { display: flex; align-items: center; justify-content: center; height: 32pt; }
 .mm-foot { margin-top: 8pt; }
 .mm-foot .katex { font-size: 1.05em; }
+/* 图内数学标注：KaTeX 排在 foreignObject 里，字号单位 pt 与图内 1 单位对齐 */
+.figmath { display: flex; align-items: center; height: 100%; white-space: nowrap; line-height: 1; }
+.figmath .katex { font-size: 1em; }
