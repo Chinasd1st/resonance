@@ -1,5 +1,5 @@
 // 2-2　光强—感知折线（原稿数据点，原样保留）
-import { C, F, T, line, r2 } from './svg.mjs';
+import { C, T, M, line, r2 } from './svg.mjs';
 
 export const P22 = [
   [0, 0.3317], [20, 0.3317], [30, 0.3430], [40, 0.3459], [50, 0.3443],
@@ -40,8 +40,7 @@ export function fig22() {
     s += `<circle cx="${r2(X(x))}" cy="${r2(Y(y))}" r="1.75" fill="${C.paper}" stroke="${C.blue}" stroke-width="1"/>`;
   }
 
-  s += T(px + pw + 4, py + ph + 10, 't', { size: 6.6, fill: C.ink });
-  s += `<text x="9" y="${r2(py + ph / 2)}" font-family='${F}' font-size="6.6" fill="${C.ink}"`
-    + ` text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 9 ${r2(py + ph / 2)})">S</text>`;
+  s += M(px + pw + 4, py + ph + 10, 't', { size: 6.6 });
+  s += `<g transform="rotate(-90 9 ${r2(py + ph / 2)})">` + M(9, py + ph / 2, 'S', { size: 6.6 }) + '</g>';
   return { vw: W, vh: H, body: s };
 }
