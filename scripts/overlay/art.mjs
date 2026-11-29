@@ -4,7 +4,7 @@
 // 满版的底色/照片在 merge.py 里垫到正文**下面**（build/under.json 列的那些页）。
 import fs from 'node:fs';
 import { B, at } from '../lib/path.mjs';
-import { runPy } from '../lib/run.mjs';
+import { renderImage } from '../lib/imgcache.mjs';
 import { ART, ART_PHOTO, RGB, NIGHT_BEAM } from '../config/photos.mjs';
 
 /**
@@ -198,8 +198,12 @@ const SCRIPT_OF = { 'swiss-photo': 'art/swiss-photo.py', orb: 'art/orb-art.py', 
 
 export function renderArt(specs) {
   fs.mkdirSync(B('art'), { recursive: true });
+  let n = 0;
   for (const [name, spec] of specs) {
-    fs.writeFileSync(B(`art/${name}.json`), JSON.stringify(spec));
-    runPy(SCRIPT_OF[spec.kind] || 'art/chapter-art.py', B(`art/${name}.json`), B(`art/${name}.jpg`));
+    const sp = B(`art/${name}.json`);
+    const out = B(`art/${name}.jpg`);
+    if (renderImage({ name: `art/${name}`, script: SCRIPT_OF[spec.kind] || 'art/chapter-art.py',
+      payload: spec, specPath: sp, args: [sp, out], out })) n++;
   }
+  console.log(`art: ${n} 张重渲，${specs.length - n} 张复用`);
 }

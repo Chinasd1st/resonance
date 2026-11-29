@@ -4,7 +4,7 @@
 // 照片上压 4 × 5 个实色蓝圆，章名英文按行逐字落在圆里。
 import fs from 'node:fs';
 import { B, at } from '../lib/path.mjs';
-import { runPy } from '../lib/run.mjs';
+import { renderImage } from '../lib/imgcache.mjs';
 import { dashJoin, esc, pad } from '../lib/html.mjs';
 import { CHAPTERS } from '../config/issue.mjs';
 import { CH_PHOTO, CH_QUOTE } from '../config/photos.mjs';
@@ -44,12 +44,17 @@ export function chapterSheet(ch, right, articles) {
 // 生成章扉页底图（overlay 之前调用；章首页的左右由实际页序决定，所以要先拿到 pagemap）
 export function renderChapterArt(map, articles) {
   fs.mkdirSync(B('chapters'), { recursive: true });
-  for (const ch of new Set(articles.map(a => a.ch))) {
+  const chs = [...new Set(articles.map(a => a.ch))];
+  let n = 0;
+  for (const ch of chs) {
     const right = map.dests[`ch-${ch}`] % 2 === 1;
     const { rect, circles } = chapterGeom(right);
     const spec = { photo: at(CH_PHOTO[ch].src), focus: CH_PHOTO[ch].focus, zoom: CH_PHOTO[ch].zoom || 1,
       rect, circles, circle_rgb: [0x45, 0x8C, 0xEE], seed: 10 + ch };
-    fs.writeFileSync(B(`chapters/ch-${ch}.json`), JSON.stringify(spec));
-    runPy('art/chapter-art.py', B(`chapters/ch-${ch}.json`), B(`chapters/ch-${ch}.jpg`));
+    const sp = B(`chapters/ch-${ch}.json`);
+    const out = B(`chapters/ch-${ch}.jpg`);
+    if (renderImage({ name: `chapters/ch-${ch}`, script: 'art/chapter-art.py',
+      payload: spec, specPath: sp, args: [sp, out], out })) n++;
   }
+  console.log(`chapters: ${n} 张重渲，${chs.length - n} 张复用`);
 }
