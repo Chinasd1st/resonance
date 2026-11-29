@@ -73,14 +73,14 @@ export const TEXT_FIX = {
       '<p>有了非欧几何，我们可以扩展研究的对象，将平直的空间扩展到扭曲的空间。但这还远远不够。自然界的许多物体并非只有平直和弯曲之分。我们先来欣赏下面一组图片：</p>'
       // 八张自然分形：Wikimedia Commons 的高清原图，按 4:3 统一裁切，3+3+2 铺满版心
       + '\n<div class="plate nature">'
-      + '<p><img src="../assets/articles/2-10-nature-1.jpg" style="width:2.22in;height:1.665in" alt="萤石" />'
-      + '<img src="../assets/articles/2-10-nature-2.jpg" style="width:2.22in;height:1.665in" alt="罗马花椰菜" />'
-      + '<img src="../assets/articles/2-10-nature-3.jpg" style="width:2.22in;height:1.665in" alt="潮汐树" /></p>'
-      + '\n<p><img src="../assets/articles/2-10-nature-4.jpg" style="width:2.22in;height:1.665in" alt="星云" />'
-      + '<img src="../assets/articles/2-10-nature-5.jpg" style="width:2.22in;height:1.665in" alt="铋晶体" />'
-      + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:2.22in;height:1.665in" alt="水晶" /></p>'
-      + '\n<div class="row3"><p><img src="../assets/articles/2-10-nature-7.jpg" style="width:2.22in;height:1.665in" alt="雪花" />'
-      + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:2.22in;height:1.665in" alt="雨花石" /></p></div>'
+      + '<p><img src="../assets/articles/2-10-nature-1.jpg" style="width:2.18in;height:1.635in" alt="萤石" />'
+      + '<img src="../assets/articles/2-10-nature-2.jpg" style="width:2.18in;height:1.635in" alt="罗马花椰菜" />'
+      + '<img src="../assets/articles/2-10-nature-3.jpg" style="width:2.18in;height:1.635in" alt="潮汐树" /></p>'
+      + '\n<p><img src="../assets/articles/2-10-nature-4.jpg" style="width:2.18in;height:1.635in" alt="星云" />'
+      + '<img src="../assets/articles/2-10-nature-5.jpg" style="width:2.18in;height:1.635in" alt="铋晶体" />'
+      + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:2.18in;height:1.635in" alt="水晶" /></p>'
+      + '\n<div class="row3"><p><img src="../assets/articles/2-10-nature-7.jpg" style="width:2.18in;height:1.635in" alt="雪花" />'
+      + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:2.18in;height:1.635in" alt="雨花石" /></p></div>'
       + '\n<div class="plate-cred">' + NATURE_CREDITS + '</div>'
       + '</div>',
     ],
@@ -102,7 +102,13 @@ export const TEXT_FIX = {
     ],
     [
       '<img src="media/2-10/media/image15.png" style="width:2.98333in;height:2.51528in" alt="截图20261121222256" /><img src="media/2-10/media/image16.png" style="width:3.46181in;height:2.44306in" alt="截图20261121222229" />',
-      '<img src="media/2-10/media/image16.png" style="width:3.46181in;height:2.44306in" alt="" /><img src="media/2-10/media/image15.png" style="width:2.98333in;height:2.51528in" alt="" />',
+      // 油滴两图：Unsplash 的微距油泡（David Clode / Paweł Czerwiński），竖幅 2:3 满幅排
+      '<img src="../assets/articles/2-10-oil-1.jpg" style="width:2.6in;height:3.9in" alt="" />'
+      + '<img src="../assets/articles/2-10-oil-2.jpg" style="width:2.6in;height:3.9in" alt="" />',
+    ],
+    [
+      '<p><strong>图片来源：网络</strong></p>\n<p>程序模拟：</p>',
+      '<p class="figsrc">图片：David Clode、Paweł Czerwiński（Unsplash）</p>\n<p>程序模拟：</p>',
     ],
     [
       '<img src="media/2-10/media/image17.jpeg" style="width:2.21042in;height:2.21042in" alt="随机相切圆.填充.主颜色亮度渲染.嵌套.(50,2,0.3,1,1,255 192 0)" />'
