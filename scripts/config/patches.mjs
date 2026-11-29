@@ -73,14 +73,14 @@ export const TEXT_FIX = {
       '<p>有了非欧几何，我们可以扩展研究的对象，将平直的空间扩展到扭曲的空间。但这还远远不够。自然界的许多物体并非只有平直和弯曲之分。我们先来欣赏下面一组图片：</p>'
       // 八张自然分形：Wikimedia Commons 的高清原图，按 4:3 统一裁切，3+3+2 铺满版心
       + '\n<div class="plate nature">'
-      + '<p><img src="../assets/articles/2-10-nature-1.jpg" style="width:2.18in;height:1.635in" alt="萤石" />'
-      + '<img src="../assets/articles/2-10-nature-2.jpg" style="width:2.18in;height:1.635in" alt="罗马花椰菜" />'
-      + '<img src="../assets/articles/2-10-nature-3.jpg" style="width:2.18in;height:1.635in" alt="潮汐树" /></p>'
-      + '\n<p><img src="../assets/articles/2-10-nature-4.jpg" style="width:2.18in;height:1.635in" alt="星云" />'
-      + '<img src="../assets/articles/2-10-nature-5.jpg" style="width:2.18in;height:1.635in" alt="铋晶体" />'
-      + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:2.18in;height:1.635in" alt="水晶" /></p>'
-      + '\n<div class="row3"><p><img src="../assets/articles/2-10-nature-7.jpg" style="width:2.18in;height:1.635in" alt="雪花" />'
-      + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:2.18in;height:1.635in" alt="雨花石" /></p></div>'
+      + '<p><img src="../assets/articles/2-10-nature-1.jpg" style="width:2.17in;height:1.447in" alt="萤石" />'
+      + '<img src="../assets/articles/2-10-nature-2.jpg" style="width:2.17in;height:1.447in" alt="罗马花椰菜" />'
+      + '<img src="../assets/articles/2-10-nature-3.jpg" style="width:2.17in;height:1.447in" alt="潮汐树" /></p>'
+      + '\n<p><img src="../assets/articles/2-10-nature-4.jpg" style="width:2.17in;height:1.447in" alt="星云" />'
+      + '<img src="../assets/articles/2-10-nature-5.jpg" style="width:2.17in;height:1.447in" alt="铋晶体" />'
+      + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:2.17in;height:1.447in" alt="水晶" /></p>'
+      + '\n<div class="row3"><p><img src="../assets/articles/2-10-nature-7.jpg" style="width:2.17in;height:1.447in" alt="雪花" />'
+      + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:2.17in;height:1.447in" alt="雨花石" /></p></div>'
       + '\n<div class="plate-cred">' + NATURE_CREDITS + '</div>'
       + '</div>',
     ],
