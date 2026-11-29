@@ -16,7 +16,8 @@ export const C = {
   paper: '#FFFFFF',
 };
 
-export const F = '"SHS", sans-serif';
+// 拉丁与数字走 GS Text，中文回落到 SHS —— 与正文的字体栈一致
+export const F = '"GS Text", "SHS", sans-serif';
 export const r2 = v => Math.round(v * 100) / 100;
 
 export const T = (x, y, s, o = {}) => {
@@ -24,6 +25,17 @@ export const T = (x, y, s, o = {}) => {
   return `<text x="${r2(x)}" y="${r2(y)}" font-family='${F}' font-size="${size}" font-weight="${weight}"`
     + ` fill="${fill}" text-anchor="${anchor}" dominant-baseline="${base}"`
     + ` style="font-feature-settings:'tnum' 1,'pnum' 0">${s}</text>`;
+};
+
+// 数学标注：交给 KaTeX 排，再用 foreignObject 贴回 SVG 坐标（1 单位 = 1 pt）
+export const M = (x, y, tex, o = {}) => {
+  const { size = 6.4, fill = C.ink, anchor = 'middle' } = o;
+  const w = 90, h = size * 2.6;
+  const left = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+  const just = anchor === 'start' ? 'flex-start' : anchor === 'end' ? 'flex-end' : 'center';
+  return `<foreignObject x="${r2(left)}" y="${r2(y - h / 2)}" width="${w}" height="${r2(h)}" overflow="visible">`
+    + `<div xmlns="http://www.w3.org/1999/xhtml" class="figmath" style="font-size:${size}pt;color:${fill};justify-content:${just}">`
+    + `<span class="math inline">${tex}</span></div></foreignObject>`;
 };
 
 export const line = (x1, y1, x2, y2, w, c, o = '') =>

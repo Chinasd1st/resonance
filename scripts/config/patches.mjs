@@ -5,6 +5,20 @@
 //   换图 → 改宽 → 绕排开关 → 挪锚 → 改字 → 图号引用 → 公式卡 → SVG 重绘
 // 所有键都写作 "<篇号>/<图片文件名>"，与 build/media/<篇号>/media/<文件名> 对齐。
 
+import { ccLine } from '../content/cc.mjs';
+
+// 2-10 八图图版的逐图授权：与图片一一对应，图标同版权页
+const NATURE_CREDITS = [
+  ['图1', 'James St. John', 'by-2.0'],
+  ['图2', 'Ivar Leidus', 'by-sa-4.0'],
+  ['图3', 'NASA（ISS-26）', 'pd'],
+  ['图4', 'ESO / T. Preibisch', 'by-4.0'],
+  ['图5', 'Dschwen', 'by-sa-3.0'],
+  ['图6', 'Didier Descouens', 'by-sa-3.0'],
+  ['图7', 'Alexey Kljatov', 'by-sa-4.0'],
+  ['图8', 'Caitriana Nicholson', 'by-sa-2.0'],
+].map(([n, who, lic]) => `<p><span class="cn">${n}</span> ${who}，${ccLine(lic)}</p>`).join('\n');
+
 // 另行替换的插图：{ 篇号: { 原文件名: { src, alt(图注) } } }
 // 原图是带「百度百科」水印的截图，换成 Google Art Project 的斯米尔伯特原作
 export const SWAP_IMG = {
@@ -57,14 +71,18 @@ export const TEXT_FIX = {
       + '\n<p><strong>潮汐树</strong></p>\n<p><strong>罗马花椰菜</strong></p>'
       + '\n<p><img src="media/2-10/media/image8.png" style="width:1.32917in;height:1.66597in" alt="ys" /></p>',
       '<p>有了非欧几何，我们可以扩展研究的对象，将平直的空间扩展到扭曲的空间。但这还远远不够。自然界的许多物体并非只有平直和弯曲之分。我们先来欣赏下面一组图片：</p>'
-      + '\n<p><img src="media/2-10/media/image8.png" style="width:1.32917in;height:1.66597in" alt="萤石" />'
-      + '<img src="media/2-10/media/image7.jpeg" style="width:1.62222in;height:1.64792in" alt="罗马花椰菜" />'
-      + '<img src="media/2-10/media/image6.jpeg" style="width:1.26597in;height:1.68125in" alt="潮汐树" />'
-      + '<img src="media/2-10/media/image2.jpeg" style="width:1.29792in;height:1.69792in" alt="星云" /></p>'
-      + '\n<p><img src="media/2-10/media/image4.jpeg" style="width:1.45347in;height:1.75972in" alt="铋晶体" />'
-      + '<img src="media/2-10/media/image5.jpeg" style="width:1.45972in;height:1.83472in" alt="水晶" />'
-      + '<img src="media/2-10/media/image3.jpeg" style="width:1.67153in;height:1.85278in" alt="雪花" />'
-      + '<img src="media/2-10/media/image1.jpeg" style="width:1.57569in;height:1.82778in" alt="雨花石" /></p>',
+      // 八张自然分形：Wikimedia Commons 的高清原图，按 4:3 统一裁切，3+3+2 铺满版心
+      + '\n<div class="plate nature">'
+      + '<p><img src="../assets/articles/2-10-nature-1.jpg" style="width:2.17in;height:1.447in" alt="萤石" />'
+      + '<img src="../assets/articles/2-10-nature-2.jpg" style="width:2.17in;height:1.447in" alt="罗马花椰菜" />'
+      + '<img src="../assets/articles/2-10-nature-3.jpg" style="width:2.17in;height:1.447in" alt="潮汐树" /></p>'
+      + '\n<p><img src="../assets/articles/2-10-nature-4.jpg" style="width:2.17in;height:1.447in" alt="星云" />'
+      + '<img src="../assets/articles/2-10-nature-5.jpg" style="width:2.17in;height:1.447in" alt="铋晶体" />'
+      + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:2.17in;height:1.447in" alt="水晶" /></p>'
+      + '\n<div class="row3"><p><img src="../assets/articles/2-10-nature-7.jpg" style="width:2.17in;height:1.447in" alt="雪花" />'
+      + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:2.17in;height:1.447in" alt="雨花石" /></p></div>'
+      + '\n<div class="plate-cred">' + NATURE_CREDITS + '</div>'
+      + '</div>',
     ],
     [
       '<p><strong>图片来源：网络</strong></p>'
@@ -72,10 +90,11 @@ export const TEXT_FIX = {
       + '<img src="media/2-10/media/image13.jpeg" style="width:2.6in;height:2.71597in" alt="雪花分形.（2,108）" />'
       + '<img src="media/2-10/media/image14.png" style="width:2.41042in;height:2.79653in" alt="雪花分形.（1+pt·φ+1÷φ,192）" />程序模拟：</p>'
       + '\n<p><strong>图片来源：程序生成</strong></p>',
-      '<p><img src="media/2-10/media/image11.png" style="width:2.09306in;height:2.61736in" alt="" />'
-      + '<img src="media/2-10/media/image10.GIF" style="width:2.62014in;height:2.62014in" alt="" />'
-      + '<img src="media/2-10/media/image9.png" style="width:2.57222in;height:2.63056in" alt="" /></p>'
-      + '\n<p class="figsrc">图片来源：网络</p>\n<p class="keepnext">程序模拟：</p>'
+      // 摄影作品三张：Alexey Kljatov 的雪花微距（Instagram），替换原稿的低清网图
+      '<p><img src="../assets/articles/2-10-snow-1.jpg" style="width:2.2in;height:2.73533in" alt="" />'
+      + '<img src="../assets/articles/2-10-snow-2.jpg" style="width:2.2in;height:2.73438in" alt="" />'
+      + '<img src="../assets/articles/2-10-snow-3.jpg" style="width:2.2in;height:2.93333in" alt="" /></p>'
+      + '\n<p class="figsrc">图片：Alexey Kljatov（instagram.com/alexey_kljatov）</p>\n<p class="keepnext">程序模拟：</p>'
       + '\n<p><img src="media/2-10/media/image14.png" style="width:2.41042in;height:2.79653in" alt="雪花分形.（1+pt·φ+1÷φ,192）" />'
       + '<img src="media/2-10/media/image13.jpeg" style="width:2.6in;height:2.71597in" alt="雪花分形.（2,108）" />'
       + '<img src="media/2-10/media/image12.jpeg" style="width:2.37986in;height:2.69097in" alt="正六边形——φ雪花" /></p>'
@@ -83,7 +102,13 @@ export const TEXT_FIX = {
     ],
     [
       '<img src="media/2-10/media/image15.png" style="width:2.98333in;height:2.51528in" alt="截图20261121222256" /><img src="media/2-10/media/image16.png" style="width:3.46181in;height:2.44306in" alt="截图20261121222229" />',
-      '<img src="media/2-10/media/image16.png" style="width:3.46181in;height:2.44306in" alt="" /><img src="media/2-10/media/image15.png" style="width:2.98333in;height:2.51528in" alt="" />',
+      // 油滴两图：Unsplash 的微距油泡（David Clode / Paweł Czerwiński），竖幅 2:3 满幅排
+      '<img src="../assets/articles/2-10-oil-1.jpg" style="width:2.6in;height:3.9in" alt="" />'
+      + '<img src="../assets/articles/2-10-oil-2.jpg" style="width:2.6in;height:3.9in" alt="" />',
+    ],
+    [
+      '<p><strong>图片来源：网络</strong></p>\n<p>程序模拟：</p>',
+      '<p class="figsrc">图片：David Clode、Paweł Czerwiński（Unsplash）</p>\n<p>程序模拟：</p>',
     ],
     [
       '<img src="media/2-10/media/image17.jpeg" style="width:2.21042in;height:2.21042in" alt="随机相切圆.填充.主颜色亮度渲染.嵌套.(50,2,0.3,1,1,255 192 0)" />'
@@ -99,25 +124,29 @@ export const TEXT_FIX = {
     ],
     [
       '<img src="media/2-10/media/image22.jpeg" style="width:1.31181in;height:1.75in" alt="4af92bdd8d6ec932cef595744018477e301" /><img src="media/2-10/media/image23.png" style="width:2.89653in;height:1.71944in" alt="截图20261122102307" />',
-      '<img src="media/2-10/media/image23.png" style="width:2.89653in;height:1.71944in" alt="" /><img src="media/2-10/media/image22.jpeg" style="width:1.31181in;height:1.75in" alt="" />',
+      // 树木两图：Unsplash（Luca Bravo 秋林 / Mykyta Martynenko 蕨叶），替换原稿的低清网图
+      '<img src="../assets/articles/2-10-tree-1.jpg" style="width:2.9in;height:1.933in" alt="" />'
+      + '<img src="../assets/articles/2-10-tree-2.jpg" style="width:1.5in;height:2in" alt="" />',
+    ],
+    [
+      '<p><strong>图片来源：网络</strong></p>\n<p><img src="media/2-10/media/image24.png"',
+      '<p class="figsrc">图片：Luca Bravo、Mykyta Martynenko（Unsplash）</p>\n<p><img src="media/2-10/media/image24.png"',
     ],
     ['</p>\n<p><img src="media/2-10/media/image27.jpeg"', '<img src="media/2-10/media/image27.jpeg"'],
-    // pandoc 完全看不见的两张：28（网络实拍，竖幅截图）与 31/32/33（程序输出的三张山）。
-    // 它们原本和 29/30 混在同一段浮动图形里，只能按位置补回去。
-    // 注意 find 不能写进「还没有出现在 HTML 里」的 img ——那正是 2-10 早先五处 miss 的原因
-    ['<p><img src="media/2-10/media/image29.png"',
-      '<p>话不多说，直接看图像：</p>\n<p><img src="media/2-10/media/image29.png"'],
-    ['alt="截图20261122140916" />',
-      'alt="截图20261122140916" /><img src="media/2-10/media/image28.png" style="width:1.43403in;height:2.01875in" alt="" />'],
+    // 群山三图：Unsplash（Rohit Tandon / Gantavya Bhatt / Sam Ferrara），替换原稿的三张网图
+    ['<p><img src="media/2-10/media/image29.png" style="width:1.99722in;height:1.57917in" alt="截图20261122140729" /><img src="media/2-10/media/image30.png" style="width:1.7125in;height:1.58056in" alt="截图20261122140916" /></p>',
+      '<p>话不多说，直接看图像：</p>'
+      + '\n<p><img src="../assets/articles/2-10-mtn-1.jpg" style="width:2.2in;height:1.467in" alt="" />'
+      + '<img src="../assets/articles/2-10-mtn-2.jpg" style="width:2.2in;height:1.467in" alt="" />'
+      + '<img src="../assets/articles/2-10-mtn-3.jpg" style="width:2.2in;height:1.467in" alt="" /></p>'],
     [
       '<p><strong>图片来源：网络</strong></p>\n<p><strong>图片来源：程序生成</strong></p>',
-      '<p class="figsrc">图片来源：网络</p>'
+      '<p class="figsrc">图片：Rohit Tandon、Gantavya Bhatt、Sam Ferrara（Unsplash）</p>'
       + '\n<p><img src="media/2-10/media/image31.jpeg" style="width:2.53333in;height:2.53333in" alt="山峰模拟.半山.(10 2 1 0 30 (0 255 0))" />'
       + '<img src="media/2-10/media/image32.jpeg" style="width:2.41111in;height:2.41111in" alt="山峰模拟.半山.(100 1 0.9 π÷2 25 (0 193 92))" />'
       + '<img src="media/2-10/media/image33.png" style="width:2.42639in;height:2.42639in" alt="山峰模拟.半山.(100 1 1 π 50 (0 152 0))" /></p>'
       + '\n<p class="figsrc">图片来源：程序生成</p>',
     ],
-    ['<p><strong>图片来源：网络</strong></p>', '<p class="figsrc">图片来源：网络</p>'],
     ['<p><strong>图片来源：程序生成</strong></p>', '<p class="figsrc">图片来源：程序生成</p>'],
   ],
   '2-11': [

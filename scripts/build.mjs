@@ -81,15 +81,20 @@ if (keepBody) {
   // ---------- 3. 量页 ----------
   map = JSON.parse(runPy('pdf/pagemap.py', B('body.pass1.pdf')));
   front = frontOf(map);
-  // 封底必须落左页（偶数页）。Chrome 打印不执行 break-before: left，
-  // 所以总页数为奇数时，在封底前补一张空页作封三，再打第二遍
-  if (map.pages % 2) {
-    await page.evaluate(() => {
+  // 封底必须落左页（偶数页），封三必须无条件存在——不能靠正文长度的奇偶碰运气。
+  // map.pages 含封底：总页数为奇 → 正文偶数页，补 1 张（封三）即可；
+  // 总页数为偶 → 正文奇数页，先补 1 张把正文顶到偶数页，再补封三，共 2 张。
+  // 两种情况封底都落在偶数页，封三永远在它前一页。
+  const blanks = map.pages % 2 ? 1 : 2;
+  await page.evaluate((n) => {
+    const back = document.getElementById('back-cover');
+    for (let i = 0; i < n; i++) {
       const d = document.createElement('div');
-      d.className = 'page fm fm-ibc'; d.id = 'fm-ibc';
-      document.getElementById('back-cover').before(d);
-    });
-  }
+      d.className = 'page fm fm-ibc';
+      if (i === n - 1) d.id = 'fm-ibc';
+      back.before(d);
+    }
+  }, blanks);
 
   // ---------- 4. 回填目录页码，打印第二遍 ----------
   await page.evaluate(({ m, front }) => {
@@ -123,9 +128,11 @@ arts[map.dests['fm-cover'] || 1] = { html: fullImg('cover-front', 'png'), ...bar
 arts[map.dests['fm-ifc'] || 2] = { html: fullImg('cover-endpaper'), ...bare };
 const back = map.dests['back-cover'] || map.pages;
 arts[back] = { html: fullImg('cover-back', 'png'), ...bare };
-// 末篇与封底之间的空页 = 封三（只看末篇开篇之后，章扉页同样没有正文字，不能算进来）
+// 封底前一页 = 封三，铺环衬；正文为奇数页时额外补的那张空白页保持纯白
 const lastStart = Math.max(...Object.entries(map.dests).filter(([k]) => k.startsWith('a-')).map(([, p]) => p));
-for (const p of map.blank || []) if (p > lastStart && p < back) arts[p] = { html: fullImg('cover-endpaper'), ...bare };
+for (const p of map.blank || []) {
+  if (p > lastStart && p < back && p === back - 1) arts[p] = { html: fullImg('cover-endpaper'), ...bare };
+}
 
 if (noArt) {
   console.log('skip art:', artSpecs.length, 'specs 复用 build/art 下的 jpg');
