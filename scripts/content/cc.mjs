@@ -16,6 +16,9 @@ const LABEL = { cc: 'CC', by: 'BY', nc: 'NC', sa: 'SA', zero: 'CC0', pd: 'PUBLIC
 /** 许可串 → 图标顺序 + 版本号。许可串同时是 photos.mjs 里的数据契约 */
 const LIC = {
   'by-sa-4.0': { marks: ['cc', 'by', 'sa'], ver: '4.0' },
+  'by-sa-3.0': { marks: ['cc', 'by', 'sa'], ver: '3.0' },
+  'by-sa-2.0': { marks: ['cc', 'by', 'sa'], ver: '2.0' },
+  'by-4.0': { marks: ['cc', 'by'], ver: '4.0' },
   'by-2.0': { marks: ['cc', 'by'], ver: '2.0' },
   'cc0': { marks: ['cc', 'zero'], ver: '1.0' },
   'pd': { marks: ['pd'], ver: '' },

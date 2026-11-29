@@ -5,6 +5,20 @@
 //   换图 → 改宽 → 绕排开关 → 挪锚 → 改字 → 图号引用 → 公式卡 → SVG 重绘
 // 所有键都写作 "<篇号>/<图片文件名>"，与 build/media/<篇号>/media/<文件名> 对齐。
 
+import { ccLine } from '../content/cc.mjs';
+
+// 2-10 八图图版的逐图授权：与图片一一对应，图标同版权页
+const NATURE_CREDITS = [
+  ['图1', 'James St. John', 'by-2.0'],
+  ['图2', 'Ivar Leidus', 'by-sa-4.0'],
+  ['图3', 'Bernard Spragg. NZ', 'cc0'],
+  ['图4', 'ESO / T. Preibisch', 'by-4.0'],
+  ['图5', 'Dschwen', 'by-sa-3.0'],
+  ['图6', 'Didier Descouens', 'by-sa-3.0'],
+  ['图7', 'Alexey Kljatov', 'by-sa-4.0'],
+  ['图8', 'Caitriana Nicholson', 'by-sa-2.0'],
+].map(([n, who, lic]) => `<p><b>${n}</b> ${who}，${ccLine(lic)}</p>`).join('\n');
+
 // 另行替换的插图：{ 篇号: { 原文件名: { src, alt(图注) } } }
 // 原图是带「百度百科」水印的截图，换成 Google Art Project 的斯米尔伯特原作
 export const SWAP_IMG = {
@@ -67,9 +81,7 @@ export const TEXT_FIX = {
       + '<img src="../assets/articles/2-10-nature-6.jpg" style="width:1.64in;height:2.05in" alt="水晶" />'
       + '<img src="../assets/articles/2-10-nature-7.jpg" style="width:1.64in;height:2.05in" alt="雪花" />'
       + '<img src="../assets/articles/2-10-nature-8.jpg" style="width:1.64in;height:2.05in" alt="雨花石" /></p>'
-      + '\n<p class="figsrc">图片：James St. John（图1）· Ivar Leidus（图2）· Bernard Spragg. NZ（图3）· ESO / T. Preibisch（图4）</p>'
-      + '\n<p class="figsrc">Dschwen（图5）· Didier Descouens（图6）· Alexey Kljatov（图7）· Caitriana Nicholson（图8）· Wikimedia Commons</p>'
-      + '\n<p class="figsrc">许可：CC BY 2.0、CC BY-SA 4.0、CC0 1.0、CC BY 4.0、CC BY-SA 3.0、CC BY-SA 2.0</p>'
+      + '\n<div class="plate-cred">' + NATURE_CREDITS + '</div>'
       + '</div>',
     ],
     [
