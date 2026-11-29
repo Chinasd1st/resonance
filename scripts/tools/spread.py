@@ -84,6 +84,9 @@ def main():
         if len(a.pages) != 2:
             sys.exit("要么给两个页码，要么用 --all")
         pairs = [(a.pages[0], a.pages[1])]
+    elif a.cover and not a.all:
+        # 只要封面时不要顺带跑整本
+        pairs = []
     else:
         # 对开：2-3、4-5 …；第 1 页是封面，最后一页若是偶数则单独是封底
         pairs = [(i, i + 1) for i in range(2, n + 1, 2) if i + 1 <= n]
