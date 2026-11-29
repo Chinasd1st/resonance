@@ -1,7 +1,7 @@
 // 2-1　y = ln x 与 y = 1/x
 // 原稿：Desmos 截图，红线 ln x、紫线 1/x，x∈[-4.8,8.8]、y∈[-4.6,5.0]，等比例。
 // 重绘后配色改为全刊的蓝（主线）/ 橙（辅线），正文里的颜色描述同步改过（config/patches.mjs）。
-import { C, T, line, curve, toPath } from './svg.mjs';
+import { C, T, M, line, curve, toPath } from './svg.mjs';
 
 export function fig21() {
   const W = 285, H = 224.5;
@@ -41,12 +41,12 @@ export function fig21() {
   // 图例（右上，垫纸白以断开网格）
   s += `<rect x="192" y="22" width="90" height="30" fill="${C.paper}"/>`;
   s += line(196, 30, 208, 30, 1.5, C.blueDeep);
-  s += T(212, 30, 'y = ln x', { anchor: 'start', fill: C.ink, size: 6.4 });
+  s += M(212, 30, 'y=\\ln x', { anchor: 'start', size: 6.4 });
   s += line(196, 43, 208, 43, 1.35, C.orange);
-  s += T(212, 43, 'y = 1 / x', { anchor: 'start', fill: C.ink, size: 6.4 });
+  s += M(212, 43, 'y=\\frac{1}{x}', { anchor: 'start', size: 6.4 });
 
   // 轴名
-  s += T(X(xmax) - 2, Y(0) + 9.2, 'x', { size: 6.6, fill: C.ink });
-  s += T(X(0) + 8, Y(ymax) + 2, 'y', { size: 6.6, fill: C.ink });
+  s += M(X(xmax) - 2, Y(0) + 9.2, 'x', { size: 6.6 });
+  s += M(X(0) + 8, Y(ymax) + 2, 'y', { size: 6.6 });
   return { vw: W, vh: H, body: s };
 }
