@@ -13,11 +13,11 @@
 | `SHS` | 非文学正文、标题中文 | 思源黑 |
 | `SHSerif` | 文学正文、诗 | 思源宋 |
 
-**硬性规则**：Google Sans Flex 是可变字体，`wght` 之外的轴——`wdth`（宽度）、`opsz`（光学尺寸）、`slnt`（倾斜）、`ROND`（圆角）、`GRAD`（灰度）——**一律钉在字体默认值**。
+**硬性规则**：Google Sans Flex 可变源由 `scripts/setup/fonts.py` 预先实例化成静态 TTF，CSS 只引用成品文件、`font-weight` 选字重，**不写 `font-variation-settings`**。v5 的轴是 `wght` / `wdth` / `opsz` / `slnt` / `ROND`（已无 `GRAD`）；`wdth=25` 与 `opsz=12/72` 是 `fonts.py` 里的固定实例坐标，CSS 不得动态改轴。
 
 - 禁止在 CSS 里写 `font-variation-settings`（任何轴，包括 `wght`；字重用 `font-weight`）。
 - 禁止在 CSS 里写 `font-stretch` / `font-optical-sizing` / `font-synthesis` 去模拟这些轴。
-- 新增字体实例只能在 `scripts/setup/fonts.py` 里加，且实例化的 `loc` 只允许 `wght` 取值，其余轴显式取 `axes[tag][1]`（默认值）——照 `GSF-W-*` 那四行的写法。
+- 新增字体实例只能在 `scripts/setup/fonts.py` 里加；`GSF-W-*` 四行按默认值钉住其余轴，`GSF-Text/Display/Cond-*` 则按既定坐标固定 `opsz` / `wdth`。无论哪种，CSS 都不动态改轴。
 - 不要为了「标题更紧」去开 `wdth`：标题的字距靠 `letter-spacing`（单位 em/pt）与 `--t-title*` 令牌调。
 - `GS Cond`（`wdth=25`）目前**没有进入正文实现**，不要启用；真要窄体先改本节。
 

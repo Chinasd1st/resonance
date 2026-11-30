@@ -110,11 +110,11 @@ Chrome 直接按 216 × 303 出页；TrimBox / BleedBox 由 `scripts/pdf/merge.p
 | `GS Text` 500/700 | `fonts/GSF-Text-*.ttf` | 西文/数字正文、页眉页脚、图注、表格 |
 | `GS Display` 700 | `fonts/GSF-Display-Bold.ttf` | 大编号、字标、章名英文、篇名西文 |
 | `GS W` 400/500/700/900 | `fonts/GSF-W-*.ttf` | 章扉页的拉丁字（章名英文、CHAPTER、篇目序号、圆里的字母）；篇目跨页的照片署名 |
-| `SHS` 400/500/700 | `fonts/SourceHanSansSC-*.otf` | 非文学正文、中文标题 |
-| `SHSerif` 400 | `fonts/NotoSerifCJKsc-*.otf` | 文学正文；篇目跨页（§7.8）的标题与引语另用 500 / 600 / 900 |
+| `SHS` 400/500/700 | `fonts/SourceHanSansSC-*.ttf` | 非文学正文、中文标题 |
+| `SHSerif` 400 | `fonts/NotoSerifCJKsc-*.ttf` | 文学正文；篇目跨页（§7.8）的标题与引语另用 500 / 600 / 900 |
 | `KaTeX_*` | `node_modules/katex/dist/fonts` | 公式 |
 
-v0.1 计划过的第三族 `GS Cond`（窄体）在正文里**没有进入实现**：大编号与章名用 `GS Display` 的 700 字重。`GS W` 是 Google Sans Flex **只动字重轴**的静态实例：wght 取 400/500/700/900，wdth / opsz / ROND / slnt 全部钉在字体默认值（100 / 18 / 0 / 0），实例里不残留 `fvar` / `gvar`。章扉页禁用除字重以外的可变轴，所以不用 `GS Text`（opsz 12）、`GS Display`（opsz 72）或 `GS Cond`（wdth 25）。`fonts/` 共 223 MB，不入 git（`.gitignore`），由 `scripts/setup/fonts.py` 生成。
+v0.1 计划过的第三族 `GS Cond`（窄体）在正文里**没有进入实现**：大编号与章名用 `GS Display` 的 700 字重。`GS W` 是 Google Sans Flex **只动字重轴**的静态实例：wght 取 400/500/700/900，wdth / opsz / ROND / slnt 全部钉在字体默认值（100 / 18 / 0 / 0），实例里不残留 `fvar` / `gvar`。章扉页禁用除字重以外的可变轴，所以不用 `GS Text`（opsz 12）、`GS Display`（opsz 72）或 `GS Cond`（wdth 25）。`fonts/` 约 410 MB，不入 git（`.gitignore`），由 `scripts/setup/fonts.py` 自动下载并生成（24 个静态 TTF 被 CSS 引用）。
 
 ### 3.2 字族栈
 
@@ -501,7 +501,7 @@ v1.0 相比 v0.1 删除的死 token：`--c-signal`、`--c-k6`、`--c-rich`、`--
 
 命令：`npm run build` / `npm run demo` / `npm run cmyk` / `npm run all`（`--only 2-3` 可单篇重建）。
 
-当前全书 **70 页**（前置 6 + 正文 64）。1-1 扩成跨页后整体后移一页，第二章扉页落在右页（底图按页序自动镜像）。两张章扉页底图与三篇跨页的底图合计约 20 MB，屏幕版 / print-rgb 版各约 73 MB，CMYK 版约为其 1.5 倍。
+当前全书 **70 页**（前置 6 + 正文 64）。1-1 扩成跨页后整体后移一页，第二章扉页落在右页（底图按页序自动镜像）。两张章扉页底图与三篇跨页的底图合计约 20 MB；随 2-10 图版换成高清实拍，屏幕版 / print-rgb 版约 120 MB，CMYK 版约 119 MB。
 
 **已知问题**（本版未解决）：
 

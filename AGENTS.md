@@ -33,7 +33,7 @@
 ```powershell
 npm install
 python -m pip install -r requirements.txt
-python scripts/setup/fonts.py                   # 生成 fonts/（见下，唯一必须手工备料的一步）
+python scripts/setup/fonts.py                   # 下载并实例化 fonts/（见下，自动完成）
 powershell -File scripts/setup/envcheck.ps1     # 核对 node / pandoc / gs / chrome / fonts / icc
 powershell -File scripts/setup/convert.ps1      # 首次必须转稿，之后只在 docx 改动时重跑
 npm run all
@@ -41,9 +41,9 @@ npm run all
 
 `scripts/setup/setup.ps1` 是上面几步的合并版（额外从 GS 目录拷 ICC、把参考刊前 24 页渲成 PNG），日志在 `build/logs/setup.log`；它写死了 `gs10.07.1`，版本不同要改。其它脚本的日志同样在 `build/logs/`（`build/` 已 gitignore）。
 
-### 字体：仓库里没有，必须自己备
+### 字体：仓库里没有，由脚本自动备料
 
-`fonts/` 共 229 MB，被 `.gitignore` 排除，克隆下来是空目录；`src/fonts.css` 引用其中 20 个文件：
+`fonts/` 约 410 MB，被 `.gitignore` 排除，克隆下来是空目录；`src/css/fonts.css` 引用其中 24 个静态 TTF（另有 3 个可变源 TTF 不直接引用）：
 
 - **思源黑 5 个**（`SourceHanSansSC-{Light,Regular,Medium,Bold,Heavy}.ttf`）与**思源宋 6 个**（`NotoSerifCJKsc-{Light,Regular,Medium,SemiBold,Bold,Black}.ttf`）：从 Google Fonts 的 Noto Sans SC / Noto Serif SC 可变 TTF 实例化，`scripts/setup/fonts.py` 上半段就是这件事。用 TTF 不用 OTF：Chrome 打印 CFF(OTF) 会输出 Type 3，老 RIP 有兼容风险。
 - **Google Sans 13 个**（9 个 `GSF-Text/Display/Cond-*` + 4 个 `GSF-W-*`）：把 **Google Sans Flex v5 可变字体**按 `(wght, wdth, opsz)` 三轴实例化出的静态 TTF——`wdth=25` 得 Cond，`opsz=12/72` 得 Text/Display。官方 raw 地址写进 `scripts/setup/fonts.py`，自动下载，无需自备；v5 已移除 `GRAD` 轴，勿在 CSS 里写 `font-variation-settings: 'GRAD'`。
@@ -91,7 +91,7 @@ npm run all
 | `legacy/` | 旧封面、版式源文件（PSD / AI / INDD），仅备查 | 是 |
 | `assets/` | 压缩过的插图（如贝克莱肖像） | 是 |
 | `build/`、`dist/` | 中间产物与成品 | 否（.gitignore） |
-| `fonts/` | 字体文件，229 MB | 否 |
+| `fonts/` | 字体文件，约 410 MB | 否 |
 
 ## 4. 构建链路
 
