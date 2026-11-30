@@ -38,7 +38,7 @@ python -m pip install -r requirements.txt
 ```bash
 npm install                                   # katex + playwright-core（不下载 Chromium）
 python -m pip install -r requirements.txt
-python scripts/setup/fonts.py                 # 唯一需要手工备料的一步，见 §4
+python scripts/setup/fonts.py                 # 下载并实例化 fonts/，见 §4
 powershell -File scripts/setup/envcheck.ps1   # 工具链 / 字体 / ICC / 缓存自检
 powershell -File scripts/setup/convert.ps1    # docx → build/html
 npm run all                                   # 四份 PDF
@@ -48,11 +48,11 @@ npm run all                                   # 四份 PDF
 
 ## 4. 字体
 
-`fonts/` 229 MB，不入库，克隆后是空目录。`src/css/fonts.css` 引用其中 20 个文件，全部由 `scripts/setup/fonts.py` 生成：
+`fonts/` 约 410 MB，不入库，克隆后是空目录。`src/css/fonts.css` 引用其中 24 个静态 TTF，全部由 `scripts/setup/fonts.py` 自动下载并生成：
 
 - 思源黑 5 个、思源宋 6 个：从 Google Fonts 下载 Noto Sans SC / Noto Serif SC 可变 TTF（仅 `wght` 轴），实例化为静态 TTF。用 TTF 而非 OTF 是因为 Chrome 打印 CFF 字体会输出 Type 3，老 RIP 有兼容风险。
 - Google Sans 13 个静态实例（9 个 GSF + 4 个 GSF-W）：从 **Google Sans Flex v5 可变字体**按 `(wght, wdth, opsz)` 切出，官方 raw 地址写进脚本自动下载，无需自备。v5 无 `GRAD` 轴，勿在 CSS 里写 `font-variation-settings: 'GRAD'`。
-- 切轴规则见 `agent/style.md` §1：**只允许 `wght` 变化**。
+- 切轴规则见 `agent/style.md` §1：CSS 只认预实例化字体，**不在样式里动态改轴**；v5 已无 `GRAD` 轴。
 
 缺字体**不会**让构建失败：Chrome 静默回退，页数照旧、字形全错。所以「跑通了」不等于「字体对」，必须看 `envcheck` 的清单或 PDF 里嵌入的字体名。
 

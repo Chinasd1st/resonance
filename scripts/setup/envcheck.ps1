@@ -24,15 +24,16 @@ $out = & {
     if (Test-Path $p) { "$m $((Get-Content $p -Raw | ConvertFrom-Json).version)" } else { "MISSING $m (run npm install)" }
   }
 
-  "== fonts (20 referenced by src/fonts.css)"
+  "== fonts (24 referenced by src/css/fonts.css)"
   $need = @(
     'GSF-Text-Regular.ttf', 'GSF-Text-Medium.ttf', 'GSF-Text-Bold.ttf',
     'GSF-Display-Light.ttf', 'GSF-Display-Medium.ttf', 'GSF-Display-Bold.ttf',
     'GSF-Cond-Medium.ttf', 'GSF-Cond-Bold.ttf', 'GSF-Cond-Black.ttf',
-    'SourceHanSansSC-Light.otf', 'SourceHanSansSC-Regular.otf', 'SourceHanSansSC-Medium.otf',
-    'SourceHanSansSC-Bold.otf', 'SourceHanSansSC-Heavy.otf',
-    'NotoSerifCJKsc-Light.otf', 'NotoSerifCJKsc-Regular.otf', 'NotoSerifCJKsc-Medium.otf',
-    'NotoSerifCJKsc-SemiBold.otf', 'NotoSerifCJKsc-Bold.otf', 'NotoSerifCJKsc-Black.otf'
+    'GSF-W-Regular.ttf', 'GSF-W-Medium.ttf', 'GSF-W-Bold.ttf', 'GSF-W-Black.ttf',
+    'SourceHanSansSC-Light.ttf', 'SourceHanSansSC-Regular.ttf', 'SourceHanSansSC-Medium.ttf',
+    'SourceHanSansSC-Bold.ttf', 'SourceHanSansSC-Heavy.ttf',
+    'NotoSerifCJKsc-Light.ttf', 'NotoSerifCJKsc-Regular.ttf', 'NotoSerifCJKsc-Medium.ttf',
+    'NotoSerifCJKsc-SemiBold.ttf', 'NotoSerifCJKsc-Bold.ttf', 'NotoSerifCJKsc-Black.ttf'
   )
   $miss = $need | Where-Object { -not (Test-Path "fonts\$_") }
   "present: $($need.Count - $miss.Count)/$($need.Count)"

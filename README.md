@@ -48,7 +48,7 @@ DOCX ──pandoc──▶ HTML 片段 ──node scripts/build.mjs──▶ boo
 ```bash
 npm install                                      # katex / playwright-core（不下载 Chromium）
 python -m pip install -r requirements.txt
-python scripts/setup/fonts.py                    # 生成 fonts/，唯一需要手工备料的一步
+python scripts/setup/fonts.py                    # 下载并实例化 fonts/（自动）
 powershell -File scripts/setup/envcheck.ps1      # 核对工具链 / 字体 / ICC
 powershell -File scripts/setup/convert.ps1       # DOCX → build/html（Windows；其他平台按脚本里的 pandoc 参数重写）
 npm run all                                      # 出四份 PDF 到 dist/
@@ -66,13 +66,15 @@ npm run all                                      # 出四份 PDF 到 dist/
 
 改完结构想确认版式没动：`npm run diff -- 旧.pdf 新.pdf`（逐页像素比对，见 `scripts/tools/pdfdiff.py`）。
 
+其他命令：`npm run figs:assets`（位图资产缓存）、`npm run spread -- 8 9`（按裁切线拼对开预览，支持 `--sample` 水印与 `--cover` 单独导封面）。
+
 ## 字体
 
 `fonts/` 不进仓库，克隆后是空目录。`scripts/setup/fonts.py` 负责备料：从 Google Fonts 下载 **Noto Sans SC / Noto Serif SC 可变 TTF**（只有 `wght` 轴），实例化成思源黑 5 个、思源宋 6 个静态 TTF；再把 **Google Sans Flex v5 可变字体**按 `(wght, wdth, opsz)` 实例化成 13 个静态 `GSF-*` 与 `GSF-W-*`（官方 raw 地址已写进 `fonts.py`，自动下载；v5 移除了 `GRAD` 轴，勿在 CSS 里依赖它）。`scripts/setup/fonts.ps1` 在此基础上顺手抓 ICC。
 
 用 TTF 而非 OTF 是为了避开 Chrome/Skia 的降级路径：CFF(OTF) 字体会被打印成 Type 3 字符过程，老 RIP 有兼容风险；TrueType(glyf) 轮廓则正常嵌入为 CID TrueType。Noto 与 Source Han 同源，字宽实测一致。
 
-字体缺失**不会**让构建失败——Chrome 静默回退到系统字体，页数照旧、字形全错。备好后跑 `powershell -File scripts/setup/envcheck.ps1`，工具链、20 个字体文件、ICC、构建缓存一次看全。
+字体缺失**不会**让构建失败——Chrome 静默回退到系统字体，页数照旧、字形全错。备好后跑 `powershell -File scripts/setup/envcheck.ps1`，工具链、24 个字体文件、ICC、构建缓存一次看全。
 
 ## 许可
 

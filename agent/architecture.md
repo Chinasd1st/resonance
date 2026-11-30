@@ -122,7 +122,7 @@ main.js         串起上面全部 + fonts.ready 之后再量字宽
 | C6 | python 位置参数与 spec 字段名 | `build.mjs` 各调用点 | `scripts/art/*.py`、`scripts/pdf/*.py` | 位图错位或 KeyError |
 | C7 | 页面几何 216×303 mm、出血 3 mm | `pdf/merge.py`、`art/*.py` 的常量 | `css/base.css` 的 `@page`、`css/overlay.css` | 出血裁切错位（印刷事故） |
 | C8 | 颜色十六进制唯一 | `tokens.css` | `figures/svg.mjs` 的 `C`、`config/photos.mjs` 的 `RGB`、`chapter-art.py` 的 `INKS` | CMYK 逐 hex 映射落空，印出来偏色 |
-| C9 | 20 个字体文件名 | `setup/fonts.py` | `css/fonts.css`、`setup/envcheck.ps1` | 缺失不报错，Chrome 静默回退（「跑通≠字体对」） |
+| C9 | 24 个静态 TTF 文件名 | `setup/fonts.py` | `src/css/fonts.css`、`setup/envcheck.ps1` | 缺失不报错，Chrome 静默回退（「跑通≠字体对」） |
 | C10 | python 解释器与 pypdf / pypdfium2 / numpy / Pillow | 系统 | 所有 `runPy()` 调用 | 由 `lib/run.mjs` 依次试 `PYTHON`、`python`、`py`、`%LOCALAPPDATA%` 3.11–3.13；都不可用才报错 |
 | C11 | 一页 PDF = 一张 overlay | `overlay/sheets.mjs` | `pdf/merge.py` 的 `assert len(rb)==len(ro)` | 断言失败 |
 | C12a | overlay 层的破折号由构建期接合（`lib/html.mjs` 的 `dashJoin`），不是运行时 | `chapter.mjs` | overlay 没有 `text.js`，漏掉就是 0.095 em 的白口 |
