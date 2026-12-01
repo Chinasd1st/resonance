@@ -50,7 +50,7 @@ export function frontMatter(articles) {
         <dt>指导老师</dt><dd>陆佳瑜</dd>
         <dt>编者</dt><dd>陈安浙、钱成昊、钱东成、夏宁、章茹涵</dd>
         <dt>美术</dt><dd>宋静弘</dd>
-        <dt>排版</dt><dd>赵奕辉、高楚轩</dd>
+        <dt>排版</dt><dd>赵奕辉（@Silentnrtx）<br>高楚轩</dd>
         <dt>印务</dt><dd>章茹涵</dd>
         <dt>开本</dt><dd>A4（210 × 297 mm）</dd>
         <dt class="grp">封面 · 封底</dt>
@@ -61,6 +61,9 @@ export function frontMatter(articles) {
         ${Object.keys(CH_PHOTO).map(ch => `<dt>${pad(ch)}</dt><dd>${esc(CH_PHOTO[ch].credit)}，${ccLine(CH_PHOTO[ch].lic)}</dd>`).join('')}
         <dt class="grp">版式参考</dt>
         <dt>章节页</dt><dd>排版参考 X@_madebygray</dd>
+        <dt class="grp">开源</dt>
+        <dt>仓库</dt><dd class="repo">github.com/Chinasd1st/resonance</dd>
+        <dt>代码</dt><dd>MIT License（构建脚本与版式代码）</dd>
       </dl>
 
       <div class="lic">

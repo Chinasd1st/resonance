@@ -52,6 +52,8 @@
 .fm-colophon .lic-text b { display: block; font: 700 7.5pt/11.25pt var(--ff-ui); color: var(--c-ink); }
 .fm-colophon .lic-text span { display: block; font: 400 6.8pt/9.4pt var(--ff-ui); color: var(--c-k70); }
 .fm-colophon .lic-url { letter-spacing: .015em; }
+/* 开源仓库地址与许可链接同一处理：URL 要逐字符辨认，略加字距 */
+.fm-colophon .repo { letter-spacing: .015em; }
 .fm-colophon .lic-note { margin: 5pt 0 0; font: 400 6.4pt/8.8pt var(--ff-ui); color: var(--c-k70); }
 
 /* v · TOC（单页容纳两章，行距按 720pt 版心整体压缩；同时是最后一页前置页，分页交给章首页的 break-before） */
