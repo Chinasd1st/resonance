@@ -7,12 +7,17 @@ import { CLUBS, CHAPTERS, FORM_EN, clubVar } from '../config/issue.mjs';
 import { ART, ART_PHOTO } from '../config/photos.mjs';
 import { SWAP_IMG, FIG_W, FIG_FLOAT, FIG_MOVE, TEXT_FIX, FIG_REF, FIG_WRAP, TRIG_CARD } from '../config/patches.mjs';
 import { FIGURES } from '../figures/index.mjs';
+import { ccLine } from './cc.mjs';
 import { applyRareGlyphs } from './rare-glyphs.mjs';
 import { tagParagraphs } from './docx-tags.mjs';
 
 // 从 docx XML 回填段落对齐/缩进/段距的篇目。pandoc 只搬文本，见 content/docx-tags.mjs；
 // 先只接 1-9（诗行与书信都靠 jc/ind 定位），确认版式后再逐篇扩。
 const DOCX_LAYOUT = new Set(['1-9']);
+
+// 跨页照片的署名：作者名 + CC 图标（许可文字由图标 + 版本号表达）
+// ph.short 形如 "Killarnee · CC BY-SA 4.0"，取「 · 」前的作者
+const photoCredit = ph => `${esc(ph.short.split(' · ')[0])} ${ccLine(ph.lic)}`;
 
 // 开篇（正文层）。kicker = 「CH 01 — 01 / 10」，tags = 社团 / 体裁
 function artOpener(a, kicker, tags, who) {
@@ -22,20 +27,20 @@ function artOpener(a, kicker, tags, who) {
       <div class="k"><span>${kicker}</span><span class="tags">${tags}</span></div>
       <h1 class="title">${esc(a.title)}</h1>
       <div class="who">${who}</div>
-      <div class="credit">图　${esc(ph.short)}</div>
+      <div class="credit">图　${photoCredit(ph)}</div>
     </header>`;
   if (a.id === '1-2') return `
     <header class="opener aop">
       <div class="k"><span>${kicker}</span><span class="tags">${tags}</span></div>
       <h1 class="title">${esc(a.title)}</h1>
       <div class="who">${who}</div>
-      <div class="credit">图　${esc(ph.short)}</div>
+      <div class="credit">图　${photoCredit(ph)}</div>
     </header>`;
   if (a.id === '1-3') return `
     <header class="opener aop">
       <h1 class="title"><span>半片水，</span><span>半城雾</span></h1>
       <div class="k">${kicker}　${tags}</div>
-      <div class="credit">图　${esc(ph.short)}</div>
+      <div class="credit">图　${photoCredit(ph)}</div>
     </header>`;
   if (a.id === '1-4') return `
     <header class="opener aop">
@@ -85,7 +90,7 @@ function artOpener(a, kicker, tags, who) {
         </div>
       </div>
       <div class="sw-bot">
-        <span><b>PHOTO:</b> ${esc(ph.short)}</span>
+        <span><b>PHOTO:</b> ${photoCredit(ph)}</span>
       </div>
     </header>`;
   return '';
