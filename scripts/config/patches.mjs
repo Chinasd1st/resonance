@@ -81,6 +81,7 @@ export const TEXT_FIX = {
       + '\n<p class="refs-h">参考文献</p>'
       + '\n<p class="ref">[1] JIA M Y, ZHOU Y W, YANG J L, et al. Catalyst-free Ullmann coupling in aqueous microdroplets[J/OL]. Nature Communications, 2025, 16(1): 7453. DOI: 10.1038/s41467-025-62651-8.</p>'
       + '\n<p class="ref">[2] DHASAIYAN P, GHOSH T, LEE H G, et al. Cascade reaction networks within audible sound induced transient domains in a solution[J/OL]. Nature Communications, 2022, 13(1): 2372. DOI: 10.1038/s41467-022-30124-x.</p>'
+      + '\n<p class="ref">[3] HWANG I, MUKHOPADHYAY R D, DHASAIYAN P, et al. Audible sound-controlled spatiotemporal patterns in out-of-equilibrium systems[J]. Nature Chemistry, 2020, 12(9): 819-824.</p>'
       + '\n</div>',
     ],
   ],
