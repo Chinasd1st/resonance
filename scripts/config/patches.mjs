@@ -69,6 +69,18 @@ export const TEXT_FIX = {
       + ' alt="洛必达侯爵　Gérard Edelinck 刻，1695　Wellcome Collection（CC BY 4.0）" data-float="1" data-ref="image2.png" /></p>',
     ],
   ],
+  // 2-6：文末参考文献（作者提供，GB/T 7714 顺序编码制）
+  '2-6': [
+    [
+      '<p>所以，声音不是化学键的剪刀，也不是反应的点火器。它更像一只看不见的手：在液体里造气泡，在液面画驻波，在生物体里传振动和压力。化学世界未必听得见声音，却会被声音推着、搅着、塑形。</p>',
+      '<p>所以，声音不是化学键的剪刀，也不是反应的点火器。它更像一只看不见的手：在液体里造气泡，在液面画驻波，在生物体里传振动和压力。化学世界未必听得见声音，却会被声音推着、搅着、塑形。</p>'
+      + '\n<div class="refs">'
+      + '\n<p class="refs-h">参考文献</p>'
+      + '\n<p class="ref">[1] JIA M Y, ZHOU Y W, YANG J L, et al. Catalyst-free Ullmann coupling in aqueous microdroplets[J/OL]. Nature Communications, 2025, 16(1): 7453. DOI: 10.1038/s41467-025-62651-8.</p>'
+      + '\n<p class="ref">[2] DHASAIYAN P, GHOSH T, LEE H G, et al. Cascade reaction networks within audible sound induced transient domains in a solution[J/OL]. Nature Communications, 2022, 13(1): 2372. DOI: 10.1038/s41467-022-30124-x.</p>'
+      + '\n</div>',
+    ],
+  ],
   // 2-10：八张自然分形归位至「我们先来欣赏下面一组图片：」之后排成 2×4 图版；
   // 还原雪花 / 油滴 / 树木 / 群山各组图与「程序模拟：」「图片来源：」的真实先后顺序
   '2-10': [
