@@ -22,6 +22,10 @@ const NATURE_CREDITS = [
 // 2-5 洛必达肖像的授权：CC 图标 + 版本，作为图注的 data-credit 注入（引号转义后放进属性）
 const LH_CREDIT_ATTR = ('　' + ccLine('by-4.0')).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
+// 2-4 贝克莱肖像：公有领域（作者 1751 年去世），摹本来自 Google Art Project / NPG
+const PD_CREDIT_ATTR = ('　National Portrait Gallery / Google Art Project ' + ccLine('pd'))
+  .replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
 // 另行替换的插图：{ 篇号: { 原文件名: { src, alt(图注) } } }
 // 原图是带「百度百科」水印的截图，换成 Google Art Project 的斯米尔伯特原作
 export const SWAP_IMG = {
@@ -62,6 +66,14 @@ export const TEXT_FIX = {
       '称为厚度（p），新记忆数（m），已有记忆数（M）则有',
       '称为厚度（<span class="math inline">p</span>），新记忆数（<span class="math inline">m</span>），'
       + '已有记忆数（<span class="math inline">M</span>）则有',
+    ],
+  ],
+  // 2-4：贝克莱肖像补版权信息（John Smibert 绘，1727；公有领域）
+  '2-4': [
+    [
+      '<img src="../assets/berkeley.jpg" alt="乔治·贝克莱主教（绘于1720年代末）" style="width:2.05in" />',
+      '<img src="../assets/berkeley.jpg" alt="乔治·贝克莱主教（John Smibert 绘，1727）" style="width:2.05in"'
+      + ' data-credit="' + PD_CREDIT_ATTR + '" />',
     ],
   ],
   // 2-5：洛必达肖像换成 Wellcome Collection 的高清线刻（Gérard Edelinck，1695）
