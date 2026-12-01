@@ -19,6 +19,9 @@ const NATURE_CREDITS = [
   ['图8', 'Caitriana Nicholson', 'by-sa-2.0'],
 ].map(([n, who, lic]) => `<p><span class="cn">${n}</span> ${who}，${ccLine(lic)}</p>`).join('\n');
 
+// 2-5 洛必达肖像的授权：CC 图标 + 版本，作为图注的 data-credit 注入（引号转义后放进属性）
+const LH_CREDIT_ATTR = ('　' + ccLine('by-4.0')).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
 // 另行替换的插图：{ 篇号: { 原文件名: { src, alt(图注) } } }
 // 原图是带「百度百科」水印的截图，换成 Google Art Project 的斯米尔伯特原作
 export const SWAP_IMG = {
@@ -66,7 +69,7 @@ export const TEXT_FIX = {
     [
       '<p><img src="media/2-5/media/image2.png" style="width:2.38472in;height:2.90069in" alt="640" / data-float="1"></p>',
       '<p><img src="../assets/articles/2-5-lhopital.jpg" style="width:2.38472in;height:2.90069in"'
-      + ' alt="洛必达侯爵　Gérard Edelinck 刻，1695　Wellcome Collection（CC BY 4.0）" data-float="1" data-ref="image2.png" /></p>',
+      + ' alt="洛必达侯爵　Gérard Edelinck 刻，1695　Wellcome Collection" data-credit="' + LH_CREDIT_ATTR + '" data-float="1" data-ref="image2.png" /></p>',
     ],
   ],
   // 2-6：文末参考文献（作者提供，GB/T 7714 顺序编码制）

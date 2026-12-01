@@ -27,11 +27,19 @@
   }
 
   // 图注：编号 + 说明（说明可能为空，编号不能省）
-  function caption(fig, n, cap) {
+  // credit 是构建期拼好的 HTML（CC 图标等），来自 <img data-credit="…">，
+  // 用 innerHTML 塞进图注末尾；内容只来自仓库里的补丁表，不接受运行时输入。
+  function caption(fig, n, cap, credit) {
     const fc = document.createElement('figcaption');
     const b = document.createElement('b'); b.textContent = '图 ' + n;
     fc.appendChild(b);
     if (cap) fc.appendChild(document.createTextNode(cap));
+    if (credit) {
+      const s = document.createElement('span');
+      s.className = 'figcred';
+      s.innerHTML = credit;
+      fc.appendChild(s);
+    }
     fig.appendChild(fc);
     return fc;
   }
@@ -65,7 +73,7 @@
           cell.appendChild(img);
           const cn = ++state.fig, cid = figId(img);
           if (cid) state.map[cid] = cn;
-          cell.appendChild(caption(cell, cn, cap));
+          cell.appendChild(caption(cell, cn, cap, img.dataset.credit));
           fig.appendChild(cell);
         });
       } else {
@@ -101,7 +109,7 @@
         fig.appendChild(img);
         const n = ++state.fig, id = figId(img);
         if (id) state.map[id] = n;
-        caption(fig, n, cellCap || cap);
+        caption(fig, n, cellCap || cap, img.dataset.credit);
         if (cellCap) { [...p.childNodes].forEach(n => n.nodeType === 3 && n.remove()); p.querySelectorAll('img, svg.dfig').forEach(i => i.remove()); }
       }
       RS.report.images += imgs.length;
