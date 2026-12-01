@@ -61,6 +61,14 @@ export const TEXT_FIX = {
       + '已有记忆数（<span class="math inline">M</span>）则有',
     ],
   ],
+  // 2-5：洛必达肖像换成 Wellcome Collection 的高清线刻（Gérard Edelinck，1695）
+  '2-5': [
+    [
+      '<p><img src="media/2-5/media/image2.png" style="width:2.38472in;height:2.90069in" alt="640" / data-float="1"></p>',
+      '<p><img src="../assets/articles/2-5-lhopital.jpg" style="width:2.38472in;height:2.90069in"'
+      + ' alt="洛必达侯爵　Gérard Edelinck 刻，1695　Wellcome Collection（CC BY 4.0）" data-float="1" data-ref="image2.png" /></p>',
+    ],
+  ],
   // 2-10：八张自然分形归位至「我们先来欣赏下面一组图片：」之后排成 2×4 图版；
   // 还原雪花 / 油滴 / 树木 / 群山各组图与「程序模拟：」「图片来源：」的真实先后顺序
   '2-10': [

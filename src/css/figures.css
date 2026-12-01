@@ -180,3 +180,6 @@ figcaption b { font: 700 7.5pt/11.25pt var(--ff-ui); color: var(--c-blue); margi
 [data-id="2-10"] figure.row .cell img[src*="2-10-oil"] { width: 2.6in; height: 3.9in; max-height: none; object-fit: cover; }
 /* 2-10 图多，图与图之间的默认留白（7.5/15 pt）压到 5/9 pt，避免整篇多出一页 */
 [data-id="2-10"] figure { margin-top: 5pt; margin-bottom: 9pt; }
+/* 2-5 洛必达肖像：图注比图宽时会把图挤到中间，图注左边露出空白；宽度钉成图片宽度 */
+figure.float:has(img[data-ref="image2.png"]) { width: 2.385in; }
+figure.float:has(img[data-ref="image2.png"]) img { width: 2.385in; max-height: none; height: auto; }
