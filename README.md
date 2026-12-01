@@ -78,4 +78,4 @@ npm run all                                      # 出四份 PDF 到 dist/
 
 ## 许可
 
-稿件文字版权归各作者所有；版式与构建脚本以 MIT 许可发布。
+稿件文字版权归各作者所有；版式与构建脚本以 [MIT](LICENSE) 许可发布，源码见 <https://github.com/Chinasd1st/resonance>。
