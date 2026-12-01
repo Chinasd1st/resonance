@@ -31,3 +31,5 @@ img { display: block; }
 .aop .credit .ccm, .sw-bot .ccm { display: inline-block; width: 6.4pt; height: 6.4pt; }
 .aop .credit .ccm svg, .sw-bot .ccm svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .aop .credit .ccm svg path, .sw-bot .ccm svg path { fill: currentColor; }
+/* 深色/彩色底上白圆会糊成一块：去掉圆底，只留字形 */
+.aop .credit .ccm svg circle, .sw-bot .ccm svg circle { fill: none; }
