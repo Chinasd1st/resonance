@@ -1,12 +1,13 @@
-// 序言页：封面、封二、正扉页、版权页、目录（两页）；书末的封底由 backCover() 生成。
-// 页序（右页奇数）：1 封面 · 2 封二 · 3 正扉页 · 4 版权页 ii · 5–6 目录 iii–iv · 7 第一章。
-// 前置页保持 6 页，第一章仍从第 7 页（右页）起，后面所有跨页的左右不变。
+// 序言页：封面、封二、正扉页、版权页、目录（两页）、主编序（两页）；书末的封底由 backCover() 生成。
+// 页序（右页奇数）：1 封面 · 2 封二 · 3 正扉页 · 4 版权页 ii · 5–6 目录 iii–iv · 7–8 主编序 v–vi · 9 第一章。
+// 前置页保持 8 页（偶数），第一章仍从右页起，后面所有跨页的左右不变。
 // 页码不在正文层写死——目录页码由 build.mjs 第二遍打印前回填（.pn[data-target]）。
 // 封面 / 封底直接用根目录 cover.png / back.png 的成品图（文字已在图里），正文层不再排字。
 import { CHAPTERS, CLUBS, ISSUE, COPY, clubVar } from '../config/issue.mjs';
 import { TITLE_GRID } from '../config/geometry.mjs';
 import { ART_PHOTO, CH_PHOTO } from '../config/photos.mjs';
 import { ccLine, ccMarks } from './cc.mjs';
+import { EDITORIAL } from './editorial.mjs';
 import { esc, pad } from '../lib/html.mjs';
 
 const CLUB_LIST = ['music', 'chem', 'philo', 'news', 'math'];
@@ -89,6 +90,27 @@ export function frontMatter(articles) {
         <div class="cn">${COPY.manifesto.cn}</div>
       </div>
     </div>
+  </div>
+  ${editorialPages()}`;
+}
+
+// 主编序：两页，罗马 v–vi。每页一个 .page（height = 版心），make sure 第一页 break-after、第二页不 break-after，
+// 交给紧随其后的 .chapter-opener 的 break-before，避免双强制分页吐出空白页。
+function editorialPages() {
+  const para = list => list.map(p => `<p>${esc(p)}</p>`).join('\n');
+  return `
+  <div class="page fm fm-editorial" id="fm-ed-1">
+    <div class="head">
+      <div class="k">${esc(EDITORIAL.label)}</div>
+      <h2 class="t">${esc(EDITORIAL.title)}</h2>
+      <div class="en">${esc(EDITORIAL.en)}</div>
+      <i class="rule"></i>
+    </div>
+    <div class="text">${para(EDITORIAL.first)}</div>
+  </div>
+  <div class="page fm fm-editorial ed-last" id="fm-ed-2">
+    <div class="text">${para(EDITORIAL.second)}</div>
+    <div class="sign">${esc(EDITORIAL.sign)}</div>
   </div>`;
 }
 

@@ -10,9 +10,9 @@
 
 ## 1. 这是什么
 
-《共鸣 RESONANCE》校刊的排版工程：把作者交来的 Word 稿，排成可付印的 PDF。不是内容管理系统，也不是网站——所有代码都服务于“把 21 篇 docx 排成一本 70 页、蓝橙双色的刊物”。
+《共鸣 RESONANCE》校刊的排版工程：把作者交来的 Word 稿，排成可付印的 PDF。不是内容管理系统，也不是网站——所有代码都服务于“把 21 篇 docx 排成一本 72 页、蓝橙双色的刊物”。
 
-**当前基线**：21 篇稿件、2 章（`1` 文学 10 篇 / `2` 交叉 11 篇）、6 页罗马页码前置页 + 64 页正文，共 **70 页**；产物四份：`dist/resonance-screen.pdf`（阅读版）、`-print-rgb.pdf`（付印，3 mm 出血）、`-print-cmyk.pdf`（DeviceCMYK + OutputIntent）、`-demo.pdf`（叠水印的试读版）。
+**当前基线**：21 篇稿件、2 章（`1` 文学 10 篇 / `2` 交叉 11 篇）、8 页前置页（封面 / 封二 / 正扉 / 版权 / 目录 2 页 / 主编序 2 页）+ 64 页正文，共 **72 页**；产物四份：`dist/resonance-screen.pdf`（阅读版）、`-print-rgb.pdf`（付印，3 mm 出血）、`-print-cmyk.pdf`（DeviceCMYK + OutputIntent）、`-demo.pdf`（叠水印的试读版）。
 
 ## 2. 环境与初始化（克隆后第一件事）
 
@@ -146,7 +146,7 @@ npm run all                  # build → demo → cmyk
 ## 7. 验收方式
 
 - 只认渲染出来的 PDF：`pypdfium2` 把页面渲成 PNG 打开看（`pdf[i].render(scale=2).to_pil().save(...)`），逐项看版式；不要用 DOM 尺寸代替目检，也不要每改一行就截图刷屏。
-- 每次重建确认 **70 页**、`mathErrors` 为空、无 `TEXT_FIX miss` / `FIG_REF miss`。改结构（拆分模块、重排 CSS）后再加一道 `npm run diff -- <旧.pdf> <新.pdf>`：逐页像素零差异才算没动版式。
+- 每次重建确认 **72 页**、`mathErrors` 为空、无 `TEXT_FIX miss` / `FIG_REF miss`。改结构（拆分模块、重排 CSS）后再加一道 `npm run diff -- <旧.pdf> <新.pdf>`：逐页像素零差异才算没动版式。
 - 不测量字符坐标来判断“有没有被裁”，先看渲染结果。
 
 ## 8. 已知未完成
