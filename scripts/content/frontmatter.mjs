@@ -49,7 +49,7 @@ export function frontMatter(articles) {
         <dt>出品</dt><dd>浙江省桐乡市高级中学<br>音乐社 × 化学社 × 哲学社 × 新闻社 × 数学社</dd>
         <dt>主编</dt><dd>许恺颉</dd>
         <dt>指导老师</dt><dd>陆佳瑜</dd>
-        <dt>编者</dt><dd>陈安浙、钱成昊、钱东成、夏宁、章茹涵</dd>
+        <dt>编者</dt><dd>章茹涵、陈安浙、钱成昊、钱东成、夏宁</dd>
         <dt>美术</dt><dd>宋静弘</dd>
         <dt>排版</dt><dd>赵奕辉（@Silentnrtx）<br>高楚轩</dd>
         <dt>印务</dt><dd>章茹涵</dd>
