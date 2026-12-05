@@ -95,20 +95,21 @@
 
 /* v–vi · 主编序：单栏、宽行距，和正文的双栏形成节奏差。
    标题「序」用宋体大字号压在左上，英文 PREFACE 用小字宽距，蓝细线收头。
-   第一页 break-after 交给 .page 默认；最后一页取消，避免和章扉页的 break-before 叠成空白页。 */
+   整篇不套 .page：连续排两页，分页点由 Chrome 在文字中间决定（第一页排满，第二页收尾）。
+   标题 left 必须是 0——挂在版心外（早先 -3pt）会被 Chrome 按内容盒边界裁掉左半边。 */
 .fm-editorial { color: var(--c-ink); }
-.fm-editorial.ed-last { break-after: auto; }
+.fm-editorial.ed-flow { break-inside: auto; break-after: auto; }
 .fm-editorial .head { position: relative; height: calc(var(--bl) * 8.5); }
 .fm-editorial .head .k { position: absolute; left: 0; top: 0; font: var(--t-tag); letter-spacing: .12em; color: var(--c-blue); }
-.fm-editorial .head .t { position: absolute; left: -3pt; top: calc(var(--bl) * 1.2); margin: 0;
+.fm-editorial .head .t { position: absolute; left: 0; top: calc(var(--bl) * 1.2); margin: 0;
   font: 700 40pt/48pt "SHS", serif; letter-spacing: .12em; color: var(--c-ink); }
 .fm-editorial .head .en { position: absolute; left: 2pt; top: calc(var(--bl) * 5.4);
   font: 500 9pt/15pt var(--ff-display); letter-spacing: .32em; color: var(--c-blue-deep); }
 .fm-editorial .head .rule { position: absolute; left: 0; top: calc(var(--bl) * 6.8); width: 100%; height: var(--rule-mid); background: var(--c-blue); }
-.fm-editorial .text { column-count: 1; font: 400 10.5pt/22.5pt var(--ff-serif); }
-.fm-editorial .text p { text-indent: 2em; text-align: justify; margin: 0 0 var(--bl); }
+.fm-editorial .text { column-count: 1; font: 400 12.5pt/33pt var(--ff-serif); }
+.fm-editorial .text p { text-indent: 2em; text-align: justify; margin: 0 0 calc(var(--bl) * 1.5); orphans: 2; widows: 2; }
 .fm-editorial .text p:last-child { margin-bottom: 0; }
-.fm-editorial .sign { margin-top: calc(var(--bl) * 2); text-align: right; font: 500 9pt/15pt "SHS", sans-serif; letter-spacing: .28em; color: var(--c-blue-deep); }
+.fm-editorial .sign { margin-top: calc(var(--bl) * 2); text-align: right; font: 500 9pt/15pt "SHS", sans-serif; letter-spacing: .28em; color: var(--c-blue-deep); break-before: avoid; }
 
 /* 封底（偶数页，外封）：满版底图在 overlay——上部冰蓝纸，蕨叶从订口（右）侧探入；
    下部信号蓝带，分界线在出血页 y = 229 mm，即版心 y = 206 mm ≈ 584 pt。

@@ -94,22 +94,23 @@ export function frontMatter(articles) {
   ${editorialPages()}`;
 }
 
-// 主编序：两页，罗马 v–vi。每页一个 .page（height = 版心），make sure 第一页 break-after、第二页不 break-after，
-// 交给紧随其后的 .chapter-opener 的 break-before，避免双强制分页吐出空白页。
+// 主编序：罗马 v–vi。整篇是一个连续块，由 Chrome 在两页之间自然断开——
+// 第一页排到底，第二页续排到落款。早先按「每页一个 .page + 手工分组」排，两组各占半页，
+// 第一页正文停在一半就换页，读起来像漏排；改成连续流后分页点落在文字中间，符合书刊惯例。
+// 不用 .page 的 break-after：紧随其后的 .chapter-opener 自带 break-before，
+// 两块都强制分页会多吐一张空白页。
 function editorialPages() {
-  const para = list => list.map(p => `<p>${esc(p)}</p>`).join('\n');
+  const all = [...EDITORIAL.first, ...EDITORIAL.second];
+  const para = all.map(p => `<p>${esc(p)}</p>`).join('\n');
   return `
-  <div class="page fm fm-editorial" id="fm-ed-1">
+  <div class="fm fm-editorial ed-flow" id="fm-ed-1">
     <div class="head">
       <div class="k">${esc(EDITORIAL.label)}</div>
       <h2 class="t">${esc(EDITORIAL.title)}</h2>
       <div class="en">${esc(EDITORIAL.en)}</div>
       <i class="rule"></i>
     </div>
-    <div class="text">${para(EDITORIAL.first)}</div>
-  </div>
-  <div class="page fm fm-editorial ed-last" id="fm-ed-2">
-    <div class="text">${para(EDITORIAL.second)}</div>
+    <div class="text">${para}</div>
     <div class="sign">${esc(EDITORIAL.sign)}</div>
   </div>`;
 }
