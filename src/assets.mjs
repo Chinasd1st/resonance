@@ -10,6 +10,7 @@ export const BOOK_CSS = [
   'base.css',
   'frontmatter.css',
   'article.css',
+  'eggs.css',
   'math.css',
   'figures.css',
   'tables.css',

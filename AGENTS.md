@@ -10,9 +10,9 @@
 
 ## 1. 这是什么
 
-《共鸣 RESONANCE》校刊的排版工程：把作者交来的 Word 稿，排成可付印的 PDF。不是内容管理系统，也不是网站——所有代码都服务于“把 21 篇 docx 排成一本 72 页、蓝橙双色的刊物”。
+《共鸣 RESONANCE》校刊的排版工程：把作者交来的 Word 稿，排成可付印的 PDF。不是内容管理系统，也不是网站——所有代码都服务于“把 23 篇 docx 排成一本 76 页、蓝橙双色的刊物”。
 
-**当前基线**：21 篇稿件、2 章（`1` 文学 10 篇 / `2` 交叉 11 篇）、8 页前置页（封面 / 封二 / 正扉 / 版权 / 目录 2 页 / 主编序 2 页）+ 64 页正文，共 **72 页**；产物四份：`dist/resonance-screen.pdf`（阅读版）、`-print-rgb.pdf`（付印，3 mm 出血）、`-print-cmyk.pdf`（DeviceCMYK + OutputIntent）、`-demo.pdf`（叠水印的试读版）。
+**当前基线**：23 篇稿件（21 篇正文 + 书末彩蛋 2 篇）、2 章（`1` 文学 10 篇 / `2` 交叉 11 篇）、8 页前置页（封面 / 封二 / 正扉 / 版权 / 目录 2 页 / 主编序 2 页）+ 65 页正文（含彩蛋 3 页）+ 补白、封三、封底 3 页，共 **76 页**；产物四份：`dist/resonance-screen.pdf`（阅读版）、`-print-rgb.pdf`（付印，3 mm 出血）、`-print-cmyk.pdf`（DeviceCMYK + OutputIntent）、`-demo.pdf`（叠水印的试读版）。
 
 ## 2. 环境与初始化（克隆后第一件事）
 
@@ -66,7 +66,7 @@ npm run all
 | 路径 | 内容 | 是否入库 |
 | --- | --- | --- |
 | `docs/*.docx` | **唯一正文源**。一篇一个文件，文件名形如 `2-8_（数）波纳万象，函数无穷.docx` | 是 |
-| `content/manifest.json` | 21 篇的元数据：`id`（`2-8` 这种，章号取自前缀）、`title`、`author`、`author_note`、`form`（体裁，决定书眉的 ESSAY / PROSE…）、`subtitle`、`strip_lines`（要从正文剥掉的标题行） | 是 |
+| `content/manifest.json` | 23 篇的元数据：`id`（`2-8` 这种，章号取自前缀；彩蛋用 `E-1`）、`title`、`author`、`author_note`、`form`（体裁，决定书眉的 ESSAY / PROSE…）、`subtitle`、`strip_lines`（要从正文剥掉的标题行）、`egg`（true 时排在全书末尾、不进章扉页与目录） | 是 |
 | `src/css/tokens.css` | 版面与字号令牌：成品 210×297、出血 3 mm、版心 496×720 pt、基线 15 pt、三族字体、调色板 | 是 |
 | `src/css/*.css` | 版式分区：`base`（页面与基础元素）、`frontmatter`（序言页与目录）、`article`（开篇/正文/标题/条目/诗栏）、`math`（公式）、`figures`（图与图注/公式卡）、`tables`（三线表/生僻字）、`notes`（注释）、`chapter`（章扉页）、`overlay`（书眉页脚）；`art/` 下是篇目跨页 | 是 |
 | `src/js/*.js` | **运行时排版**（在 Chrome 里跑）：state / dom / text / lists / structure / figures / refs / tables / math / equations / main。页面走 `file://`，Chrome 不加载 ES module，所以是顺序加载的经典脚本，只共享 `window.RS` | 是 |
@@ -146,7 +146,7 @@ npm run all                  # build → demo → cmyk
 ## 7. 验收方式
 
 - 只认渲染出来的 PDF：`pypdfium2` 把页面渲成 PNG 打开看（`pdf[i].render(scale=2).to_pil().save(...)`），逐项看版式；不要用 DOM 尺寸代替目检，也不要每改一行就截图刷屏。
-- 每次重建确认 **72 页**、`mathErrors` 为空、无 `TEXT_FIX miss` / `FIG_REF miss`。改结构（拆分模块、重排 CSS）后再加一道 `npm run diff -- <旧.pdf> <新.pdf>`：逐页像素零差异才算没动版式。
+- 每次重建确认 **76 页**、`mathErrors` 为空、无 `TEXT_FIX miss` / `FIG_REF miss`。改结构（拆分模块、重排 CSS）后再加一道 `npm run diff -- <旧.pdf> <新.pdf>`：逐页像素零差异才算没动版式。
 - 不测量字符坐标来判断“有没有被裁”，先看渲染结果。
 
 ## 8. 已知未完成

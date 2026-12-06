@@ -247,5 +247,25 @@
       "## ——化学反应中的颜色变化",
       "作者：曦白"
     ]
+  },
+  {
+    "id": "E-1",
+    "egg": true,
+    "title": "食堂问答",
+    "subtitle": "采访后勤服务中心主任",
+    "author": "",
+    "author_note": "",
+    "form": "essay",
+    "strip_lines": []
+  },
+  {
+    "id": "E-2",
+    "egg": true,
+    "title": "萃萃老师",
+    "subtitle": "采访学生处主任沈萃萃",
+    "author": "",
+    "author_note": "",
+    "form": "essay",
+    "strip_lines": []
   }
 ]

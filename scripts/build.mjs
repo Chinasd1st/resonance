@@ -24,6 +24,7 @@ import { launchChrome, openBook, printHtml, BOOK_PDF } from './lib/browser.mjs';
 import { loadArticles } from './content/articles.mjs';
 import { ensureAssets } from './figures/assets.mjs';
 import { bookHtml } from './content/book.mjs';
+import { EGG_PROBE } from './content/eggs.mjs';
 import { renderChapterArt } from './content/chapter.mjs';
 import { overlayHtml } from './overlay/sheets.mjs';
 import { artSheets, renderArt } from './overlay/art.mjs';
@@ -108,8 +109,19 @@ if (keepBody) {
   console.log('pages', map.pages, 'front', front, JSON.stringify(map.dests));
 }
 
-// ---------- 5. 篇目跨页：先量出只有排版后才知道的位置 ----------
-// 1-2 的雾蓝底收在哪一行，由 findtext.py 在 body.pdf 里查字的坐标得到
+// 彩蛋两篇不在目录里，Chrome 不会为它们生成命名目标；在正文里查首句定位后写回 dests，
+// 否则 overlay 的归属判断会沿用 2-11，把「色彩变幻」的书眉和色标画到彩蛋页上。
+const eggIds = rendered.filter(a => a.egg).map(a => a.id);
+if (eggIds.length) {
+  const probe = Object.fromEntries(eggIds.map(id => [`a-${id}`, EGG_PROBE[id]]));
+  const found = JSON.parse(runPy('pdf/findtext.py', B('body.pdf'), JSON.stringify(probe)));
+  for (const [k, v] of Object.entries(found)) {
+    map.dests[k] = v[0];
+    console.log('egg dest', k, '-> page', v[0]);
+  }
+}
+
+// ---------- 5. 篇目跨页：先量出只有排版后才知道的位置 ----------// 1-2 的雾蓝底收在哪一行，由 findtext.py 在 body.pdf 里查字的坐标得到
 const pos = JSON.parse(runPy('pdf/findtext.py', B('body.pdf'), JSON.stringify({ fog: '白色的天花板' })));
 console.log('art pos', JSON.stringify(pos));
 const { out: arts, specs: artSpecs } = artSheets(map, pos);

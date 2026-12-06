@@ -12,8 +12,10 @@ const ROMAN = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
 export function overlayHtml(map, frontPages, arts, articles) {
   const FRONT = frontPages;
   const starts = [];
-  for (const ch of new Set(articles.map(a => a.ch))) starts.push({ p: map.dests[`ch-${ch}`], kind: 'chapter', ch });
-  for (const a of articles) starts.push({ p: map.dests[`a-${a.id}`], kind: 'article', a });
+  // 彩蛋不是章节，别去查 ch-99 的锚点
+  for (const ch of new Set(articles.filter(a => !a.egg).map(a => a.ch))) starts.push({ p: map.dests[`ch-${ch}`], kind: 'chapter', ch });
+  // 彩蛋页单独成 kind：没有书眉、没有章节色标，只保留页码
+  for (const a of articles) starts.push({ p: map.dests[`a-${a.id}`], kind: a.egg ? 'egg' : 'article', a });
   starts.sort((x, y) => x.p - y.p);
   const owner = p => { let o = null; for (const s of starts) if (s.p <= p) o = s; return o; };
   let pages = '';
@@ -29,6 +31,8 @@ export function overlayHtml(map, frontPages, arts, articles) {
     if (p <= FRONT) folio = p >= 4 ? ROMAN[p - 2] : '';
     else folio = String(p - FRONT);
     if (art && art.noFolio) folio = '';
+    // 为了把封底顶到偶数页而补的白页：不印页码（章扉页与封面另有底图，不走这条）
+    if (!art && (map.blank || []).includes(p)) folio = '';
     const chStart = p > FRONT && o && o.kind === 'chapter' && isStart;
     if (chStart) {
       inner += chapterSheet(o.ch, right, articles);
