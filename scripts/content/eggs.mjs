@@ -1,0 +1,68 @@
+// 书末彩蛋（E-1 食堂问答 / E-2 萃萃老师）：不编入章节、不进目录，附在第二章之后。
+// 文字仍以 docs/E-*.docx 为准，pandoc 转出 build/html/E-*.html；这里只做版式：
+// 一个「彩蛋」分节头 + 每篇自己的标题 + 问答（问句 = 以「？」收尾、且不以引号开头的段落）。
+// 问答按 .pair 成对包起来并 break-inside: avoid，避免问句留在页底、答句翻到下一页。
+import fs from 'node:fs';
+import { B } from '../lib/path.mjs';
+import { esc, pad } from '../lib/html.mjs';
+
+/** 定位用：这两篇不在目录里，Chrome 不为它们生成命名目标，改在正文里查首句 */
+export const EGG_PROBE = { 'E-1': '食堂有多少厨师', 'E-2': '你眼中的学生处主任' };
+
+// 食堂问答是 8 组短问答，排双栏；萃萃老师是长文，单栏
+const COLS = { 'E-1': 2, 'E-2': 1 };
+
+function paragraphs(id) {
+  const html = fs.readFileSync(B(`html/${id}.html`), 'utf8');
+  return [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)]
+    .map(m => m[1].replace(/\s*\n\s*/g, ' ').trim())
+    .filter(t => t && t !== '&nbsp;');
+}
+
+const plain = h => h.replace(/<[^>]+>/g, '');
+const isQuestion = h => /？\s*$/.test(plain(h)) && !/^[“"]/.test(plain(h).trim());
+
+function qaBlocks(list) {
+  const out = [];
+  let cur = null;
+  for (const p of list) {
+    if (isQuestion(p)) {
+      if (cur) out.push(cur);
+      cur = { q: p, as: [] };
+    } else if (cur) {
+      cur.as.push(p);
+    } else {
+      out.push({ lead: p });
+    }
+  }
+  if (cur) out.push(cur);
+  return out.map(b => {
+    if (b.lead !== undefined) {
+      const quote = /^[“"]/.test(plain(b.lead).trim());
+      return `<p class="${quote ? 'say' : 'a'}">${b.lead}</p>`;
+    }
+    return `<div class="pair"><p class="q">${b.q}</p>${
+      b.as.map(a => `<p class="${/^[“"]/.test(plain(a).trim()) ? 'say' : 'a'}">${a}</p>`).join('')
+    }</div>`;
+  }).join('\n');
+}
+
+export function eggSection(eggs) {
+  return eggs.map((a, i) => {
+    const cols = COLS[a.id] || 1;
+    return `
+  <section class="eggs" id="a-${a.id}" data-egg="${a.id}">
+    ${i === 0 ? `<div class="sec">
+      <div class="k">EASTER EGGS</div>
+      <div class="t">彩蛋</div>
+      <i class="rule"></i>
+    </div>` : ''}
+    <header class="head">
+      <div class="k">EASTER EGG ${pad(a.seq)} / ${pad(eggs.length)}</div>
+      <h1>${esc(a.title)}</h1>
+      ${a.subtitle ? `<p class="sub">——${esc(a.subtitle)}</p>` : ''}
+    </header>
+    <div class="qa${cols === 2 ? ' two' : ''}">${qaBlocks(paragraphs(a.id))}</div>
+  </section>`;
+  }).join('');
+}

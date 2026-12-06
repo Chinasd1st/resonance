@@ -5,14 +5,19 @@ import { BOOK_CSS, TRANSFORM_JS } from '../../src/assets.mjs';
 import { frontMatter, backCover } from './frontmatter.mjs';
 import { chapterOpener } from './chapter.mjs';
 import { article } from './article.mjs';
+import { eggSection } from './eggs.mjs';
 
 export function bookHtml(rendered, all) {
-  const chs = [...new Set(rendered.map(a => a.ch))];
+  // 彩蛋（E-*）不是章节：不进章循环、不进章扉页篇目，统一挂在全书末尾
+  const normal = rendered.filter(a => !a.egg);
+  const eggs = rendered.filter(a => a.egg);
+  const chs = [...new Set(normal.map(a => a.ch))];
   let body = frontMatter(all);
   for (const ch of chs) {
     body += chapterOpener(ch);
-    for (const a of rendered.filter(x => x.ch === ch)) body += article(a, all);
+    for (const a of normal.filter(x => x.ch === ch)) body += article(a, all);
   }
+  if (eggs.length) body += eggSection(eggs);
   body += backCover();
   return `<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">
 ${cssLinks(['~../node_modules/katex/dist/katex.min.css', ...BOOK_CSS])}

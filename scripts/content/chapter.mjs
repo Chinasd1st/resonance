@@ -44,7 +44,8 @@ export function chapterSheet(ch, right, articles) {
 // 生成章扉页底图（overlay 之前调用；章首页的左右由实际页序决定，所以要先拿到 pagemap）
 export function renderChapterArt(map, articles) {
   fs.mkdirSync(B('chapters'), { recursive: true });
-  const chs = [...new Set(articles.map(a => a.ch))];
+  // 彩蛋（E-*）没有章扉页，ch = 99 只是排序用的占位，别来这里查 CH_PHOTO
+  const chs = [...new Set(articles.filter(a => !a.egg).map(a => a.ch))];
   let n = 0;
   for (const ch of chs) {
     const right = map.dests[`ch-${ch}`] % 2 === 1;

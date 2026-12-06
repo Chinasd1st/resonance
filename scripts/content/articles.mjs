@@ -30,11 +30,15 @@ export function loadArticles({ only = null } = {}) {
     const f = docx.find(d => d.startsWith(m.id + '_'));
     if (!f) throw new Error(`docs/ 里找不到 ${m.id}_ 开头的 docx（manifest 有这条，稿子不在）`);
     const tag = (f.match(/_（(.+?)）/) || [, '征稿'])[1];
-    const [ch, seq] = m.id.split('-').map(Number);
+    // 彩蛋（E-1…）不是章节：ch 给 99 让它排在全书最后，装配时单独走 eggSection
+    const egg = !!m.egg || /^E-/i.test(m.id);
+    const [rawCh, rawSeq] = m.id.split('-');
+    const ch = egg ? 99 : Number(rawCh);
+    const seq = Number(rawSeq);
     const ov = OVERRIDE[m.id] || {};
     const clubs = ov.clubs || clubsFromTag(tag);
     const serif = ov.font ? ov.font === 'serif' : m.form !== 'essay';
-    return { ...m, ch, seq, tag, clubs, serif, verse: m.form === 'poem' || m.form === 'lyrics', docx: at('docs', f) };
+    return { ...m, ch, seq, tag, clubs, serif, egg, verse: m.form === 'poem' || m.form === 'lyrics', docx: at('docs', f) };
   }).sort((a, b) => a.ch - b.ch || a.seq - b.seq);
 
   return { all, rendered: only ? all.filter(a => only.includes(a.id)) : all };
