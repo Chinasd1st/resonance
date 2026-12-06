@@ -97,6 +97,9 @@
 .text strong, .text b { font-weight: 700; }
 .text em { font-style: normal; font-weight: 500; }
 .article.serif .text em { font-family: "SHS", sans-serif; font-size: .95em; }
+/* 1-9《请给我，一寸天空》：诗句与日文曲名的强调原会切到无衬线，和衬线正文排在同一段里
+   像两套字体。这一篇统一回衬线，只靠字重区分（其余篇目的强调仍走 SHS） */
+section[data-id="1-9"] .text em { font-family: var(--ff-serif); }
 .text del { text-decoration: line-through; color: var(--c-k70); }
 .text blockquote { margin: 0 0 var(--bl); padding: 7.5pt 1em; background: var(--c-tint); color: var(--c-blue-deep); }
 .text blockquote p { text-indent: 0; }
