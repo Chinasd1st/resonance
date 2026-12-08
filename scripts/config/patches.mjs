@@ -54,6 +54,54 @@ export const FIG_W = {
 // pandoc 转换丢段的地方在这里补回来：docx 里那段正文前面挂着一个「图注文本框」，
 // 转换器只把文本框里的字（谢尔宾斯基三角形）单独提成一段，整段正文被吞掉了
 export const TEXT_FIX = {
+  // 公式内部（OMML）在 docx 里改不了文字，只能在 LaTeX 层修；下列条目同时标注了对应审校条
+  '2-2': [
+    // 两条定律本该同级：把（1）也纳入同一有序列表，去掉手写「（1）（2）」，
+    // 并让「第三章」标题从列表项里退出来（pandoc 原来把它一起吞了）
+    [
+      String.raw`<p>（1）韦伯—费希纳对数定律</p>
+<p><span class="math display">S = k \bullet ln(\frac{I}{I_{0}})</span></p>
+<p><span class="math display">k = \frac{\Delta I}{I}</span></p>
+<p>其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I_{0}</span>为刚好能被感知到的最小刺激强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">k</span>为韦伯常数，只和感官有关，<span class="math inline">\Delta I</span>为刚好能被察觉到的刺激变化量。</p>
+<ol start="2" type="1">
+<li><p>（2）史蒂文斯幂定律</p>
+<p><span class="math display">S = k \bullet I^{n}</span></p>
+<p>其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">n</span>为对应感官的幂指数。</p>
+<p>（注：这些公式只在中等强度刺激时才有效）</p>
+<p><strong>第三章：程序模拟</strong></p></li>
+</ol>`,
+      String.raw`<ol>
+<li><p>韦伯—费希纳对数定律</p>
+<p><span class="math display">S = k \bullet ln(\frac{I}{I_{0}})</span></p>
+<p><span class="math display">k = \frac{\Delta I}{I}</span></p>
+<p>其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I_{0}</span>为刚好能被感知到的最小刺激强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">k</span>为韦伯常数，只和感官有关，<span class="math inline">\Delta I</span>为刚好能被察觉到的刺激变化量。</p></li>
+<li><p>史蒂文斯幂定律</p>
+<p><span class="math display">S = k \bullet I^{n}</span></p>
+<p>其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">n</span>为对应感官的幂指数。</p>
+<p>（注：这些公式只在中等强度刺激时才有效）</p></li>
+</ol>
+<p><strong>第三章：程序模拟</strong></p>`,
+    ],
+    // 130：点乘写作 \bullet（项目符号），数学上应为 \cdot；顺带把 ln 改成正体
+    [
+      String.raw`S = k \bullet ln(\frac{I}{I_{0}})`,
+      String.raw`S = k \cdot \ln\left(\frac{I}{I_{0}}\right)`,
+    ],
+    // 134：同上
+    [
+      String.raw`S = k \bullet I^{n}`,
+      String.raw`S = k \cdot I^{n}`,
+    ],
+    // 140：斯特林公式原写作等式，左右同含 n 不成立；应为渐近等价
+    [
+      String.raw`n! = \lim_{n \rightarrow \infty}{\sqrt{2\pi n}{(\frac{n}{e})}^{n}}`,
+      String.raw`n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^{n}\quad (n \to \infty)`,
+    ],
+    // 141：阶乘号误用全角「！」，公式内应为半角 !
+    ['<span class="math inline">n！</span>', '<span class="math inline">n!</span>'],
+    // 132：两个定义项之间该用分号，原为逗号
+    ['为韦伯常数，只和感官有关，', '为韦伯常数，只和感官有关；'],
+  ],
   // 插图重绘后配色改为全刊的蓝／橙，正文里的颜色描述随之同步
   '2-1': [
     [
@@ -63,9 +111,16 @@ export const TEXT_FIX = {
     // 正文里的单变量原本是普通正文字体，与相邻的 KaTeX 公式不同源；
     // 统一改为行内公式，斜体、字距跟后面的 p＝m/(M+m) 一致
     [
-      '称为厚度（p），新记忆数（m），已有记忆数（M）则有',
+      '称为厚度（p），新记忆数（m）、已有记忆数（M），则有',
       '称为厚度（<span class="math inline">p</span>），新记忆数（<span class="math inline">m</span>），'
       + '已有记忆数（<span class="math inline">M</span>）则有',
+    ],
+  ],
+  // 2-3：150／151——全角左括号在公式外、右括号却是半角，且 \ldots 写了两遍
+  '2-3': [
+    [
+      String.raw`<em>（</em><span class="math inline">a_{1},a_{2},a_{3},\ldots\ldots,a_{n})</span>`,
+      String.raw`<em>（</em><span class="math inline">a_{1},a_{2},a_{3},\ldots,a_{n}</span><em>）</em>`,
     ],
   ],
   // 2-4：贝克莱肖像补版权信息（John Smibert 绘，1727；公有领域）
@@ -74,6 +129,16 @@ export const TEXT_FIX = {
       '<img src="../assets/berkeley.jpg" alt="乔治·贝克莱主教（绘于1720年代末）" style="width:2.05in" />',
       '<img src="../assets/berkeley.jpg" alt="乔治·贝克莱主教（John Smibert 绘，1727）" style="width:2.05in"'
       + ' data-credit="' + PD_CREDIT_ATTR + '" />',
+    ],
+    // 173：公式外的照应语与句式——「类似于…这样的集合出现」改「…这类集合的出现」
+    [
+      String.raw`限制了类似于<span class="math inline">S = \{ x|x \notin x\}</span>这样的集合出现`,
+      String.raw`限制了<span class="math inline">S = \{ x|x \notin x\}</span>这类集合的出现`,
+    ],
+    // 同句：「有了 ZFC 公理体系限制了…」缺逗号且「有…限制」不搭，去掉「有了」
+    [
+      String.raw`虽然后来有了<span class="math inline">ZFC</span>公理体系限制了`,
+      String.raw`虽然后来<span class="math inline">ZFC</span>公理体系限制了`,
     ],
   ],
   // 2-5：洛必达肖像换成 Wellcome Collection 的高清线刻（Gérard Edelinck，1695）
@@ -91,9 +156,9 @@ export const TEXT_FIX = {
       '<p>所以，声音不是化学键的剪刀，也不是反应的点火器。它更像一只看不见的手：在液体里造气泡，在液面画驻波，在生物体里传振动和压力。化学世界未必听得见声音，却会被声音推着、搅着、塑形。</p>'
       + '\n<div class="refs">'
       + '\n<p class="refs-h">参考文献</p>'
-      + '\n<p class="ref">[1] JIA M Y, ZHOU Y W, YANG J L, et al. Catalyst-free Ullmann coupling in aqueous microdroplets[J/OL]. Nature Communications, 2025, 16(1): 7453. DOI: 10.1038/s41467-025-62651-8.</p>'
-      + '\n<p class="ref">[2] DHASAIYAN P, GHOSH T, LEE H G, et al. Cascade reaction networks within audible sound induced transient domains in a solution[J/OL]. Nature Communications, 2022, 13(1): 2372. DOI: 10.1038/s41467-022-30124-x.</p>'
-      + '\n<p class="ref">[3] HWANG I, MUKHOPADHYAY R D, DHASAIYAN P, et al. Audible sound-controlled spatiotemporal patterns in out-of-equilibrium systems[J]. Nature Chemistry, 2020, 12(9): 819-824.</p>'
+      + '\n<p class="ref">[1] JIA M Y, ZHOU Y W, YANG J L, et al. Catalyst-free Ullmann coupling in aqueous microdroplets[J]. Nature Communications, 2025, 16(1): 7453. DOI: 10.1038/s41467-025-62706-w.</p>'
+      + '\n<p class="ref">[2] DHASAIYAN P, GHOSH T, LEE H G, et al. Cascade reaction networks within audible sound induced transient domains in a solution[J]. Nature Communications, 2022, 13(1): 2372. DOI: 10.1038/s41467-022-30124-x.</p>'
+      + '\n<p class="ref">[3] HWANG I, MUKHOPADHYAY R D, DHASAIYAN P, et al. Audible sound-controlled spatiotemporal patterns in out-of-equilibrium systems[J]. Nature Chemistry, 2020, 12(9): 808-813. DOI: 10.1038/s41557-020-0516-2.</p>'
       + '\n</div>',
     ],
   ],
