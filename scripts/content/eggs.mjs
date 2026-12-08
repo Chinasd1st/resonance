@@ -59,10 +59,13 @@ export function eggSection(eggs) {
     </div>` : ''}
     <header class="head">
       <div class="k">EASTER EGG ${pad(a.seq)} / ${pad(eggs.length)}</div>
-      <h1>${esc(a.title)}</h1>
+      <h1>${esc(a.title).replace(/\n/g, '<br/>')}</h1>
       ${a.subtitle ? `<p class="sub">——${esc(a.subtitle)}</p>` : ''}
     </header>
     <div class="qa${cols === 2 ? ' two' : ''}">${qaBlocks(paragraphs(a.id))}</div>
+    ${Array.isArray(a.credits) && a.credits.length ? `<div class="credits">${
+      a.credits.map(c => `<p class="row"><span class="k">${esc(c.k)}</span><span class="v">${esc(c.v)}</span></p>`).join('')
+    }</div>` : ''}
   </section>`;
   }).join('');
 }
