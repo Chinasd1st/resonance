@@ -98,7 +98,9 @@
    整篇不套 .page：连续排两页，分页点由 Chrome 在文字中间决定（第一页排满，第二页收尾）。
    标题 left 必须是 0——挂在版心外（早先 -3pt）会被 Chrome 按内容盒边界裁掉左半边。 */
 .fm-editorial { color: var(--c-ink); }
-.fm-editorial.ed-flow { break-inside: auto; break-after: auto; }
+/* 起页必须强制：目录末页的内容高度会随篇目增减变化，只靠「排满自然换页」会让「序」的标题
+   掉在目录页底部。break-after 仍留给紧随的 .chapter-opener，两处都强制才会多吐空白页。 */
+.fm-editorial.ed-flow { break-before: page; break-inside: auto; break-after: auto; }
 .fm-editorial .head { position: relative; height: calc(var(--bl) * 8.5); }
 .fm-editorial .head .k { position: absolute; left: 0; top: 0; font: var(--t-tag); letter-spacing: .12em; color: var(--c-blue); }
 .fm-editorial .head .t { position: absolute; left: 0; top: calc(var(--bl) * 1.2); margin: 0;
