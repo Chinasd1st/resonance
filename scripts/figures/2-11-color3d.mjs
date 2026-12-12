@@ -235,7 +235,10 @@ function make3d({ W, H, mode }) {
     const base = [tip[0] - ux * 4.6, tip[1] - uy * 4.6];
     const h1 = [base[0] - uy * 2.4, base[1] + ux * 2.4];
     const h2 = [base[0] + uy * 2.4, base[1] - ux * 2.4];
-    parts.push('<path d="' + seg(tail, tip) + '" stroke="' + C.ink + '" stroke-width="1.05" stroke-dasharray="5 3" fill="none"/>');
+    // 轴线只画到三角底边稍前处：画到尖端时，1.05 pt 的线在三角收尖处比三角还宽，
+    // 会在箭头尖外露出一小截，看起来像箭头上长了根刺
+    const shaftEnd = [tip[0] - ux * 3.1, tip[1] - uy * 3.1];
+    parts.push('<path d="' + seg(tail, shaftEnd) + '" stroke="' + C.ink + '" stroke-width="1.05" stroke-dasharray="5 3" fill="none"/>');
     parts.push('<path d="M' + tip[0].toFixed(2) + ' ' + tip[1].toFixed(2)
       + 'L' + h1[0].toFixed(2) + ' ' + h1[1].toFixed(2)
       + 'L' + h2[0].toFixed(2) + ' ' + h2[1].toFixed(2) + 'Z" fill="' + C.ink + '"/>');
