@@ -121,10 +121,8 @@ if (eggIds.length) {
   }
 }
 
-// ---------- 5. 篇目跨页：先量出只有排版后才知道的位置 ----------// 1-2 的雾蓝底收在哪一行，由 findtext.py 在 body.pdf 里查字的坐标得到
-const pos = JSON.parse(runPy('pdf/findtext.py', B('body.pdf'), JSON.stringify({ fog: '白色的天花板' })));
-console.log('art pos', JSON.stringify(pos));
-const { out: arts, specs: artSpecs } = artSheets(map, pos);
+// ---------- 5. 篇目跨页（满版底图与矢量装饰，位置全部由 pagemap 推出）----------
+const { out: arts, specs: artSpecs } = artSheets(map);
 // 正扉页（第 3 页，暗码 i）：光球底图垫在正文下面
 artSpecs.push(['title-orb', TITLE_ORB]);
 const fullImg = (name, ext = 'jpg') => `<img class="artimg" src="art/${name}.${ext}" style="left:0;top:0;width:216mm;height:303mm" alt="">`;
