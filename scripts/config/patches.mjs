@@ -165,6 +165,19 @@ export const TEXT_FIX = {
   // 2-10：八张自然分形归位至「我们先来欣赏下面一组图片：」之后排成 2×4 图版；
   // 还原雪花 / 油滴 / 树木 / 群山各组图与「程序模拟：」「图片来源：」的真实先后顺序
   '2-10': [
+    // 高斯曲率应记作 K：κ 留给曲线曲率与主曲率，否则「曲率」与「高斯曲率」两条注释撞名
+    [
+      String.raw`微分几何中描述曲面局部弯曲程度的内蕴几何量，一般用希腊字母<span class="math inline">\kappa</span>（kappa）表示。`,
+      String.raw`微分几何中描述曲面局部弯曲程度的内蕴几何量，一般记为<span class="math inline">K</span>。`,
+    ],
+    [
+      String.raw`<span class="math display">\kappa = \kappa_{1} \bullet \kappa_{2}</span>`,
+      String.raw`<span class="math display">K = \kappa_{1} \cdot \kappa_{2}</span>`,
+    ],
+    [
+      String.raw`其中<span class="math inline">\kappa</span>为高斯曲率，`,
+      String.raw`其中<span class="math inline">K</span>为高斯曲率，`,
+    ],
     ['<p>名词注释：</p>', '<p class="keepnext">名词注释：</p>'],
     [
       '<p><strong>雨花石</strong></p>\n<p><strong>雪花</strong></p>\n<p><strong>水晶</strong></p>'
