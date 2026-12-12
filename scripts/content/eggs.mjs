@@ -22,6 +22,25 @@ function paragraphs(id) {
 const plain = h => h.replace(/<[^>]+>/g, '');
 const isQuestion = h => /？\s*$/.test(plain(h)) && !/^[“"]/.test(plain(h).trim());
 
+// 作者有时把「问？答。」并成一段。整段当答句会把问题连答案一起塞进答句样式，
+// 所以段内只有一个问号、问号不在段末、问号左边是纯问句（无引号冒号、够短）时，
+// 就在问号处拆成问句与答句；多个问号的段落（开篇那种排比反问）不动。
+function splitInlineQA(list) {
+  const out = [];
+  for (const h of list) {
+    const t = plain(h);
+    const i = t.indexOf('？');
+    const n = t.split('？').length - 1;
+    if (!h.includes('<') && n === 1 && i > 0 && i < t.length - 1 && i <= 40
+        && !/[“”「」：:]/.test(t.slice(0, i))) {
+      out.push(h.slice(0, i + 1).trim(), h.slice(i + 1).trim());
+    } else {
+      out.push(h);
+    }
+  }
+  return out;
+}
+
 function qaBlocks(list) {
   const out = [];
   let cur = null;
@@ -62,7 +81,7 @@ export function eggSection(eggs) {
       <h1>${esc(a.title).replace(/\n/g, '<br/>')}</h1>
       ${a.subtitle ? `<p class="sub">——${esc(a.subtitle)}</p>` : ''}
     </header>
-    <div class="qa${cols === 2 ? ' two' : ''}">${qaBlocks(paragraphs(a.id))}</div>
+    <div class="qa${cols === 2 ? ' two' : ''}">${qaBlocks(splitInlineQA(paragraphs(a.id)))}</div>
     ${Array.isArray(a.credits) && a.credits.length ? `<div class="credits">${
       a.credits.map(c => `<p class="row"><span class="k">${esc(c.k)}</span><span class="v">${esc(c.v)}</span></p>`).join('')
     }</div>` : ''}
