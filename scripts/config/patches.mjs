@@ -90,17 +90,27 @@ export const TEXT_FIX = {
     // 134：同上
     [
       String.raw`S = k \bullet I^{n}`,
-      String.raw`S = k \cdot I^{n}`,
+      String.raw`S = c \cdot I^{n}`,
     ],
     // 140：斯特林公式原写作等式，左右同含 n 不成立；应为渐近等价
     [
       String.raw`n! = \lim_{n \rightarrow \infty}{\sqrt{2\pi n}{(\frac{n}{e})}^{n}}`,
       String.raw`n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^{n}\quad (n \to \infty)`,
     ],
+    // 71：公式已改为渐近等价，原「其中 lim 表示极限」悬空，同步改写
+    [
+      String.raw`<p>其中<span class="math inline">\lim_{n \rightarrow \infty}</span>表示<span class="math inline">n</span>趋于无穷大时的极限。</p>`,
+      String.raw`<p>其中<span class="math inline">\sim</span>表示两侧渐近等价，即当<span class="math inline">n</span>趋于无穷大时其比值趋于 1。</p>`,
+    ],
     // 141：阶乘号误用全角「！」，公式内应为半角 !
     ['<span class="math inline">n！</span>', '<span class="math inline">n!</span>'],
     // 132：两个定义项之间该用分号，原为逗号
-    ['为韦伯常数，只和感官有关，', '为韦伯常数，只和感官有关；'],
+    ['为韦伯常数，只和感官有关，', '为韦伯分数，只和感官有关；'],
+    // 70：史蒂文斯幂定律系数改用 c，与韦伯分数 k 区分，并补出处说明
+    [
+      String.raw`其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">n</span>为对应感官的幂指数。`,
+      String.raw`其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">n</span>为对应感官的幂指数，<span class="math inline">c</span>为与单位选取有关的系数。`,
+    ],
   ],
   // 插图重绘后配色改为全刊的蓝／橙，正文里的颜色描述随之同步
   '2-1': [
@@ -114,13 +124,6 @@ export const TEXT_FIX = {
       '称为厚度（p），新记忆数（m）、已有记忆数（M），则有',
       '称为厚度（<span class="math inline">p</span>），新记忆数（<span class="math inline">m</span>），'
       + '已有记忆数（<span class="math inline">M</span>）则有',
-    ],
-  ],
-  // 2-3：150／151——全角左括号在公式外、右括号却是半角，且 \ldots 写了两遍
-  '2-3': [
-    [
-      String.raw`<em>（</em><span class="math inline">a_{1},a_{2},a_{3},\ldots\ldots,a_{n})</span>`,
-      String.raw`<em>（</em><span class="math inline">a_{1},a_{2},a_{3},\ldots,a_{n}</span><em>）</em>`,
     ],
   ],
   // 2-4：贝克莱肖像补版权信息（John Smibert 绘，1727；公有领域）
@@ -165,6 +168,11 @@ export const TEXT_FIX = {
   // 2-10：八张自然分形归位至「我们先来欣赏下面一组图片：」之后排成 2×4 图版；
   // 还原雪花 / 油滴 / 树木 / 群山各组图与「程序模拟：」「图片来源：」的真实先后顺序
   '2-10': [
+    // 105：二阶导函数注释句语序错乱、句末多出一个 f(x)，按一阶导句式对齐
+    [
+      String.raw`为函数的二阶导函数<span class="math inline">f(x)</span>。`,
+      String.raw`为函数<span class="math inline">f(x)</span>的二阶导函数。`,
+    ],
     // 高斯曲率应记作 K：κ 留给曲线曲率与主曲率，否则「曲率」与「高斯曲率」两条注释撞名
     [
       String.raw`微分几何中描述曲面局部弯曲程度的内蕴几何量，一般用希腊字母<span class="math inline">\kappa</span>（kappa）表示。`,
@@ -341,13 +349,29 @@ export const TEXT_FIX = {
     ['<p>6.</p>', '<p>5.</p>'],
     ['<p>7.</p>', '<p>6.</p>'],
   ],
-  '2-3': [[
-    '<p>谢尔宾斯基三角形</p>',
-    '<p>分形（fractal），意为“破碎的图形”。如果一个图形在放大后得到的部分与图形整体相似（即自相似性），'
-    + '那么这个图形即为狭义上的分形。[[fig:image1.jpeg]]为谢尔宾斯基三角形，蓝色边框圈出的部分与整体相似，'
-    + '因此谢尔宾斯基三角形为分形。分形不仅有一种独特的美感，还有一些神奇的性质。'
-    + '维度便是我们将探讨的，分形具有的神奇特性之一。</p>',
-  ]],
+  '2-3': [
+    // 75：全角左括号在公式外、右括号却是半角，且 \ldots 写了两遍
+    [
+      String.raw`<em>（</em><span class="math inline">a_{1},a_{2},a_{3},\ldots\ldots,a_{n})</span>`,
+      String.raw`<em>（</em><span class="math inline">a_{1},a_{2},a_{3},\ldots,a_{n}</span><em>）</em>`,
+    ],
+    // 74：以趋于 0 的 ε 作对数底数须限定 0<ε<1，并改成比值式
+    [
+      String.raw`D = - \lim_{\varepsilon \rightarrow 0}{\log_{\varepsilon}{N(\varepsilon)}}`,
+      String.raw`D = \lim_{\varepsilon \rightarrow 0}{\frac{\log N(\varepsilon)}{\log (1/\varepsilon)}}\quad (0<\varepsilon<1)`,
+    ],
+    [
+      String.raw`<span class="math inline">- \log_{\varepsilon}{N(\varepsilon)}</span>即为该分形的维度。`,
+      String.raw`<span class="math inline">\frac{\log N(\varepsilon)}{\log (1/\varepsilon)}</span>即为该分形的维度。`,
+    ],
+    [
+      '<p>谢尔宾斯基三角形</p>',
+      '<p>分形（fractal），意为“破碎的图形”。如果一个图形在放大后得到的部分与图形整体相似（即自相似性），'
+      + '那么这个图形即为狭义上的分形。[[fig:image1.jpeg]]为谢尔宾斯基三角形，蓝色边框圈出的部分与整体相似，'
+      + '因此谢尔宾斯基三角形为分形。分形不仅有一种独特的美感，还有一些神奇的性质。'
+      + '维度便是我们将探讨的，分形具有的神奇特性之一。</p>',
+    ],
+  ],
 };
 
 // 正文里对插图的指代（「上图」「右图」「这幅图」）一律改成带编号的「图 X」。
