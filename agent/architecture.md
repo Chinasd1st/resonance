@@ -31,7 +31,7 @@ content/manifest.json ───────────────────�
 ②  打印  Chrome + src/js/*（运行时排版）→ build/body.pass1.pdf
 ③  量页  scripts/pdf/pagemap.py（命名书签 → 真实页序）→ front = 最早章首页 − 1
 ④  回填  在页面里把目录页码写进 .pn[data-target] → build/body.pdf → build/pagemap.json
-⑤  底图  scripts/art/chapter-art.py（章扉页）· findtext.py（雾蓝收在哪一行）
+⑤  底图  scripts/art/chapter-art.py（章扉页）· findtext.py（彩蛋补锚点）
 ⑥  跨页  overlay/art.mjs（位图 spec + 每页装饰）→ orb-art.py / swiss-photo.py / chapter-art.py
 ⑦  overlay 打印 → build/overlay.pdf、build/under.json（哪些页的 overlay 垫在正文下）
 ⑧  合层  scripts/pdf/merge.py → screen / print-rgb（原子写入，占用时 .new.pdf + exit 2）
@@ -63,7 +63,7 @@ content/manifest.json ───────────────────�
 8. `FIGURES` 位图 → 内联 SVG（宽度沿用上一步的英寸，高度按 viewBox 比例重算）
 9. 单栏判定：独立公式 ≥ 8 条或 2-1 强制单栏
 10. 2-3 生僻字 → `content/rare-glyphs.mjs`
-11. 跨页篇目（1-1/1-2/1-3/1-6）的 opener / 文字结构 / 收尾竖排
+11. 跨页篇目（1-1/1-3/1-6）的 opener / 文字结构 / 收尾竖排
 
 第 8 步之后 `data-cap`/`data-ref`/`data-fw` 落到 `<svg>` 上，运行时靠这三个属性出图注、解析图号、定绕排宽度。
 
@@ -97,7 +97,7 @@ main.js         串起上面全部 + fonts.ready 之后再量字宽
 | `art/orb-art.py` | 正扉页颗粒渐变光球 + 竖条磨砂（OKLab 插值） | `config/photos.mjs` 的 `TITLE_ORB` |
 | `art/swiss-photo.py` | 1-6 银盐黑白（暗角、压黑、颗粒） | `overlay/art.mjs` |
 
-`pdf/findtext.py` 是唯一的「先排版、再定位」通道：它回答「1-2 的雾蓝底色该在哪一行收住」，答案回填进 1-2 的 overlay（`pos.fog`）。
+`pdf/findtext.py` 是唯一的「先排版、再定位」通道：书末彩蛋没有命名目标，`build.mjs` 用它在正文里查首句，把页序补进 `map.dests`。
 
 ### 5.1 位图缓存
 
@@ -184,7 +184,7 @@ src/
 │                        notes.css    注释块
 │                        chapter.css  章扉页（overlay 层）
 │                        overlay.css  overlay 的页脚/书眉/色标/裁切线
-│                        art/         篇目跨页：base + 1-1/1-2/1-3/1-6 各一份
+│                        art/         篇目跨页：base + 1-1/1-3/1-6 各一份
 ├── js/                  state / dom / text / lists / structure / figures / refs / tables
 │                        / math / equations / main
 └── assets.mjs           BOOK_CSS / OVERLAY_CSS / TRANSFORM_JS 三份清单（顺序即依赖顺序）
@@ -208,7 +208,7 @@ src/
 | `merge.py`/`pagemap.py`/`findtext.py` | `pdf/` |
 | `convert.ps1`/`setup.ps1`/`envcheck.ps1`/`fonts.*`/`sample.ps1`/`build-demo.*` | `setup/`、`tools/` |
 | `src/book.css` | `src/css/{base,frontmatter,article,math,figures,tables,notes}.css` |
-| `src/art.css` | `src/css/art/{base,1-1-night,1-2-fog,1-3-mist,1-6-swiss}.css` |
+| `src/art.css` | `src/css/art/{base,1-1-night,1-3-mist,1-6-swiss}.css` |
 | `src/transform.js` | `src/js/*.js`（11 个文件，`window.RS.*` 命名空间） |
 
 ## 10. 红线（重构必须守住的）
