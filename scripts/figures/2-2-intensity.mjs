@@ -40,7 +40,9 @@ export function fig22() {
     s += `<circle cx="${r2(X(x))}" cy="${r2(Y(y))}" r="1.75" fill="${C.paper}" stroke="${C.blue}" stroke-width="1"/>`;
   }
 
-  s += M(px + pw + 4, py + ph + 10, 't', { size: 6.6 });
+  // 轴标签对称：ξ 在纵轴中段（旋转 −90），t 也放在横轴正中、刻度数字下一行，
+  // 两者都居中于各自的轴，不再一个居中、一个顶到坐标远端
+  s += M(px + pw / 2, py + ph + 22, 't', { size: 6.6 });
   s += `<g transform="rotate(-90 9 ${r2(py + ph / 2)})">` + M(9, py + ph / 2, 'S', { size: 6.6 }) + '</g>';
   return { vw: W, vh: H, body: s };
 }
