@@ -16,7 +16,7 @@ export const CLUBS = {
   philo: { cn: '哲学社', en: 'PHILOSOPHY', v: '--c-philo' },
   news: { cn: '新闻社', en: 'JOURNALISM', v: '--c-news' },
   math: { cn: '数学社', en: 'MATH', v: '--c-math' },
-  open: { cn: '校外征稿', en: 'OPEN CALL', v: '--c-orange' },
+  open: { cn: '征稿', en: 'OPEN CALL', v: '--c-orange' },
 };
 
 /** 右侧页边色标的上下顺序（索引 × 34pt） */
