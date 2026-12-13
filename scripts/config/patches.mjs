@@ -297,16 +297,20 @@ export const TEXT_FIX = {
     ],
     // BZ 反应改用 Meiji University 的实拍（National Geographic），单幅排在图后；
     // 原稿的两张网络截图（image8/image9）不再使用
+    // 正文里「丙二酸」「稀硫酸」「溴酸盐」带 Word 域超链接，pandoc 会吐成 <a>，
+    // 整段文字匹配不可靠；只对图标签做替换，正文一个字不动
     [
-      '<p><img src="media/2-11/media/image8.png" style="width:2.17708in;height:2.27986in" alt="截图20261121205838" />BZ反应是一类著名的化学振荡反应，有许多不同的版本，下面以铈作催化剂时，丙二酸在稀硫酸水溶液中被溴酸盐氧化的反应为例，给出反应现象展示：</p>'
-      + '\n<p><img src="media/2-11/media/image9.png" style="width:2.78472in;height:2.27639in" alt="截图20261121205838" /></p>',
-      '<p>BZ反应是一类著名的化学振荡反应，有许多不同的版本，下面以铈作催化剂时，丙二酸在稀硫酸水溶液中被溴酸盐氧化的反应为例，给出反应现象展示：</p>'
-      + '\n<p><img src="../assets/articles/2-11-bz.jpg" style="width:5.2in" alt="BZ 反应的靶形波" /></p>',
+      '<img src="media/2-11/media/image8.png" style="width:2.17708in;height:2.27986in" alt="截图20261121205838" />',
+      '',
+    ],
+    [
+      '\n<p><img src="media/2-11/media/image9.png" style="width:2.78472in;height:2.27639in" alt="截图20261121205838" /></p>',
+      '\n<p><img src="../assets/articles/2-11-bz.jpg" style="width:5.2in" alt="BZ 反应的靶形波" /></p>',
     ],
     // 图源：原稿写「图片来源：网络」，换成新图的授权说明
     [
-      '<p><strong>图片来源：网络</strong></p>\n<p>下面给出程序对该反应现象的不准确模拟效果：</p>',
-      '<p class="figsrc">图片：Meiji University（National Geographic）</p>\n<p>下面给出程序对该反应现象的不准确模拟效果：</p>',
+      '<p><strong>图片来源：网络</strong></p>\n<p>下面给出程序对该反应现象的不够准确的模拟效果：</p>',
+      '<p class="figsrc">图片：Meiji University（National Geographic）</p>\n<p>下面给出程序对该反应现象的不够准确的模拟效果：</p>',
     ],
     // 程序② 的「图片来源：程序生成」错排在图前，移到两图之后
     [
@@ -366,7 +370,7 @@ export const TEXT_FIX = {
     ],
     [
       '<p>谢尔宾斯基三角形</p>',
-      '<p>分形（fractal），意为“破碎的图形”。如果一个图形在放大后得到的部分与图形整体相似（即自相似性），'
+      '<p>分形（fractal），意为“破碎的图形”。如果一个图形在放大后得到的部分与图形整体相似（即具有自相似性），'
       + '那么这个图形即为狭义上的分形。[[fig:image1.jpeg]]为谢尔宾斯基三角形，蓝色边框圈出的部分与整体相似，'
       + '因此谢尔宾斯基三角形为分形。分形不仅有一种独特的美感，还有一些神奇的性质。'
       + '维度便是我们将探讨的，分形具有的神奇特性之一。</p>',
