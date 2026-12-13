@@ -6,6 +6,14 @@
 .text td, .text th { padding: 3.75pt 4pt; border-bottom: var(--rule-hair) solid var(--c-gridline); vertical-align: middle; text-align: left; text-indent: 0; }
 .text tr:first-child td { font-weight: 700; color: var(--c-blue-deep); background: var(--c-tint); border-bottom: var(--rule-thin) solid var(--c-blue); }
 .text td p { text-indent: 0; text-align: left; }
+/* 三线表对齐：表头居中、数值居中、文字型行标签左对齐。
+   首列（tr td:first-child）是行标签，保持左对齐；其余数据格与整条表头行居中。
+   生僻字格、ruby 注音仍走下面的专用规则（本就居中）。 */
+.text tr:first-child > td,
+.text tr:first-child > th { text-align: center; }
+.text tr > td:not(:first-child) { text-align: center; }
+.text tr:first-child > td p { text-align: center; }
+.text tr > td:not(:first-child) p { text-align: center; }
 
 /* rare glyphs set as live text (vector), not bitmaps */
 .rare {
