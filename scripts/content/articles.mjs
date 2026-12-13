@@ -41,5 +41,14 @@ export function loadArticles({ only = null } = {}) {
     return { ...m, ch, seq, tag, clubs, serif, egg, verse: m.form === 'poem' || m.form === 'lyrics', docx: at('docs', f) };
   }).sort((a, b) => a.ch - b.ch || a.seq - b.seq);
 
+  // 印在版面上的篇序按章内实际位置重排：id 是稳定的稿件号（补丁表、插图、锚点都按它找），
+  // 但篇序是给读者看的，撤稿或调序后不能留空号——所以序号只认排好序后的位置，不认 id 第二段。
+  const nth = {};
+  for (const a of all) {
+    const k = a.egg ? 'egg' : a.ch;
+    nth[k] = (nth[k] || 0) + 1;
+    a.seq = nth[k];
+  }
+
   return { all, rendered: only ? all.filter(a => only.includes(a.id)) : all };
 }

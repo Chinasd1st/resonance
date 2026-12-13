@@ -6,6 +6,19 @@
 .text td, .text th { padding: 3.75pt 4pt; border-bottom: var(--rule-hair) solid var(--c-gridline); vertical-align: middle; text-align: left; text-indent: 0; }
 .text tr:first-child td { font-weight: 700; color: var(--c-blue-deep); background: var(--c-tint); border-bottom: var(--rule-thin) solid var(--c-blue); }
 .text td p { text-indent: 0; text-align: left; }
+/* 三线表对齐：表头与对应数据列保持同一视觉逻辑。
+   首列是较长的指标名（如「Δ=n!−√(2πn)(n/e)ⁿ（近似值）」「程序计算维度d」）→
+   首列的表头与数据都左对齐；其余数值列的表头与数据都居中。
+   生僻字格、ruby 注音走下面的专用规则（本就居中）。 */
+.text tr:first-child > td:not(:first-child),
+.text tr:first-child > th:not(:first-child) { text-align: center; }
+.text tr > td:not(:first-child) { text-align: center; }
+.text tr:first-child > td:not(:first-child) p { text-align: center; }
+.text tr > td:not(:first-child) p { text-align: center; }
+/* 首列表头跟首列指标名同向左对齐，避免“表头居中、数据左对齐”的错位 */
+.text tr:first-child > td:first-child,
+.text tr:first-child > th:first-child { text-align: left; }
+.text tr:first-child > td:first-child p { text-align: left; }
 
 /* rare glyphs set as live text (vector), not bitmaps */
 .rare {

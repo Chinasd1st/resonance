@@ -54,6 +54,64 @@ export const FIG_W = {
 // pandoc 转换丢段的地方在这里补回来：docx 里那段正文前面挂着一个「图注文本框」，
 // 转换器只把文本框里的字（谢尔宾斯基三角形）单独提成一段，整段正文被吞掉了
 export const TEXT_FIX = {
+  // 公式内部（OMML）在 docx 里改不了文字，只能在 LaTeX 层修；下列条目同时标注了对应审校条
+  '2-2': [
+    // 两条定律本该同级：把（1）也纳入同一有序列表，去掉手写「（1）（2）」，
+    // 并让「第三章」标题从列表项里退出来（pandoc 原来把它一起吞了）
+    [
+      String.raw`<p>（1）韦伯—费希纳对数定律</p>
+<p><span class="math display">S = k \bullet ln(\frac{I}{I_{0}})</span></p>
+<p><span class="math display">k = \frac{\Delta I}{I}</span></p>
+<p>其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I_{0}</span>为刚好能被感知到的最小刺激强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">k</span>为韦伯常数，只和感官有关，<span class="math inline">\Delta I</span>为刚好能被察觉到的刺激变化量。</p>
+<ol start="2" type="1">
+<li><p>（2）史蒂文斯幂定律</p>
+<p><span class="math display">S = k \bullet I^{n}</span></p>
+<p>其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">n</span>为对应感官的幂指数。</p>
+<p>（注：这些公式只在中等强度刺激时才有效）</p>
+<p><strong>第三章：程序模拟</strong></p></li>
+</ol>`,
+      String.raw`<ol>
+<li><p>韦伯—费希纳对数定律</p>
+<p><span class="math display">S = k \bullet ln(\frac{I}{I_{0}})</span></p>
+<p><span class="math display">k = \frac{\Delta I}{I}</span></p>
+<p>其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I_{0}</span>为刚好能被感知到的最小刺激强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">k</span>为韦伯常数，只和感官有关，<span class="math inline">\Delta I</span>为刚好能被察觉到的刺激变化量。</p></li>
+<li><p>史蒂文斯幂定律</p>
+<p><span class="math display">S = k \bullet I^{n}</span></p>
+<p>其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">n</span>为对应感官的幂指数。</p>
+<p>（注：这些公式只在中等强度刺激时才有效）</p></li>
+</ol>
+<p><strong>第三章：程序模拟</strong></p>`,
+    ],
+    // 130：点乘写作 \bullet（项目符号），数学上应为 \cdot；顺带把 ln 改成正体
+    [
+      String.raw`S = k \bullet ln(\frac{I}{I_{0}})`,
+      String.raw`S = k \cdot \ln\left(\frac{I}{I_{0}}\right)`,
+    ],
+    // 134：同上
+    [
+      String.raw`S = k \bullet I^{n}`,
+      String.raw`S = c \cdot I^{n}`,
+    ],
+    // 140：斯特林公式原写作等式，左右同含 n 不成立；应为渐近等价
+    [
+      String.raw`n! = \lim_{n \rightarrow \infty}{\sqrt{2\pi n}{(\frac{n}{e})}^{n}}`,
+      String.raw`n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^{n}\quad (n \to \infty)`,
+    ],
+    // 71：公式已改为渐近等价，原「其中 lim 表示极限」悬空，同步改写
+    [
+      String.raw`<p>其中<span class="math inline">\lim_{n \rightarrow \infty}</span>表示<span class="math inline">n</span>趋于无穷大时的极限。</p>`,
+      String.raw`<p>其中<span class="math inline">\sim</span>表示两侧渐近等价，即当<span class="math inline">n</span>趋于无穷大时其比值趋于 1。</p>`,
+    ],
+    // 141：阶乘号误用全角「！」，公式内应为半角 !
+    ['<span class="math inline">n！</span>', '<span class="math inline">n!</span>'],
+    // 132：两个定义项之间该用分号，原为逗号
+    ['为韦伯常数，只和感官有关，', '为韦伯分数，只和感官有关；'],
+    // 70：史蒂文斯幂定律系数改用 c，与韦伯分数 k 区分，并补出处说明
+    [
+      String.raw`其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">n</span>为对应感官的幂指数。`,
+      String.raw`其中<span class="math inline">S</span>为主观感知强度，<span class="math inline">I</span>为当前刺激强度，<span class="math inline">n</span>为对应感官的幂指数，<span class="math inline">c</span>为与单位选取有关的系数。`,
+    ],
+  ],
   // 插图重绘后配色改为全刊的蓝／橙，正文里的颜色描述随之同步
   '2-1': [
     [
@@ -63,7 +121,7 @@ export const TEXT_FIX = {
     // 正文里的单变量原本是普通正文字体，与相邻的 KaTeX 公式不同源；
     // 统一改为行内公式，斜体、字距跟后面的 p＝m/(M+m) 一致
     [
-      '称为厚度（p），新记忆数（m），已有记忆数（M）则有',
+      '称为厚度（p），新记忆数（m）、已有记忆数（M），则有',
       '称为厚度（<span class="math inline">p</span>），新记忆数（<span class="math inline">m</span>），'
       + '已有记忆数（<span class="math inline">M</span>）则有',
     ],
@@ -74,6 +132,16 @@ export const TEXT_FIX = {
       '<img src="../assets/berkeley.jpg" alt="乔治·贝克莱主教（绘于1720年代末）" style="width:2.05in" />',
       '<img src="../assets/berkeley.jpg" alt="乔治·贝克莱主教（John Smibert 绘，1727）" style="width:2.05in"'
       + ' data-credit="' + PD_CREDIT_ATTR + '" />',
+    ],
+    // 173：公式外的照应语与句式——「类似于…这样的集合出现」改「…这类集合的出现」
+    [
+      String.raw`限制了类似于<span class="math inline">S = \{ x|x \notin x\}</span>这样的集合出现`,
+      String.raw`限制了<span class="math inline">S = \{ x|x \notin x\}</span>这类集合的出现`,
+    ],
+    // 同句：「有了 ZFC 公理体系限制了…」缺逗号且「有…限制」不搭，去掉「有了」
+    [
+      String.raw`虽然后来有了<span class="math inline">ZFC</span>公理体系限制了`,
+      String.raw`虽然后来<span class="math inline">ZFC</span>公理体系限制了`,
     ],
   ],
   // 2-5：洛必达肖像换成 Wellcome Collection 的高清线刻（Gérard Edelinck，1695）
@@ -91,15 +159,33 @@ export const TEXT_FIX = {
       '<p>所以，声音不是化学键的剪刀，也不是反应的点火器。它更像一只看不见的手：在液体里造气泡，在液面画驻波，在生物体里传振动和压力。化学世界未必听得见声音，却会被声音推着、搅着、塑形。</p>'
       + '\n<div class="refs">'
       + '\n<p class="refs-h">参考文献</p>'
-      + '\n<p class="ref">[1] JIA M Y, ZHOU Y W, YANG J L, et al. Catalyst-free Ullmann coupling in aqueous microdroplets[J/OL]. Nature Communications, 2025, 16(1): 7453. DOI: 10.1038/s41467-025-62651-8.</p>'
-      + '\n<p class="ref">[2] DHASAIYAN P, GHOSH T, LEE H G, et al. Cascade reaction networks within audible sound induced transient domains in a solution[J/OL]. Nature Communications, 2022, 13(1): 2372. DOI: 10.1038/s41467-022-30124-x.</p>'
-      + '\n<p class="ref">[3] HWANG I, MUKHOPADHYAY R D, DHASAIYAN P, et al. Audible sound-controlled spatiotemporal patterns in out-of-equilibrium systems[J]. Nature Chemistry, 2020, 12(9): 819-824.</p>'
+      + '\n<p class="ref">[1] JIA M Y, ZHOU Y W, YANG J L, et al. Catalyst-free Ullmann coupling in aqueous microdroplets[J]. Nature Communications, 2025, 16(1): 7453. DOI: 10.1038/s41467-025-62706-w.</p>'
+      + '\n<p class="ref">[2] DHASAIYAN P, GHOSH T, LEE H G, et al. Cascade reaction networks within audible sound induced transient domains in a solution[J]. Nature Communications, 2022, 13(1): 2372. DOI: 10.1038/s41467-022-30124-x.</p>'
+      + '\n<p class="ref">[3] HWANG I, MUKHOPADHYAY R D, DHASAIYAN P, et al. Audible sound-controlled spatiotemporal patterns in out-of-equilibrium systems[J]. Nature Chemistry, 2020, 12(9): 808-813. DOI: 10.1038/s41557-020-0516-2.</p>'
       + '\n</div>',
     ],
   ],
   // 2-10：八张自然分形归位至「我们先来欣赏下面一组图片：」之后排成 2×4 图版；
   // 还原雪花 / 油滴 / 树木 / 群山各组图与「程序模拟：」「图片来源：」的真实先后顺序
   '2-10': [
+    // 105：二阶导函数注释句语序错乱、句末多出一个 f(x)，按一阶导句式对齐
+    [
+      String.raw`为函数的二阶导函数<span class="math inline">f(x)</span>。`,
+      String.raw`为函数<span class="math inline">f(x)</span>的二阶导函数。`,
+    ],
+    // 高斯曲率应记作 K：κ 留给曲线曲率与主曲率，否则「曲率」与「高斯曲率」两条注释撞名
+    [
+      String.raw`微分几何中描述曲面局部弯曲程度的内蕴几何量，一般用希腊字母<span class="math inline">\kappa</span>（kappa）表示。`,
+      String.raw`微分几何中描述曲面局部弯曲程度的内蕴几何量，一般记为<span class="math inline">K</span>。`,
+    ],
+    [
+      String.raw`<span class="math display">\kappa = \kappa_{1} \bullet \kappa_{2}</span>`,
+      String.raw`<span class="math display">K = \kappa_{1} \cdot \kappa_{2}</span>`,
+    ],
+    [
+      String.raw`其中<span class="math inline">\kappa</span>为高斯曲率，`,
+      String.raw`其中<span class="math inline">K</span>为高斯曲率，`,
+    ],
     ['<p>名词注释：</p>', '<p class="keepnext">名词注释：</p>'],
     [
       '<p><strong>雨花石</strong></p>\n<p><strong>雪花</strong></p>\n<p><strong>水晶</strong></p>'
@@ -211,16 +297,20 @@ export const TEXT_FIX = {
     ],
     // BZ 反应改用 Meiji University 的实拍（National Geographic），单幅排在图后；
     // 原稿的两张网络截图（image8/image9）不再使用
+    // 正文里「丙二酸」「稀硫酸」「溴酸盐」带 Word 域超链接，pandoc 会吐成 <a>，
+    // 整段文字匹配不可靠；只对图标签做替换，正文一个字不动
     [
-      '<p><img src="media/2-11/media/image8.png" style="width:2.17708in;height:2.27986in" alt="截图20261121205838" />BZ反应是一类著名的化学振荡反应，有许多不同的版本，下面以铈作催化剂时，丙二酸在稀硫酸水溶液中被溴酸盐氧化的反应为例，给出反应现象展示：</p>'
-      + '\n<p><img src="media/2-11/media/image9.png" style="width:2.78472in;height:2.27639in" alt="截图20261121205838" /></p>',
-      '<p>BZ反应是一类著名的化学振荡反应，有许多不同的版本，下面以铈作催化剂时，丙二酸在稀硫酸水溶液中被溴酸盐氧化的反应为例，给出反应现象展示：</p>'
-      + '\n<p><img src="../assets/articles/2-11-bz.jpg" style="width:5.2in" alt="BZ 反应的靶形波" /></p>',
+      '<img src="media/2-11/media/image8.png" style="width:2.17708in;height:2.27986in" alt="截图20261121205838" />',
+      '',
+    ],
+    [
+      '\n<p><img src="media/2-11/media/image9.png" style="width:2.78472in;height:2.27639in" alt="截图20261121205838" /></p>',
+      '\n<p><img src="../assets/articles/2-11-bz.jpg" style="width:5.2in" alt="BZ 反应的靶形波" /></p>',
     ],
     // 图源：原稿写「图片来源：网络」，换成新图的授权说明
     [
-      '<p><strong>图片来源：网络</strong></p>\n<p>下面给出程序对该反应现象的不准确模拟效果：</p>',
-      '<p class="figsrc">图片：Meiji University（National Geographic）</p>\n<p>下面给出程序对该反应现象的不准确模拟效果：</p>',
+      '<p><strong>图片来源：网络</strong></p>\n<p>下面给出程序对该反应现象的不够准确的模拟效果：</p>',
+      '<p class="figsrc">图片：Meiji University（National Geographic）</p>\n<p>下面给出程序对该反应现象的不够准确的模拟效果：</p>',
     ],
     // 程序② 的「图片来源：程序生成」错排在图前，移到两图之后
     [
@@ -263,13 +353,29 @@ export const TEXT_FIX = {
     ['<p>6.</p>', '<p>5.</p>'],
     ['<p>7.</p>', '<p>6.</p>'],
   ],
-  '2-3': [[
-    '<p>谢尔宾斯基三角形</p>',
-    '<p>分形（fractal），意为“破碎的图形”。如果一个图形在放大后得到的部分与图形整体相似（即自相似性），'
-    + '那么这个图形即为狭义上的分形。[[fig:image1.jpeg]]为谢尔宾斯基三角形，蓝色边框圈出的部分与整体相似，'
-    + '因此谢尔宾斯基三角形为分形。分形不仅有一种独特的美感，还有一些神奇的性质。'
-    + '维度便是我们将探讨的，分形具有的神奇特性之一。</p>',
-  ]],
+  '2-3': [
+    // 75：全角左括号在公式外、右括号却是半角，且 \ldots 写了两遍
+    [
+      String.raw`<em>（</em><span class="math inline">a_{1},a_{2},a_{3},\ldots\ldots,a_{n})</span>`,
+      String.raw`<em>（</em><span class="math inline">a_{1},a_{2},a_{3},\ldots,a_{n}</span><em>）</em>`,
+    ],
+    // 74：以趋于 0 的 ε 作对数底数须限定 0<ε<1，并改成比值式
+    [
+      String.raw`D = - \lim_{\varepsilon \rightarrow 0}{\log_{\varepsilon}{N(\varepsilon)}}`,
+      String.raw`D = \lim_{\varepsilon \rightarrow 0}{\frac{\log N(\varepsilon)}{\log (1/\varepsilon)}}\quad (0<\varepsilon<1)`,
+    ],
+    [
+      String.raw`<span class="math inline">- \log_{\varepsilon}{N(\varepsilon)}</span>即为该分形的维度。`,
+      String.raw`<span class="math inline">\frac{\log N(\varepsilon)}{\log (1/\varepsilon)}</span>即为该分形的维度。`,
+    ],
+    [
+      '<p>谢尔宾斯基三角形</p>',
+      '<p>分形（fractal），意为“破碎的图形”。如果一个图形在放大后得到的部分与图形整体相似（即具有自相似性），'
+      + '那么这个图形即为狭义上的分形。[[fig:image1.jpeg]]为谢尔宾斯基三角形，蓝色边框圈出的部分与整体相似，'
+      + '因此谢尔宾斯基三角形为分形。分形不仅有一种独特的美感，还有一些神奇的性质。'
+      + '维度便是我们将探讨的，分形具有的神奇特性之一。</p>',
+    ],
+  ],
 };
 
 // 正文里对插图的指代（「上图」「右图」「这幅图」）一律改成带编号的「图 X」。

@@ -77,6 +77,12 @@ tr:has(svg.dfig) td figure :is(img, svg.dfig) { align-self: center; margin: 0; m
 tr:has(svg.dfig) td figure figcaption { margin-top: 2pt; }
 figcaption { font: var(--t-caption); color: var(--c-k70); margin-top: 3.75pt; text-indent: 0; }
 figcaption b { font: 700 7.5pt/11.25pt var(--ff-ui); color: var(--c-blue); margin-right: 4pt; }
+/* 第二章图注整体居中：图号与标题同处一条居中轴；多行时整块居中，
+   第二行不会从图号后面起排。绕排图(float)的图注仍贴图宽、在自身图幅内居中 */
+[data-id^="2-"] figcaption { text-align: center; }
+/* 图号与标题之间空一格：b 的 margin-right 已占位，这里只兜住图注内非 b 的首个文字节点，
+   避免今后有人贴文本空格时被 cleanText 洗掉后贴回图号 */
+[data-id^="2-"] figcaption b { margin-right: 4pt; }
 
 /* 正文里的图号引用（[[fig:…]] → 「图 3」）：与图注编号同色，蓝色强调；
    数字与汉字之间留一点气口，避免「图 3中」粘在一起 */

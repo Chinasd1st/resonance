@@ -7,9 +7,9 @@
 一个提交只做一件事，且必须能独立通过构建：
 
 - 重构与行为变更**分开**：`refactor`（不改产物）与 `fix` / `feat`（改产物）不能混。
-- 版式改动按篇/按版块拆：`fix(1-2)`、`feat(1-6)` 各自一个提交，不要「一次改三篇」。
+- 版式改动按篇/按版块拆：`fix(1-3)`、`feat(1-6)` 各自一个提交，不要「一次改三篇」。
 - 规范、文档、依赖各自成提交；不要顺手把文档塞进版式提交。
-- 拆不动的大改动（如整目录模块化）也要保证：**提交前 `npm run build` 通过、76 页、`mathErrors` 为空**。
+- 拆不动的大改动（如整目录模块化）也要保证：**提交前 `npm run build` 通过、74 页、`mathErrors` 为空**。
 
 ## 2. Conventional Commits
 
@@ -33,12 +33,12 @@
 | `build` | 依赖、构建脚本、CI |
 | `chore` | 其它杂活 |
 
-`scope` 用**读者能在仓库里找到的东西**：`scripts/content`、`src/css`、`1-2`、`1-6`、`fonts`、`agent`。不要用「update」「misc」。
+`scope` 用**读者能在仓库里找到的东西**：`scripts/content`、`src/css`、`1-3`、`1-6`、`fonts`、`agent`。不要用「update」「misc」。
 
 示例：
 
 ```
-fix(1-2): 交班记录框改为正文段落，图注不再压图边
+fix(1-3): 末段竖排收尾与正文断口重排，图注不再压图边
 feat(1-6): 瑞士跨页改满版出血，正文栅格贴齐版心
 refactor!(scripts): build.mjs 拆为入口 + lib/config/content/overlay
 ```

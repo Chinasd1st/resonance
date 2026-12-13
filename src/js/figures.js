@@ -31,8 +31,11 @@
   // 用 innerHTML 塞进图注末尾；内容只来自仓库里的补丁表，不接受运行时输入。
   function caption(fig, n, cap, credit) {
     const fc = document.createElement('figcaption');
-    const b = document.createElement('b'); b.textContent = '图 ' + n;
+    // 图号里的空格用 \u2009 而非普通空格：text.js 的 cleanText 会把
+    // 「汉字 + 普通空格 + 数字」的空格删掉（正文规则），正文图号引用 refs.js 同理。
+    const b = document.createElement('b'); b.textContent = '图\u2009' + n;
     fc.appendChild(b);
+    // 图号与标题之间的「一格」由 CSS 的 margin-right 给出，不加文本空格
     if (cap) fc.appendChild(document.createTextNode(cap));
     if (credit) {
       const s = document.createElement('span');

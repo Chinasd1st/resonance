@@ -10,7 +10,8 @@
 
 .eggs .head { margin-bottom: 22pt; }
 .eggs .head .k { font: var(--t-tag); letter-spacing: .14em; color: var(--c-k70); }
-.eggs .head h1 { margin: 7.5pt 0 0; font: 700 26pt/34pt "SHS", sans-serif; letter-spacing: .02em; }
+.eggs .head h1 { margin: 7.5pt 0 0; font: 700 26pt/34pt "SHS", sans-serif; letter-spacing: .02em;
+  text-wrap: balance; }
 .eggs .head .sub { margin: 5pt 0 0; font: 500 10pt/16pt var(--ff-ui); letter-spacing: .04em; color: var(--c-blue-deep); }
 
 /* 问答：问句前面一颗橙点，答句缩两格。
@@ -32,3 +33,10 @@
 /* 食堂问答：八组短问答排双栏，整对不可拆分 */
 .eggs .qa.two { column-count: 2; column-gap: var(--col-gap); }
 .eggs .qa.two .pair { break-inside: avoid; margin-top: 0; margin-bottom: 25pt; }
+
+/* 文末署名与鸣谢：一道细线收束，标签走 UI 字体，内容仍用正文色 */
+.eggs .credits { margin-top: 26pt; padding-top: 9pt; border-top: .6pt solid var(--c-gridline); }
+.eggs .credits .row { display: flex; margin: 0 0 4pt; text-indent: 0;
+  font: 400 9pt/14pt var(--ff-ui); }
+.eggs .credits .k { flex: 0 0 5.2em; letter-spacing: .1em; color: var(--c-k70); }
+.eggs .credits .v { flex: 1; color: var(--c-ink); }

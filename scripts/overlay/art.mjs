@@ -9,10 +9,9 @@ import { ART, ART_PHOTO, RGB, NIGHT_BEAM } from '../config/photos.mjs';
 
 /**
  * @param {object} map  pagemap（dests 是「锚点 → 真实页序」）
- * @param {object} pos  只能在排版后量到的位置（如 pos.fog = [页, 行顶距页面上缘 pt]）
  * @returns {{out: Record<number,{html,dark?,noRh?,swiss?}>, specs: [string, object][]}}
  */
-export function artSheets(map, pos) {
+export function artSheets(map) {
   const out = {};
   const specs = [];
   const pagesOf = id => {
@@ -36,21 +35,6 @@ export function artSheets(map, pos) {
       const beam = off => `<svg class="beam" viewBox="${off} 0 216 303"><line x1="${NIGHT_BEAM[0][0]}" y1="${NIGHT_BEAM[0][1]}" x2="${NIGHT_BEAM[1][0]}" y2="${NIGHT_BEAM[1][1]}"/></svg>`;
       out[p0] = { html: imgTag(n, full) + beam(0), dark: true };
       rest.forEach((p, i) => { out[p] = { html: `<div class="night"></div>` + (i === 0 ? beam(210) : ''), dark: true, noRh: i === 0 }; });
-    }
-    if (id === '1-2') {
-      // 照片收到 154 mm：正文首行在 164 mm，图源行(159–161 mm)必须整行落在照片下沿之外，
-      // 否则蓝底网点会穿过这一行字（原来 166 mm 时正好压在图边）
-      const r = [0, 0, 216, 154];
-      const n = img('1-2-photo', { seed: 22, paper: RGB.tint, texture: false, out_rect: r, photos: [{ photo, focus: [0.5, 0.42], rect: r, mode: 'inks', contrast: 1.35, lift: 0.02, lpi: 42,
-        inks: [{ rgb: RGB.blue, src: 'dark', gain: 1.0, gamma: 1.15, angle: 45 }] }] });
-      // 雾蓝底色：从开篇一直铺到反转那一行之前（pos.fog = [页, 该行字顶距页面上缘 pt]），之后回到白纸
-      const [fp, fy] = pos.fog || [pages[pages.length - 1] + 1, 0];
-      for (const p of pages) {
-        let fog = '';
-        if (p < fp) fog = `<div class="fog" style="height:303mm"></div>`;
-        else if (p === fp) fog = `<div class="fog" style="height:calc(${fy}pt - 11pt)"></div>`;
-        out[p] = { html: fog + (p === pages[0] ? imgTag(n, r) : '') };
-      }
     }
     if (id === '1-3') {
       const [p0, ...rest] = pages;

@@ -29,13 +29,6 @@ function artOpener(a, kicker, tags, who) {
       <div class="who">${who}</div>
       <div class="credit">图　${photoCredit(ph)}</div>
     </header>`;
-  if (a.id === '1-2') return `
-    <header class="opener aop">
-      <div class="k"><span>${kicker}</span><span class="tags">${tags}</span></div>
-      <h1 class="title">${esc(a.title)}</h1>
-      <div class="who">${who}</div>
-      <div class="credit">图　${photoCredit(ph)}</div>
-    </header>`;
   if (a.id === '1-3') return `
     <header class="opener aop">
       <h1 class="title"><span>半片水，</span><span>半城雾</span></h1>
@@ -74,18 +67,18 @@ function artOpener(a, kicker, tags, who) {
       <div class="sw-top"><span>${kicker} // ${FORM_EN[a.form] || ''}</span><span>RESONANCE</span></div>
       <div class="sw-poster">
         <div class="sw-band top">
-          <div class="sw-cell">ALMOST EVERYWHERE<br>MEASURE ZERO<br>LEBESGUE<br>POETRY 06<br>OPEN CALL<span class="gap"></span>// 06</div>
+          <div class="sw-cell">ALMOST EVERYWHERE<br>MEASURE ZERO<br>LEBESGUE<br>POETRY ${pad(a.seq)}<br>OPEN CALL<span class="gap"></span>// ${pad(a.seq)}</div>
           <div class="sw-cell c">RESONANCE</div>
           <div class="sw-cell r">CH 01 LITERATURE<br>XUAN DU<br>10:00 — 06:00<br>SWISS GRID<br>MONOCHROME<span class="gap"></span>26</div>
         </div>
         <div class="sw-band mid">
           <div class="sw-cell">EXISTENCE<br>WITHOUT THICKNESS<br>REALITY<br>WITHOUT WEIGHT<br>CONTINUUM<span class="gap"></span>// AE</div>
           <div class="sw-cell c"><span class="cn-title">几乎处处</span><span class="en-sub">ALMOST EVERYWHERE · 泫渡</span></div>
-          <div class="sw-cell r">HEIDEGGER<br>NIETZSCHE<br>RATIONALS IN R<br>DENSE SET<br>ARCHIVE<span class="gap"></span>06</div>
+          <div class="sw-cell r">HEIDEGGER<br>NIETZSCHE<br>RATIONALS IN R<br>DENSE SET<br>ARCHIVE<span class="gap"></span>${pad(a.seq)}</div>
         </div>
         <div class="sw-band bot">
           <div class="sw-cell">TONGXIANG HIGH<br>STUDENT JOURNAL<br>WINTER 2026<br>OPEN CALL<br>MONOCHROME<span class="gap"></span>// 01</div>
-          <div class="sw-cell c">POETRY 06</div>
+          <div class="sw-cell c">POETRY ${pad(a.seq)}</div>
           <div class="sw-cell r">TULIP STUDY<br>CC BY 2.0<br>SWISS GRID<span class="gap"></span>26</div>
         </div>
       </div>
@@ -101,15 +94,6 @@ function artFrag(a, frag) {
   if (a.id === '1-1') {
     // 跨页右页上部：引语（原文句子）；车灯光线从它的右上方斜过去
     frag = `<div class="pull"><p>记忆的胶片从来没有损坏，<br>只不过是我们的读取器早已迭代了。</p></div>\n` + frag;
-  }
-  if (a.id === '1-2') {
-    // 反转处：雾蓝底色在这里收住（位置在排版后量出，见 overlay/art.mjs 的 pos.fog），通栏断开前后两半
-    const t = '<p>白色的天花板。';
-    if (!frag.includes(t)) console.warn('ART miss 1-2 fog');
-    frag = frag.replace(t, `<div class="fogline"></div>\n${t}`);
-    frag = frag.replace('<p>“明天见。”</p>', '<p class="bigline">“明天见。”</p>');
-    // 交班记录按普通正文排（不再做成带框的记录单）；末句是护士补的一笔
-    frag = frag.replace('<p>“他们看上去，都很高兴。”</p>', '<p class="addendum">“他们看上去，都很高兴。”</p>');
   }
   if (a.id === '1-6') {
     // 标头单独放在 .text 之前（通过 coda/preText 结构，避免被 structure.js 的 stripHead 误当成原稿标题删掉）
@@ -244,7 +228,7 @@ export function article(a, articles) {
   const longT = [...a.title].length > 12;
   const who = a.author ? `${esc(a.author)}${a.author_note ? `<span>${esc(a.author_note)}</span>` : ''}` : '';
   const preText = a.id === '1-6'
-    ? `<div class="swiss-rh-head"><span><b class="red">06 //</b> 几乎处处</span><span class="sub">ALMOST EVERYWHERE · 泫渡</span></div>`
+    ? `<div class="swiss-rh-head"><span><b class="red">${pad(a.seq)} //</b> 几乎处处</span><span class="sub">ALMOST EVERYWHERE · 泫渡</span></div>`
     : '';
   return `
   <section class="article ${a.serif ? 'serif' : 'sans'} ${a.verse ? 'verse' : ''}${single ? ' single' : ''}${art ? ` art ${art.cls}${art.full ? ' full' : ''}` : ''}" id="a-${a.id}" data-id="${a.id}" data-form="${a.form}"

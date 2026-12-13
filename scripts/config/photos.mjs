@@ -38,9 +38,6 @@ export const ART_PHOTO = {
   '1-1': { src: 'assets/articles/1-1.jpg', short: 'Killarnee · CC BY-SA 4.0', lic: 'by-sa-4.0',
     credit: 'Killarnee 摄，“Karlsruhe at night – railroad crossing Brunnenstückweg, Karlsruhe-Rüppurr - 3”',
     note: '本图为改编作品，同以原许可授权' },
-  '1-2': { src: 'assets/articles/1-2.jpg', short: 'W.carter · CC BY-SA 4.0', lic: 'by-sa-4.0',
-    credit: 'W.carter 摄，“Sleet and rain through a bus window on road 162”',
-    note: '本图为改编作品，同以原许可授权' },
   '1-3': { src: 'assets/articles/1-3.jpg', short: 'Nico le terrible · CC0', lic: 'cc0',
     credit: 'Nico le terrible 摄，“Wuzhen by night 5”' },
   '1-6': { src: 'assets/articles/1-6.jpg', short: 'STEVE WALKER · CC BY 2.0', lic: 'by-2.0',
@@ -51,7 +48,6 @@ export const ART_PHOTO = {
 /** cls 对应 src/css/art/*.css 的类名；full = 开篇独占整页照片 */
 export const ART = {
   '1-1': { cls: 'art-night', full: true },
-  '1-2': { cls: 'art-fog' },
   '1-3': { cls: 'art-mist', full: true },
   '1-4': { cls: 'art-beast' },
   '1-5': { cls: 'art-shaft' },

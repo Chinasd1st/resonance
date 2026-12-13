@@ -26,7 +26,7 @@ python -m pip install -r requirements.txt
 | 包 | 谁用 | 什么时候必需 |
 | --- | --- | --- |
 | `pypdf` | `pdf/merge.py`、`pdf/pagemap.py`、demo 水印、cmyk 挂 OutputIntent | 每次构建 |
-| `pypdfium2` | `pdf/findtext.py`、`tools/pdfdiff.py` | 每次构建（1-2 雾蓝底定位） |
+| `pypdfium2` | `pdf/findtext.py`、`tools/pdfdiff.py` | 每次构建（彩蛋补锚点） |
 | `numpy` | `art/*.py`（网点、光栅、颗粒） | 每次构建 |
 | `Pillow` | `art/*.py` 的读写与滤镜 | 每次构建 |
 | `fonttools` + `brotli` | `setup/fonts.py` 切可变字体 | 只在备字体时 |
@@ -83,7 +83,7 @@ npm run diff -- 旧.pdf 新.pdf   # 逐页像素回归
 | 只改了 overlay 层（页码、书眉、色标） | `npm run overlay` | **10 s** |
 | 只改了正文层（文案、补丁表、正文 CSS），且页序不变 | `npm run body` | **15 s** |
 | 改了底图参数（`art.mjs` 的 spec） | `npm run build`（必须全量，底图要重算） | 62 s |
-| 某篇改动是否只影响自己 | `node scripts/build.mjs --only 1-2`（只排这几篇） | 十几秒 |
+| 某篇改动是否只影响自己 | `node scripts/build.mjs --only 1-3`（只排这几篇） | 十几秒 |
 
 构建一次的时机是「这一批改动我认为已经完整」，不是「改了一行想看看」。构建完一次做完 §5.2 的全部核对，不要建一次、看一页、再建一次。
 
@@ -102,7 +102,7 @@ npm run diff -- 旧.pdf 新.pdf   # 逐页像素回归
 
 ### 5.2 每次构建必须核对
 
-- **76 页**（8 前置 + 65 正文，含书末彩蛋 3 页 + 后附 3 页）
+- **74 页**（8 前置 + 63 正文，含书末彩蛋 3 页 + 后附 3 页）
 - `mathErrors` 为空
 - 无 `TEXT_FIX miss` / `FIG_REF miss`
 - 改结构或版式后加一道 `npm run diff -- 旧.pdf 新.pdf`，逐页零差异才算没动版式
