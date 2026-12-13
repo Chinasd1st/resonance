@@ -57,7 +57,14 @@ export function frontMatter(articles) {
         <dt class="grp">封面 · 封底</dt>
         <dt>摄影</dt><dd>Kseniia Ilinykh（unsplash.com）</dd>
         <dt class="grp">篇目配图</dt>
-        ${Object.keys(ART_PHOTO).map(id => `<dt>${id}</dt><dd>${esc(ART_PHOTO[id].credit)}，${ccLine(ART_PHOTO[id].lic)}${ART_PHOTO[id].note ? `<em>；${esc(ART_PHOTO[id].note)}</em>` : ''}</dd>`).join('')}
+        ${Object.keys(ART_PHOTO).map(id => {
+          // 用当前印刷篇序而不是稿件 id：撤稿后篇序重排（1-3 变 02、1-6 变 05），
+          // 印 id 会与目录、书眉上的编号对不上；带篇名是为免读者误以为 03/04 漏印
+          const a = articles.find(x => x.id === id);
+          const no = a ? pad(a.seq) : id;
+          const title = a ? `《${esc(a.title)}》　` : '';
+          return `<dt>${no}</dt><dd>${title}${esc(ART_PHOTO[id].credit)}，${ccLine(ART_PHOTO[id].lic)}${ART_PHOTO[id].note ? `<em>；${esc(ART_PHOTO[id].note)}</em>` : ''}</dd>`;
+        }).join('')}
         <dt class="grp">章扉页照片</dt>
         ${Object.keys(CH_PHOTO).map(ch => `<dt>${pad(ch)}</dt><dd>${esc(CH_PHOTO[ch].credit)}，${ccLine(CH_PHOTO[ch].lic)}</dd>`).join('')}
         <dt class="grp">版式参考</dt>
